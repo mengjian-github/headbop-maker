@@ -97,7 +97,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  <div className={photo?'files':'drop'}>
  {!photo&&<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 35v6q0 5 5 5h26q5 0 5-5v-6M28 35V9M15 22 28 9l13 13"/></svg>}
  {photo&&<strong>{photo.name}</strong>}
- <button type="button" className={photo?'link':'choose'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
+ <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
  {!photo&&<><small>{t.dropHint}</small><button className="link" disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
@@ -116,7 +116,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {take&&<div data-tool-output="video" role="status"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a></div>}
  <div className="actions">
  {photo&&!busy&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
- {!take&&<button className="action" data-tool-action="run" aria-disabled={!ready||locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!photo?t.addPhotoFirst:!ready?t.chooseSong:t.makeVideo}</button>}
+ {!take&&<button className={photo?'action':'action ss-secondary'} data-tool-action="run" aria-disabled={!ready||locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!photo?t.addPhotoFirst:!ready?t.chooseSong:t.makeVideo}</button>}
  {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null)}}>{t.startOver}</button>}
  </div>
  </div></div></ToolFrame></div>
