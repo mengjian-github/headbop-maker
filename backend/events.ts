@@ -46,8 +46,8 @@ export async function handleEvents(request, env) {
     }
   }
   try {
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, session_id) VALUES (?, ?, ?, ?, NULL)")
-      .bind(crypto.randomUUID(), name, path.split(/[?#]/)[0], JSON.stringify(props)).run();
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?4, ?5)")
+      .bind("evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16), name, path.split(/[?#]/)[0], JSON.stringify(props), new Date().toISOString()).run();
     return response({ ok: true }, 202);
   } catch (error) {
     console.error("event_store_failed", String(error));

@@ -14,8 +14,9 @@ export function ReportForm({t}:{t:ReturnType<typeof uiStringsFor>}) {
      setStatus(t.contactSent);form.reset();
    }catch{setStatus(t.contactError)}finally{setBusy(false)}
  }}>
+  <label>Name (optional)<input name="name" autoComplete="name" maxLength={120}/></label>
   <label>{t.contactEmail}<input name="email" type="email" required autoComplete="email" maxLength={254}/></label>
-  <label>{t.contactMessage}<textarea name="message" required rows={6} maxLength={4000}/></label>
+  <label>{t.contactMessage}<textarea name="message" required rows={6} maxLength={2000}/></label>
   <button type="submit" className="hb-primary" disabled={busy}>{busy?t.contactSending:t.contactSubmit}</button>
   <p data-shipsite-status="" role="status" aria-live="polite">{status}</p>
  </form>

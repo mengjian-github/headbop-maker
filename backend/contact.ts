@@ -68,15 +68,17 @@ export async function handleContact(request, env) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return json({ ok: false, error: "invalid_request", message: "The message could not be read. Please try again." }, 400);
   }
+  const name = String(data.name ?? "").trim().slice(0, 120);
   const message = String(data.message ?? "").trim();
   const email = cleanEmail(data.email);
   if (!message) return json({ ok: false, error: "invalid_request", message: "Write a message before sending." }, 400);
   if (message.length > 2000) return json({ ok: false, error: "invalid_request", message: "Keep the message to 2,000 characters or fewer." }, 400);
   if (String(data.email ?? "").trim() && !email) return json({ ok: false, error: "invalid_request", message: "Enter a valid reply email or leave it blank." }, 400);
 
-  const id = crypto.randomUUID();
+  const id = "msg_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
   try {
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, message, email) VALUES (?, ?, ?)").bind(id, message, email).run();
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, message, email, path, payload) VALUES (?, ?, ?, '/contact/', ?)")
+      .bind(id, message, email, JSON.stringify({ name, email: email ?? "", message })).run();
     await env.DB.prepare("DELETE FROM contact_rate_limits WHERE created_at < ?").bind(now - 86400).run();
     return json({ ok: true, id }, 201);
   } catch (error) {
