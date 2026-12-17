@@ -1,0 +1,70 @@
+import { Cards, Closing, Faq, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import HeadbopTool from "./HeadbopTool";
+import CopyText from "./CopyText";
+
+function NodDiagram({ label, caption }: { label: string; caption: string }) {
+  return <figure className="hb-nod-figure">
+    <svg viewBox="0 0 360 260" role="img" aria-label={label}>
+      <path className="hb-nod-shoulders" d="M76 232c9-55 50-78 104-78s95 23 104 78" />
+      <path className="hb-nod-neck" d="M155 164l-5 42h60l-5-42" />
+      <g className="hb-nod-head">
+        <ellipse cx="180" cy="91" rx="70" ry="79" />
+        <path d="M154 93q26 22 52 0" fill="none" />
+        <circle cx="155" cy="72" r="5" /><circle cx="205" cy="72" r="5" />
+      </g>
+      <circle className="hb-nod-pivot" cx="180" cy="174" r="7" />
+      <path className="hb-nod-arrow" d="M267 55q33 54-4 107" fill="none" />
+      <path className="hb-nod-arrow" d="M251 151l12 13 13-12" fill="none" />
+    </svg>
+    <figcaption>{caption}</figcaption>
+  </figure>;
+}
+
+export default function HomePage({ content, config }: { content: any; config: any }) {
+  const strings = uiStringsFor(config.language);
+  return <>
+    <a className="hb-skip" href="#main">{strings.skip}</a>
+    <SiteHeader config={config} currentPath="/" />
+    <main id="main" className="ss-main hb-home">
+      <section id="headbop" className="hb-tool-hero" aria-labelledby="home-title">
+        <div className="ss-container">
+          <h1 id="home-title">{content.h1}</h1>
+          <HeadbopTool t={strings} title={content.h1} />
+          <p className="hb-hero-intro"><CopyText>{content.heroText}</CopyText></p>
+        </div>
+      </section>
+      <div className="hb-home-sections">
+        {content.sections.map((section: any) => {
+          if (section.id === "start-now") return <div key={section.id}>
+            <Section id="faq" title={strings.faq}><Faq items={content.faq} /></Section>
+            <Closing id={section.id} title={section.title} line={section.body} action={<a className="hb-primary" href="#headbop">{strings.makeVideo}</a>} />
+          </div>;
+          if (section.id === "free-tools-comparison") return <Section key={section.id} id={section.id} title={section.title}>
+            <p className="hb-section-lead"><CopyText>{section.body}</CopyText></p>
+            <div className="ss-scroll hb-comparison"><table>
+              <caption>{section.table.caption} · {strings.checked} <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time></caption>
+              <thead><tr>{section.table.columns.map((column: string) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+              <tbody>{section.table.rows.map((row: any) => <tr key={row.recordKey}>{row.cells.map((cell: string, index: number) => index === 0
+                ? <th key={cell} scope="row"><a href={row.sourceUrl} target="_blank" rel="noreferrer">{cell}</a></th>
+                : <td key={`${row.recordKey}-${index}`}>{cell}</td>)}</tr>)}</tbody>
+            </table></div>
+            {section.items?.map((item: any) => <p className="hb-table-note" key={item.title}><strong>{item.title}.</strong> <CopyText>{item.body}</CopyText></p>)}
+          </Section>;
+          const aside = section.id === "how-the-nod-works" ? <NodDiagram label={strings.nodDiagram} caption={strings.nodCaption} /> : undefined;
+          return <Section key={section.id} id={section.id} title={section.title} aside={aside}>
+            <p className="hb-section-lead"><CopyText>{section.body}</CopyText></p>
+            {section.steps ? <ol className="hb-steps">{section.steps.map((step: any, index: number) => <li key={step.title}>
+              <span>{index + 1}</span><div><h3>{step.title}</h3><p><CopyText>{step.body}</CopyText></p></div>
+            </li>)}</ol> : null}
+            {section.items ? <Cards>{section.items.map((item: any) => <article className="hb-card" key={item.title}>
+              <h3>{item.title}</h3><p><CopyText>{item.body}</CopyText></p>
+            </article>)}</Cards> : null}
+          </Section>;
+        })}
+      </div>
+    </main>
+    <SiteFooter config={config} />
+  </>;
+}

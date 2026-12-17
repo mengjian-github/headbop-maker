@@ -1,0 +1,56 @@
+const NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const ALLOWED = new Set([
+  "page_view", "task_start", "task_complete", "task_error", "export",
+  "paywall_shown", "cta_click", "price_view", "first_paid_use",
+  "checkout_cancel_return", "checkout_failure_return",
+]);
+const PRIVATE_KEY = /^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref|test_?run_?id)$/i;
+
+function response(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+function sameOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true;
+  try { return new URL(origin).origin === new URL(request.url).origin; } catch { return false; }
+}
+
+export async function handleEvents(request, env) {
+  if (request.method !== "POST") return response({ ok: false, error: "method_not_allowed" }, 405);
+  if (!sameOrigin(request)) return response({ ok: false, error: "origin_rejected" }, 403);
+  if (!env.DB) return response({ ok: false, error: "storage_unavailable" }, 503);
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().startsWith("application/json")) {
+    return response({ ok: false, error: "unsupported_media_type" }, 415);
+  }
+  if (Number(request.headers.get("Content-Length") || 0) > 32768) return response({ ok: false, error: "body_too_large" }, 413);
+
+  let event;
+  try { event = await request.json(); } catch { return response({ ok: false, error: "invalid_body" }, 400); }
+  if (!event || typeof event !== "object" || Array.isArray(event)) return response({ ok: false, error: "invalid_body" }, 400);
+  const name = String(event.name || "");
+  const path = String(event.path || "/");
+  if (!NAME.test(name) || !ALLOWED.has(name)) return response({ ok: false, error: "invalid_event" }, 400);
+  if (!path.startsWith("/") || path.startsWith("//") || path.length > 300) return response({ ok: false, error: "invalid_path" }, 400);
+
+  // This site uses aggregate measurement only. Identifiers are never persisted,
+  // even if an older or manually crafted client includes them.
+  const props = {};
+  if (event.props && typeof event.props === "object" && !Array.isArray(event.props)) {
+    for (const [key, value] of Object.entries(event.props).slice(0, 40)) {
+      if (PRIVATE_KEY.test(key) || !/^[A-Za-z][A-Za-z0-9_]{0,49}$/.test(key)) continue;
+      if (["string", "number", "boolean"].includes(typeof value)) props[key] = typeof value === "string" ? value.slice(0, 300) : value;
+    }
+  }
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, session_id) VALUES (?, ?, ?, ?, NULL)")
+      .bind(crypto.randomUUID(), name, path, JSON.stringify(props)).run();
+    return response({ ok: true }, 202);
+  } catch (error) {
+    console.error("event_store_failed", String(error));
+    return response({ ok: false, error: "storage_unavailable" }, 503);
+  }
+}

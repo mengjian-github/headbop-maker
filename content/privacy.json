@@ -13,18 +13,8 @@
   "sections": [
     {
       "id": "your-files",
-      "title": "Your files stay with you",
-      "body": "The photos, drawings and audio you pick are read by your own browser to build the preview and record the video. No cloud service processes them.",
-      "items": [
-        {
-          "title": "No uploads",
-          "body": "Your media is never sent to the site's server; the only processor is the browser on your device."
-        },
-        {
-          "title": "What you save",
-          "body": "The finished video is written to your device's downloads, wherever your browser puts saved files."
-        }
-      ]
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     },
     {
       "id": "what-we-record",

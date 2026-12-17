@@ -1,0 +1,16 @@
+import type { SiteConfig } from '@/lib/site-config';
+import {Header,Footer} from '@/components/Layout';
+
+type Props={config:SiteConfig;currentPath?:string};
+function Brand({config}:Props){
+  return <a className="hb-brand" href="/">{config.brandLogo && <img width="34" height="34" src={config.brandLogo} alt=""/>}{config.brandName}</a>
+}
+export function SiteHeader({config,currentPath='/'}:Props){
+  return <Header className="hb-header" brand={<Brand config={config}/>} links={config.nav.map(link=><a key={link.href} href={link.href} aria-current={currentPath===link.href?'page':undefined}>{link.label}</a>)}/>;
+}
+export function SiteFooter({config,currentPath='/'}:Props){
+  return <Footer className="hb-footer" smallprint={<p className="hb-footer-note">{config.footerNote}</p>}>
+    <div className="hb-footer-brand"><Brand config={config}/></div>
+    {config.footerGroups?.map(group=><div key={group.title}><h2>{group.title}</h2><ul>{group.links.map(link=><li key={link.href}><a href={link.href} aria-current={currentPath===link.href?'page':undefined}>{link.label}</a></li>)}</ul></div>)}
+  </Footer>
+}
