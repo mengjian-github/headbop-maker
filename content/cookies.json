@@ -1,0 +1,51 @@
+{
+  "title": "Headbop Maker Cookie Policy",
+  "description": "Headbop Maker cookie policy: no tracking or advertising cookies, no accounts, and your photos stay on your device. See what the site stores and how to control it.",
+  "h1": "Headbop Maker Cookies",
+  "heroText": "This page explains what Headbop Maker stores in your browser and how to control it. Last updated 17 December 2026.",
+  "ctas": [
+    {
+      "label": "Make a headbop video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "Headbop Maker sets no cookies of its own.",
+      "items": [
+        {
+          "title": "Tracking and advertising",
+          "body": "None. There is no ad network, no analytics profile and no cross-site tracker on these pages."
+        },
+        {
+          "title": "Sign-in sessions",
+          "body": "None. The maker has no account, so nothing needs a login cookie."
+        }
+      ]
+    },
+    {
+      "id": "your-media-stays-local",
+      "title": "Your media stays on your device",
+      "body": "Photos, drawings and audio are processed by the page on your own device. Making a video sets no cookie and creates no server-side copy of your media."
+    },
+    {
+      "id": "your-browser-controls",
+      "title": "Your browser controls",
+      "body": "You can block or delete cookies at any time in your browser settings; the [maker](/) keeps working either way. Cookie choices do not affect browser support for the video export, which depends only on your browser itself."
+    },
+    {
+      "id": "changes-and-more",
+      "title": "Changes and more detail",
+      "body": "If this policy changes, the date above changes with it. The [privacy policy](/privacy/) covers everything the site stores beyond cookies, and the [contact form](/contact/) takes any question about your data."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Headbop Maker Cookie Policy",
+    "url": "https://headbop-maker.net/cookies/"
+  }
+}

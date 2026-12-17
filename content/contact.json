@@ -1,0 +1,68 @@
+{
+  "title": "Contact Headbop Maker – Report a Problem or Ask a Question",
+  "description": "Write to the person who runs Headbop Maker: report a wrong result, suggest a feature, or send a privacy request. The form on this page reaches the owner directly.",
+  "h1": "Contact Headbop Maker",
+  "heroText": "Write through the form on this page; it goes straight to the owner. Include an email address in your message so you can get a reply.",
+  "ctas": [
+    {
+      "label": "Make a headbop video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Pick the kind of message that fits. The details below help the owner act on it without writing back for more.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you imported (a local photo, pet photo or original drawing), whether you used the built-in beat or local audio, your tempo and intensity, your browser, and what you expected."
+        },
+        {
+          "title": "A feature idea",
+          "body": "Describe what you wanted to make and where the [maker](/) stopped you. Real requests decide what gets built next."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "The [privacy policy](/privacy/) explains what is kept. Name the message or data you want removed and you will get a confirmation once it is done."
+        },
+        {
+          "title": "A rights or terms question",
+          "body": "Unsure whether you may use a photo, a song or an exported video? Ask before you publish. The [terms of use](/terms/) cover the basics."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Some requests are outside what this site can do, and it is fairer to say so up front.",
+      "items": [
+        {
+          "title": "Recovering lost files",
+          "body": "The site keeps no copies of your media, so a photo or video you lost on your device cannot be restored from here."
+        },
+        {
+          "title": "Accounts and billing",
+          "body": "There are no accounts, subscriptions or charges, so there is nothing to reset, cancel or refund."
+        },
+        {
+          "title": "Rights to other people's work",
+          "body": "We cannot grant permission to use a song, photo or character you do not own. Ask the rights holder first."
+        }
+      ]
+    },
+    {
+      "id": "when-to-expect-an-answer",
+      "title": "When to expect an answer",
+      "body": "The owner reads every message personally and usually replies within a few days. A bug that needs reproducing in a specific browser can take longer; you will hear back either way."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Headbop Maker",
+    "url": "https://headbop-maker.net/contact/"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Headbop Maker Terms of Use",
+  "description": "Headbop Maker terms of use: what you may import, who owns the videos you export, and the limits of a free browser tool provided as is.",
+  "h1": "Headbop Maker Terms of Use",
+  "heroText": "The short version: bring media you have the right to use, and what you make is yours. These terms were last updated on 17 December 2026.",
+  "ctas": [
+    {
+      "label": "Make a headbop video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-maker",
+      "title": "Using the maker",
+      "body": "[Headbop Maker](/) is free to use without an account. By using it, you agree to these terms.",
+      "items": [
+        {
+          "title": "What you may do",
+          "body": "Make beat-synced videos from photos, pet photos and drawings you own or have permission to use, for personal or commercial projects."
+        },
+        {
+          "title": "What you may not do",
+          "body": "Import material you have no rights to, or use the site to break the law or harm others."
+        }
+      ]
+    },
+    {
+      "id": "your-media-your-videos",
+      "title": "Your media, your videos",
+      "body": "You keep every right you already had. Nothing here transfers ownership to us.",
+      "items": [
+        {
+          "title": "What you import",
+          "body": "Your photos, drawings and audio stay yours. You are responsible for having the rights to use them, including any music in a recording."
+        },
+        {
+          "title": "What you export",
+          "body": "The vertical video you download, in MP4 or WebM format, is yours to keep, share or use commercially. We claim no rights over your exports."
+        },
+        {
+          "title": "What the site stores",
+          "body": "What is kept, and for how long, is set out in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "an-independent-site",
+      "title": "An independent site",
+      "body": "Headbop Maker is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any other headbop tool, app or brand."
+    },
+    {
+      "id": "as-is-and-liability",
+      "title": "Provided as is",
+      "body": "The maker runs in your browser, so results depend on your device and browser. It is provided as is, without warranties, and the owner is not liable for lost files or damages beyond what the law requires."
+    },
+    {
+      "id": "changes-and-questions",
+      "title": "Changes and questions",
+      "body": "These terms may change as the site grows; the date above shows the current version. Questions go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Headbop Maker Terms of Use",
+    "url": "https://headbop-maker.net/terms/"
+  }
+}

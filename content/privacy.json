@@ -1,0 +1,80 @@
+{
+  "title": "Privacy | Headbop Maker",
+  "description": "How Headbop Maker handles your photos and audio: everything is processed in your browser, nothing is uploaded, and only anonymous usage counts are recorded.",
+  "h1": "Privacy",
+  "heroText": "This page sets out what the editor reads, what the site records, and how to ask us a privacy question.",
+  "ctas": [
+    {
+      "label": "Back to the editor",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-files",
+      "title": "Your files stay with you",
+      "body": "The photos, drawings and audio you pick are read by your own browser to build the preview and record the video. No cloud service processes them.",
+      "items": [
+        {
+          "title": "No uploads",
+          "body": "Your media is never sent to the site's server; the only processor is the browser on your device."
+        },
+        {
+          "title": "What you save",
+          "body": "The finished video is written to your device's downloads, wherever your browser puts saved files."
+        }
+      ]
+    },
+    {
+      "id": "what-we-record",
+      "title": "What the site records",
+      "body": "The site keeps anonymous, aggregate counts: page views and tool events such as starting an edit or finishing an export. These counts contain no photos, audio or personal profiles.",
+      "items": [
+        {
+          "title": "No tracking",
+          "body": "There are no advertising or tracking cookies, and no consent banner, because nothing beyond what the page needs to work is set."
+        },
+        {
+          "title": "No accounts",
+          "body": "There is no sign-in, so no name, email or profile is attached to your use."
+        }
+      ]
+    },
+    {
+      "id": "retention-and-rights",
+      "title": "Keeping, deleting and asking",
+      "body": "The site holds none of your media, so there is nothing on our side to access or delete. Closing the tab clears the working copy from the page's memory.",
+      "items": [
+        {
+          "title": "Your saved videos",
+          "body": "They live wherever you put them; deleting them is done on your device, like any other file."
+        },
+        {
+          "title": "Privacy questions",
+          "body": "Write through the [contact form](/contact/) with your question; for a suspected problem, include the page and what you saw."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs this site",
+      "body": "Headbop Maker is an independent site run by its owner, with no company or brand behind it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy | Headbop Maker",
+    "url": "https://headbop-maker.net/privacy/",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "Headbop Maker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Headbop Maker"
+    }
+  }
+}
