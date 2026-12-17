@@ -1,3 +1,5 @@
+'use client';
+import {usePathname} from 'next/navigation';
 import type { SiteConfig } from '@/lib/site-config';
 import {Header,Footer} from '@/components/Layout';
 
@@ -5,7 +7,8 @@ type Props={config:SiteConfig;currentPath?:string};
 function Brand({config}:Props){
   return <a className="hb-brand" href="/">{config.brandLogo && <img width="34" height="34" src={config.brandLogo} alt=""/>}{config.brandName}</a>
 }
-export function SiteHeader({config,currentPath='/'}:Props){
+export function SiteHeader({config,currentPath:fallback}:Props){
+  const currentPath=usePathname() || fallback || '/';
   return <Header className="hb-header" brand={<Brand config={config}/>} links={config.nav.map(link=><a key={link.href} href={link.href} aria-current={currentPath===link.href?'page':undefined}>{link.label}</a>)}/>;
 }
 export function SiteFooter({config,currentPath='/'}:Props){

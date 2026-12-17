@@ -18,28 +18,28 @@
       "items": [
         {
           "title": "Tracking and advertising",
-          "body": "None. There is no ad network, no analytics profile and no cross-site tracker on these pages."
+          "body": "The site counts actions like finishing an export without a tracking cookie. There’s no advertising network or cross-site profile."
         },
         {
           "title": "Sign-in sessions",
-          "body": "None. The maker has no account, so nothing needs a login cookie."
+          "body": "There’s no account to sign into, so the editor doesn’t need a cookie to remember who you are."
         }
       ]
     },
     {
       "id": "your-media-stays-local",
       "title": "Your media stays on your device",
-      "body": "Photos, drawings and audio are processed by the page on your own device. Making a video sets no cookie and creates no server-side copy of your media."
+      "body": "The tab holds your picture, soundtrack and preview in memory while you edit. Recording a video neither sets a cookie nor saves a copy on the server."
     },
     {
       "id": "your-browser-controls",
       "title": "Your browser controls",
-      "body": "You can block or delete cookies at any time in your browser settings; the [maker](/) keeps working either way. Cookie choices do not affect browser support for the video export, which depends only on your browser itself."
+      "body": "You can block or clear cookies in your browser settings and still use the [maker](/). Clearing cookies won’t delete your downloaded videos or change which recording formats your browser supports."
     },
     {
       "id": "changes-and-more",
       "title": "Changes and more detail",
-      "body": "If this policy changes, the date above changes with it. The [privacy policy](/privacy/) covers everything the site stores beyond cookies, and the [contact form](/contact/) takes any question about your data."
+      "body": "We update the date above when this policy changes. The [privacy policy](/privacy/) explains what the site keeps when you send a message. Use the [contact form](/contact/) for questions about your data."
     }
   ],
   "schema": {

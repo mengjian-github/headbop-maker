@@ -4,7 +4,7 @@ const ALLOWED = new Set([
   "paywall_shown", "cta_click", "price_view", "first_paid_use",
   "checkout_cancel_return", "checkout_failure_return",
 ]);
-const PRIVATE_KEY = /^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref|test_?run_?id)$/i;
+const PRIVATE_KEY = /^(?:sid|shipsite_sid|session_?id|attempt_?id|checkout_?(ref(erence)?|id|session)|ref|sfr|shipsite_ref|test_?run_?id)$/i;
 
 function response(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -47,7 +47,7 @@ export async function handleEvents(request, env) {
   }
   try {
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, session_id) VALUES (?, ?, ?, ?, NULL)")
-      .bind(crypto.randomUUID(), name, path, JSON.stringify(props)).run();
+      .bind(crypto.randomUUID(), name, path.split(/[?#]/)[0], JSON.stringify(props)).run();
     return response({ ok: true }, 202);
   } catch (error) {
     console.error("event_store_failed", String(error));

@@ -19,30 +19,30 @@
     {
       "id": "what-we-record",
       "title": "What the site records",
-      "body": "The site keeps anonymous, aggregate counts: page views and tool events such as starting an edit or finishing an export. These counts contain no photos, audio or personal profiles.",
+      "body": "We count page visits and actions like starting an export, finishing it or trying again after an error. We don’t build visitor profiles or use advertising or tracking cookies.",
       "items": [
         {
-          "title": "No tracking",
-          "body": "There are no advertising or tracking cookies, and no consent banner, because nothing beyond what the page needs to work is set."
+          "title": "When you make a video",
+          "body": "There’s no sign-in. You don’t need to give us your name or email address to use [Headbop Maker](/)."
         },
         {
-          "title": "No accounts",
-          "body": "There is no sign-in, so no name, email or profile is attached to your use."
+          "title": "When you contact us",
+          "body": "We store the message and reply address you submit so we can respond. We also store a hash of your IP address to limit repeated submissions."
         }
       ]
     },
     {
       "id": "retention-and-rights",
       "title": "Keeping, deleting and asking",
-      "body": "The site holds none of your media, so there is nothing on our side to access or delete. Closing the tab clears the working copy from the page's memory.",
+      "body": "Closing the editor clears the working copy from the page. We have no copy of your picture, song or video to recover or delete.",
       "items": [
         {
-          "title": "Your saved videos",
-          "body": "They live wherever you put them; deleting them is done on your device, like any other file."
+          "title": "Your downloads",
+          "body": "A video you saved stays in your downloads or the folder you chose until you remove it."
         },
         {
-          "title": "Privacy questions",
-          "body": "Write through the [contact form](/contact/) with your question; for a suspected problem, include the page and what you saw."
+          "title": "Your requests",
+          "body": "Use the [contact form](/contact/) to ask about your data or request deletion of a message. Include the email address you used when sending it."
         }
       ]
     },

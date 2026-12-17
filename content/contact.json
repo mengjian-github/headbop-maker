@@ -13,50 +13,50 @@
   "sections": [
     {
       "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Pick the kind of message that fits. The details below help the owner act on it without writing back for more.",
+      "title": "What to put in your message",
+      "body": "Enter your reply address in the email field. Describe the edit in words rather than sending a photo, a song or a link to a private video.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Say what you imported (a local photo, pet photo or original drawing), whether you used the built-in beat or local audio, your tempo and intensity, your browser, and what you expected."
+          "title": "A nod that looks or sounds wrong",
+          "body": "Tell us your device and browser, the kind of picture you chose, your tempo and intensity, and whether you used a song or the built-in beat. Did the problem show up in preview or only in the download?"
         },
         {
           "title": "A feature idea",
-          "body": "Describe what you wanted to make and where the [maker](/) stopped you. Real requests decide what gets built next."
+          "body": "What were you trying to make in [Headbop Maker](/)? Tell us which step you reached and what you wanted to change next."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "The [privacy policy](/privacy/) explains what is kept. Name the message or data you want removed and you will get a confirmation once it is done."
+          "title": "A deletion request",
+          "body": "Identify the earlier message by its date and reply address. The [privacy policy](/privacy/) explains which information the owner can find and delete."
         },
         {
-          "title": "A rights or terms question",
-          "body": "Unsure whether you may use a photo, a song or an exported video? Ask before you publish. The [terms of use](/terms/) cover the basics."
+          "title": "A question about sharing",
+          "body": "Describe where you plan to post the clip and who owns the picture and music. Check the [terms of use](/terms/) before publishing."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Some requests are outside what this site can do, and it is fairer to say so up front.",
+      "title": "What the owner can’t recover or approve",
+      "body": "The form sends your message, not a copy of your editing session. The owner sees neither your head selection nor the recording.",
       "items": [
         {
-          "title": "Recovering lost files",
-          "body": "The site keeps no copies of your media, so a photo or video you lost on your device cannot be restored from here."
+          "title": "Lost downloads",
+          "body": "Check your browser’s downloads and your device’s files. If the video isn’t there, you’ll need the original picture to make another copy."
         },
         {
-          "title": "Accounts and billing",
-          "body": "There are no accounts, subscriptions or charges, so there is nothing to reset, cancel or refund."
+          "title": "Account changes",
+          "body": "The maker runs without accounts or paid subscriptions. There’s no password to reset, recurring charge to cancel or purchase to refund."
         },
         {
-          "title": "Rights to other people's work",
-          "body": "We cannot grant permission to use a song, photo or character you do not own. Ask the rights holder first."
+          "title": "Permission to use a track",
+          "body": "Only the rights holder can license someone else’s song, image or character to you. A working download doesn’t grant those rights."
         }
       ]
     },
     {
       "id": "when-to-expect-an-answer",
       "title": "When to expect an answer",
-      "body": "The owner reads every message personally and usually replies within a few days. A bug that needs reproducing in a specific browser can take longer; you will hear back either way."
+      "body": "Look for confirmation under the form after you send it. The owner usually replies within a few days. Reproducing a recording issue on a particular browser may take longer."
     }
   ],
   "schema": {
