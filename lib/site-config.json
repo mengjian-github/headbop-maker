@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Headbop Maker – Free Photo to Beat-Synced Video",
-      "description": "Headbop Maker turns your photo, pet photo or drawing into a beat-synced vertical video with sound. Free, no sign-up, right in your browser.",
+      "description": "Make a beat-synced headbop video from a photo, pet picture or drawing. Add sound for free in your browser. Your photo and audio stay on your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Headbop Maker",
@@ -790,6 +790,8 @@
     }
   ],
   "footerNote": "Headbop Maker is independent of the other editors mentioned here.",
+  "contactEmail": "hello@headbop-maker.net",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-17MN45D2WV",
     "clarity": "zuhjryh5qd",
