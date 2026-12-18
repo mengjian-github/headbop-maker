@@ -1,3 +1,4 @@
+import {auth} from "./backend/auth.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -206,6 +207,7 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const pathname = new URL(request.url).pathname;
+    if (pathname.startsWith("/api/auth/")) return auth(request,env);
     if (pathname === "/api/_site/contact" || pathname === "/api/_site/events") {
       const apiResponse = pathname.endsWith("/contact")
         ? await handleContact(request, env)

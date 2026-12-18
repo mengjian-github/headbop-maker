@@ -77,7 +77,8 @@ export function renderHeadbopFrame(
   seconds: number,
   bpm: number,
   intensity: number,
-  prepared?: { layer: HTMLCanvasElement; neck: { x: number; y: number } },
+  prepared?: ReturnType<typeof makeHeadLayer>,
+  heads = 1,
 ) {
   const context = canvas.getContext("2d");
   if (!context) return;
@@ -92,6 +93,23 @@ export function renderHeadbopFrame(
   const moving = prepared ?? makeHeadLayer(photo, frame);
   const motion = motionAt(seconds, bpm, intensity);
   context.save();
+  if (heads === 4) {
+    context.fillStyle = '#fce6bb';
+    context.fillRect(0,0,OUTPUT_WIDTH,OUTPUT_HEIGHT);
+    const {rect, neck, layer} = moving;
+    const fit = Math.min(OUTPUT_WIDTH * .69 / rect.width, OUTPUT_HEIGHT * .28 / rect.height);
+    for (const [i, factor] of [.48,.65,.82,1].entries()) {
+      const scale = fit * factor;
+      context.save();
+      context.translate(OUTPUT_WIDTH * (i%2 ? .57 : .42), OUTPUT_HEIGHT * [.10,.28,.51,.79][i] + scale * rect.height * .4 + motion.dip * factor);
+      context.scale(scale, scale);
+      context.rotate(motion.angle);
+      context.drawImage(layer,-neck.x,-neck.y);
+      context.restore();
+    }
+    context.restore();
+    return;
+  }
   context.translate(moving.neck.x, moving.neck.y + motion.dip);
   context.rotate(motion.angle);
   context.translate(-moving.neck.x, -moving.neck.y);

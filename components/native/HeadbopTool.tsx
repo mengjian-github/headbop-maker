@@ -19,7 +19,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  useEffect(()=>{
   if(canvas.current&&photo&&!playing&&!busy&&!take){
     const rate=local?options.tempo/options.original:1;
-    prepare(photo,options)(canvas.current,elapsed+(local?(options.start-options.offset)/rate:0),elapsed?options.power:0);
+    prepare(photo,{...options,heads:elapsed?options.heads:1})(canvas.current,elapsed+(local?(options.start-options.offset)/rate:0),elapsed?options.power:0);
   }
  },[photo,options,playing,busy,take,local,elapsed]);
  function stop(){run.current?.abort();run.current=null;setBusy(false);setPlaying(false)}
@@ -29,6 +29,12 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    next.y=clamp(next.y,next.h/2,100-next.h/2);
    return next;
   })}
+ useEffect(()=>{
+   if(new URLSearchParams(location.search).get('template')==='four'){
+     change({heads:4}); void load([],true);
+     history.replaceState(history.state,'','/');
+   }
+ },[]);
  function context(){return ctx.current??(ctx.current=new AudioContext())}
  async function load(files:File[],sample=false){
   if(locked||(!files.length&&!sample))return;
@@ -103,10 +109,11 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {!photo&&<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 35v6q0 5 5 5h26q5 0 5-5v-6M28 35V9M15 22 28 9l13 13"/></svg>}
  {photo&&<strong>{photo.name}</strong>}
  <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
- {!photo&&<><small>{t.dropHint}</small><button className="link" disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button></>}
+ {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>
+ <label>Layout<select value={options.heads} onChange={e=>change({heads:Number(e.target.value)})}><option value={1}>Single head</option><option value={4}>Four heads · small to large</option></select></label>
  <div className="pair">{number('tempo',40,240,'bpm')}{slider('power',0,'intensity')}</div>
  <details><summary>{t.options}</summary><div className="pair">
  {slider('x',0,'frameX')}{slider('y',0,'frameY')}{slider('w',8,'frameWidth')}{slider('h',8,'frameHeight')}

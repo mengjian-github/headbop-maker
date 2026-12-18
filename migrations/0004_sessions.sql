@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, profile TEXT NOT NULL, expires INTEGER NOT NULL, host TEXT NOT NULL);

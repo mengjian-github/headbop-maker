@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "When you make a video",
-          "body": "There’s no sign-in. You don’t need to give us your name or email address to use [Headbop Maker](/)."
+          "body": "Google sign-in is optional. Google shares your verified email and basic profile (name and photo) for the account menu. Our session database holds these details for a seven-day session. Signing out removes that session; expired records are purged at the next successful sign-in. Media stays in your editor tab. You don’t need to give us your name or email address to use [Headbop Maker](/)."
         },
         {
           "title": "When you contact us",

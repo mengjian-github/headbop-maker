@@ -1,3 +1,4 @@
+import Guide from "./Guide";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -22,6 +23,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/how-to-make-a-headbop-animation/": Guide,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Headbop Maker – Free Photo to Beat-Synced Video",
-      "description": "Make a beat-synced headbop video from a photo, pet picture or drawing. Add sound for free in your browser. Your photo and audio stay on your device.",
+      "title": "Headbop Maker – Free Head Bop Videos from One Photo",
+      "description": "Use Headbop Maker to animate a photo, pet picture or drawing. Make a solo or four-head Head Bop video with sound for free. Your files stay on your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Headbop Maker",
@@ -43,6 +43,18 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/how-to-make-a-headbop-animation/",
+      "contentKey": "guide",
+      "title": "How to Make a Headbop Animation | Headbop Maker",
+      "description": "Animate four heads from one pet photo. Try a working example, line up the nods with a beat and export a vertical video with sound.",
+      "index": true,
+      "canonical": "/how-to-make-a-headbop-animation/",
+      "navLabel": "Tutorial",
+      "role": "guide",
+      "indexPolicy": "index",
+      "publicExposure": true
     },
     {
       "path": "/privacy/",
@@ -158,6 +170,10 @@
     {
       "label": "Editor",
       "href": "/"
+    },
+    {
+      "href": "/how-to-make-a-headbop-animation/",
+      "label": "Tutorial"
     }
   ],
   "navGroups": [],
@@ -676,7 +692,7 @@
     "toolPromises": [
       "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser."
     ],
-    "requiresAuth": false,
+    "requiresAuth": true,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,

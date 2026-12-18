@@ -22,7 +22,7 @@
         },
         {
           "title": "Sign-in sessions",
-          "body": "There’s no account to sign into, so the editor doesn’t need a cookie to remember who you are."
+          "body": "Optional Google sign-in uses a ten-minute security cookie and seven-day session and status cookies. Signing out clears the session cookies. Anonymous editing needs none of them."
         }
       ]
     },

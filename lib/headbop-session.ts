@@ -1,13 +1,13 @@
 import fixDuration from 'fix-webm-duration';
 import {makeBeatBuffer, makeHeadLayer, recorderType, renderHeadbopFrame, type HeadbopPhoto} from './headbop-engine';
 
-export const defaults = { x:50,y:38,w:59,h:42,source:'beat',original:120,tempo:120,power:65,offset:0,start:0,format:'webm',length:3 };
+export const defaults = { heads:1, x:50,y:38,w:59,h:42,source:'beat',original:120,tempo:120,power:65,offset:0,start:0,format:'webm',length:3 };
 export type Options = typeof defaults;
 export type Take = {url:string; format:string; duration:number; width:number; height:number};
 export function prepare(photo: HeadbopPhoto, opts:Options){
   const frame={x:opts.x-opts.w/2,y:opts.y-opts.h/2,width:opts.w,height:opts.h};
   const layer=makeHeadLayer(photo,frame);
-  return (canvas:HTMLCanvasElement,time:number,power=opts.power)=>renderHeadbopFrame(canvas,photo,frame,time,opts.tempo,power,layer);
+  return (canvas:HTMLCanvasElement,time:number,power=opts.power)=>renderHeadbopFrame(canvas,photo,frame,time,opts.tempo,power,layer,opts.heads);
 }
 async function check(blob:Blob,format:string,seconds:number):Promise<Take>{
   const url=URL.createObjectURL(blob);
