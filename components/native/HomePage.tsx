@@ -58,6 +58,20 @@ export default function HomePage({ content, config }: { content: any; config: an
       <div className="hb-home-sections">
         {content.sections.map((section: any) => {
           if (faqTopics.has(section.id)) return null;
+          if (section.id === "place-head") return <Section key={section.id} id={section.id} title={section.title}>
+            <p className="hb-section-lead">{renderCopy(section.body)}</p>
+            <p>{section.preview}</p>
+          </Section>;
+          if (section.id === "wide-frame") return <Section key={section.id} id={section.id} title={section.title}>
+            <p className="hb-section-lead">{renderCopy(section.body)}</p>
+            <Cards>{section.examples.map((example: {title: string; body: string; image: string; alt: string}) =>
+              <figure key={example.image}>
+                <img src={example.image} alt={example.alt} width="320" height="400" loading="lazy" />
+                <figcaption><strong>{example.title}</strong><p>{example.body}</p></figcaption>
+              </figure>
+            )}</Cards>
+            <p>{section.repeat} <a href="#headbop-editor">{section.link}</a></p>
+          </Section>;
           if (section.id === "start-now") return <div key={section.id}>
             <Section id="faq" title={strings.faq}><Faq items={[...topics, ...content.faq]} /></Section>
             <Closing id={section.id} title={section.title} line={section.body} action={<a className="hb-primary" href="#headbop">{strings.makeVideo}</a>} />
@@ -82,4 +96,22 @@ export default function HomePage({ content, config }: { content: any; config: an
     </main>
     <SiteFooter config={config} />
   </>;
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
