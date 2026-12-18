@@ -31,9 +31,36 @@
         },
         {
           "title": "The sample",
-          "body": "Press Try a sample to load an original character made for this site and watch its finished video, a real export from this editor, so you can judge the motion before using your own picture."
+          "body": "Choose Use sample drawing to load the original Headbop Maker character. Press Play preview to judge the motion before using your own picture."
         }
       ]
+    },
+    {
+      "id": "place-head",
+      "title": "Place the head region",
+      "body": "In Headbop Maker, choose Use sample drawing. Drag inside the frame to center it on the cat’s face. Pull a corner to resize it around the headphones and chin, leaving the green collar out. Headbop Maker clamps the frame to the photo, so you cannot drag it off the edge.",
+      "preview": "For a first test in the head bop maker, keep one head, the built-in beat, 120 BPM and 65% intensity. Press Play preview. Watch the chin dip on each beat, then pause to adjust the frame."
+    },
+    {
+      "id": "wide-frame",
+      "title": "What moves when the frame is too wide?",
+      "body": "Headbop Maker moves the pixels inside the frame, including any scenery you catch. These two views show the same drawing at the bottom of the same nod. Only the selection changes.",
+      "examples": [
+        {
+          "title": "Close fit · 68% wide, 44% high",
+          "body": "Neck: the chin dips above a steady collar. Background: the sides of the yellow circle stay put.",
+          "image": "/close-frame.webp",
+          "alt": "Sample cat drawing at the bottom of a nod with a close head selection: the chin dips while the green collar and the sides of the yellow circle stay still. A dashed line marks the selection."
+        },
+        {
+          "title": "Too wide · 100% wide, 64% high",
+          "body": "Neck: the green collar dips with the chin. Background: the yellow edge shifts against the pink.",
+          "image": "/wide-frame.webp",
+          "alt": "The same drawing at the same beat with a wide selection: the green collar dips with the chin and the yellow circle’s edge shifts against the pink. A dashed line marks the selection."
+        }
+      ],
+      "repeat": "To compare in the head bop animation maker, load the sample drawing and set Head X to 50% and Head Y to 32% in both previews. Change only Width and Height — 68 × 44 for the close fit, 100 × 64 for the wide one — keep one head, 120 BPM and 65% intensity, then play again.",
+      "link": "Back to Headbop Maker"
     },
     {
       "id": "framing-and-beat",
