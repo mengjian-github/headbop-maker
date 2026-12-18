@@ -23,7 +23,12 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
   }
  },[photo,options,playing,busy,take,local,elapsed]);
  function stop(){run.current?.abort();run.current=null;setBusy(false);setPlaying(false)}
- function change(patch:Partial<Options>){stop();setError('');setTake(undefined);setElapsed(0);setOptions(v=>({...v,...patch}))}
+ function change(patch:Partial<Options>){stop();setError('');setTake(undefined);setElapsed(0);setOptions(v=>{
+   const next={...v,...patch};
+   next.x=clamp(next.x,next.w/2,100-next.w/2);
+   next.y=clamp(next.y,next.h/2,100-next.h/2);
+   return next;
+  })}
  function context(){return ctx.current??(ctx.current=new AudioContext())}
  async function load(files:File[],sample=false){
   if(locked||(!files.length&&!sample))return;
@@ -48,7 +53,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
   }finally{setLoading(false)}
  }
  async function start(record:boolean){
-  if(locked)return;
+  if(locked||take)return;
   if(playing&&!record){stop();return}
   if(!photo){picker.current?.click();return}
   if(!ready){audioPicker.current?.click();return}
@@ -70,12 +75,12 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
   finally{if(run.current===session)stop()}
  }
  function number(key:keyof Options,min:number,max:number,label:string,step=1){return <label>{t[label]}<input type="number" required min={min} max={max} step={step} data-tool-input={key} value={options[key]||options[key]===0?options[key]:''} onChange={e=>change({[key]:e.target.valueAsNumber})}/></label>}
- function slider(key:keyof Options,min:number,label:string){return <label>{t[label]} <output>{options[key]}%</output><input type="range" data-tool-input={key} value={options[key]} min={min} max={100} onChange={e=>change({[key]:+e.target.value})}/></label>}
+ function slider(key:keyof Options,min:number,label:string){return <label>{t[label]} <output>{options[key]}%</output><input type="range" data-tool-input={key} value={options[key]} min={min} max={100} step={key==='x'||key==='y'?0.5:1} onChange={e=>change({[key]:+e.target.value})}/></label>}
  function fileChange(e:React.ChangeEvent<HTMLInputElement>){void load(Array.from(e.target.files??[]));e.target.value=''}
  const {x,y,w,h,length}=options;
  const status=busy?'working':take?'result':error?'error':'idle';
  return <div data-capability="headbop" data-operation="headbop" data-tool="headbop" data-state={status} data-error={error||undefined}>
- <ToolFrame id="headbop" label={title} className="studio">
+ <ToolFrame id="headbop-editor" label={title} className="studio">
  <div className={'workspace '+(photo?'loaded':'empty')} onDragOver={e=>{e.preventDefault();if(!locked)setDrag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDrag(false)}} onDrop={e=>{e.preventDefault();setDrag(false);void load(Array.from(e.dataTransfer.files))}} data-drag={drag}>
  {photo&&<div className="picture">
  <div className="stage">
@@ -86,7 +91,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  onPointerMove={e=>{const m=moving.current;if(!m)return;const box=e.currentTarget.parentElement!.getBoundingClientRect();const dx=(e.clientX-m.x)*100/box.width,dy=(e.clientY-m.y)*100/box.height,o=m.opts;
  const round=(n:number,min=0)=>Math.round(clamp(n,min));
  if(!m.corner)change({x:round(o.x+dx),y:round(o.y+dy)});
- else{const sx=m.corner.includes('r')?1:-1,sy=m.corner.includes('b')?1:-1;const w=round(o.w+dx*sx,8),h=round(o.h+dy*sy,8);change({w,h,x:round(o.x+(w-o.w)*sx/2),y:round(o.y+(h-o.h)*sy/2)})}
+ else{const sx=m.corner.includes('r')?1:-1,sy=m.corner.includes('b')?1:-1;const w=clamp(Math.round(o.w+dx*sx),8,Math.floor(o.w/2+(sx===1?100-o.x:o.x))),h=clamp(Math.round(o.h+dy*sy),8,Math.floor(o.h/2+(sy===1?100-o.y:o.y)));change({w,h,x:o.x+(w-o.w)*sx/2,y:o.y+(h-o.h)*sy/2})}
  }}>{['tl','tr','bl','br'].map(k=><i key={k} data-corner={k}/>)}<b/></div>}
  </div>
  {!take&&!playing&&!busy&&<small>{t.guide}</small>}
@@ -115,8 +120,8 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {error&&<p role="alert">{t[error]}</p>}
  {take&&<div data-tool-output="video" role="status"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a></div>}
  <div className="actions">
- {photo&&!busy&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
- {!take&&<button className={photo?'action':'action ss-secondary'} data-tool-action="run" aria-disabled={!ready||locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!photo?t.addPhotoFirst:!ready?t.chooseSong:t.makeVideo}</button>}
+ {photo&&!busy&&!take&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
+ {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
  {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null)}}>{t.startOver}</button>}
  </div>
  </div></div></ToolFrame></div>
