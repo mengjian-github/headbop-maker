@@ -24,11 +24,19 @@ function Visitor(){
  useEffect(()=>{
    setIssue(new URLSearchParams(location.search).get('sign_in')||'');
    const update=()=>void refreshAccount();
+   function openSeparately(event: MouseEvent){
+     const link=event.target instanceof Element && event.target.closest('a[data-shipsite-google-login]');
+     if(link instanceof HTMLAnchorElement && link.pathname==='/api/auth/google/start'){
+       link.target='_blank';
+       link.rel='noopener';
+     }
+   }
+   document.addEventListener('click',openSeparately,true);
    window.addEventListener('focus',update);
-   return ()=>window.removeEventListener('focus',update);
+   return ()=>{
+     document.removeEventListener('click',openSeparately,true);
+     window.removeEventListener('focus',update);
+   };
  },[]);
- return <div onClickCapture={e=>{
-   const link=(e.target as Element).closest('a');
-   if(link?.pathname==='/api/auth/google/start'){link.target='_blank';link.rel='noopener';}
- }}><AccountArea/>{issue&&<p role="status">{issue==='google_auth_not_configured'?'Google sign-in is not configured yet.':'Sign-in was not completed.'} You can edit without signing in.</p>}</div>
+ return <><AccountArea/>{issue&&<p role="status">{issue==='google_auth_not_configured'?'Google sign-in is not configured yet.':'Sign-in was not completed.'} You can edit without signing in.</p>}</>
 }
