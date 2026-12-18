@@ -22,7 +22,26 @@ function NodDiagram({ label, caption }: { label: string; caption: string }) {
   </figure>;
 }
 
+function sectionContent(section: any) {
+  return <>
+    <p className="hb-section-lead"><CopyText>{section.body}</CopyText></p>
+    {section.steps ? <ol className="hb-steps">{section.steps.map((step: any, index: number) => <li key={step.title}>
+      <span>{index + 1}</span><div><h3>{step.title}</h3><p><CopyText>{step.body}</CopyText></p></div>
+    </li>)}</ol> : null}
+    {section.items ? <Cards>{section.items.map((item: any) => <article className="hb-card" key={item.title}>
+      <h3>{item.title}</h3><p><CopyText>{item.body}</CopyText></p>
+    </article>)}</Cards> : null}
+  </>;
+}
+
+const faqTopics = new Set(["framing-and-beat", "what-you-can-make", "after-the-download", "browser-support"]);
+
 export default function HomePage({ content, config }: { content: any; config: any }) {
+  const topics = content.sections.filter((section: any) => faqTopics.has(section.id)).map((section: any) => ({
+    key: section.id,
+    question: <span id={section.id}>{section.title}</span>,
+    answer: sectionContent(section),
+  }));
   const strings = uiStringsFor(config.language);
   return <>
     <a className="hb-skip" href="#main">{strings.skip}</a>
@@ -38,8 +57,9 @@ export default function HomePage({ content, config }: { content: any; config: an
       </section>
       <div className="hb-home-sections">
         {content.sections.map((section: any) => {
+          if (faqTopics.has(section.id)) return null;
           if (section.id === "start-now") return <div key={section.id}>
-            <Section id="faq" title={strings.faq}><Faq items={content.faq} /></Section>
+            <Section id="faq" title={strings.faq}><Faq items={[...topics, ...content.faq]} /></Section>
             <Closing id={section.id} title={section.title} line={section.body} action={<a className="hb-primary" href="#headbop">{strings.makeVideo}</a>} />
           </div>;
           if (section.id === "free-tools-comparison") return <Section key={section.id} id={section.id} title={section.title}>
@@ -55,13 +75,7 @@ export default function HomePage({ content, config }: { content: any; config: an
           </Section>;
           const aside = section.id === "how-the-nod-works" ? <NodDiagram label={strings.nodDiagram} caption={strings.nodCaption} /> : undefined;
           return <Section key={section.id} id={section.id} title={section.title} aside={aside}>
-            <p className="hb-section-lead"><CopyText>{section.body}</CopyText></p>
-            {section.steps ? <ol className="hb-steps">{section.steps.map((step: any, index: number) => <li key={step.title}>
-              <span>{index + 1}</span><div><h3>{step.title}</h3><p><CopyText>{step.body}</CopyText></p></div>
-            </li>)}</ol> : null}
-            {section.items ? <Cards>{section.items.map((item: any) => <article className="hb-card" key={item.title}>
-              <h3>{item.title}</h3><p><CopyText>{item.body}</CopyText></p>
-            </article>)}</Cards> : null}
+            {sectionContent(section)}
           </Section>;
         })}
       </div>
