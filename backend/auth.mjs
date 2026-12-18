@@ -24,28 +24,39 @@ export async function auth(request,env){
  }
  if(route==='google/start'){
   if(!ready)return html?redirect('/?sign_in=google_auth_not_configured'):json({error:'google_auth_not_configured'},409);
-  const state=crypto.randomUUID();
+  const state=crypto.randomUUID(), nonce=crypto.randomUUID();
   const path=query.get('returnTo')||'/';
-  cookie('__Host-hb_flow',state+':'+encodeURIComponent(/^\/(?!\/)[^\\\s]{0,800}$/.test(path)?path:'/'),600);
-  return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri:callback,response_type:'code',scope:'openid email profile',state}));
+  cookie('__Host-hb_flow',state+':'+nonce+':'+encodeURIComponent(/^\/(?!\/)[^\\\s]{0,800}$/.test(path)?path:'/'),600);
+  return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri:callback,response_type:'code',scope:'openid email profile',state,nonce}));
  }
  if(route==='google/callback'){
-  const [state,path]=(cookies['__Host-hb_flow']||'').split(':');
+  const [state,nonce,path]=(cookies['__Host-hb_flow']||'').split(':');
   cookie('__Host-hb_flow','',0);
   const fail=()=>redirect('/?sign_in=failed');
   if(query.get('error')==='access_denied')return redirect('/?sign_in=cancelled');
-  if(!ready||!state||state!==query.get('state')||!query.get('code')||query.has('error'))return fail();
+  if(!ready||!state||!nonce||!path||state!==query.get('state')||!query.get('code')||query.has('error'))return fail();
   try{
    const target=new URL(decodeURIComponent(path),url.origin);
    if(target.origin!==url.origin)return fail();
-   const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code:query.get('code'),redirect_uri:callback,grant_type:'authorization_code'})});
+   const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',redirect:'manual',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code:query.get('code'),redirect_uri:callback,grant_type:'authorization_code'})});
    if(!token.ok)return fail();
-   const {access_token}=await token.json();
-   if(!access_token)return fail();
-   const info=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:`Bearer ${access_token}`}});
+   // OIDC Core 3.1.3.7: only trust tokens received directly over authenticated
+   // TLS from the fixed token endpoint above, never tokens supplied by a browser.
+   const {id_token,access_token}=await token.json();
+   if(!access_token||typeof id_token!=='string')return fail();
+   const parts=id_token.split('.');
+   if(parts.length!==3||!parts.every(part=>/^[A-Za-z0-9_-]+$/.test(part)))return fail();
+   const decode=part=>JSON.parse(new TextDecoder().decode(Uint8Array.from(
+    atob(part.replace(/-/g,'+').replace(/_/g,'/')),char=>char.charCodeAt(0))));
+   const {iss,aud,azp,sub,exp,iat,nonce:returnedNonce}=decode(parts[1]);
+   const now=Date.now()/1000;
+   if(decode(parts[0]).alg!=='RS256'||!['https://accounts.google.com','accounts.google.com'].includes(iss)||
+      aud!==env.GOOGLE_CLIENT_ID||(azp!==undefined&&azp!==aud)||returnedNonce!==nonce||
+      typeof sub!=='string'||!sub||!Number.isFinite(exp)||exp<=now||!Number.isFinite(iat)||iat>now+60)return fail();
+   const info=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{redirect:'manual',headers:{Authorization:`Bearer ${access_token}`}});
    if(!info.ok)return fail();
-   const {email,email_verified,name,picture}=await info.json();
-   if(!email||email_verified!==true)return fail();
+   const {sub:profileSubject,email,email_verified,name,picture}=await info.json();
+   if(profileSubject!==sub||typeof email!=='string'||!email||email_verified!==true)return fail();
    const id=crypto.randomUUID();
    await db.batch([db.prepare('DELETE FROM shipsite_sessions WHERE expires<=? OR id=?').bind(Date.now(),sid),db.prepare('INSERT INTO shipsite_sessions(id,profile,expires,host) VALUES(?,?,?,?)').bind(id,JSON.stringify({email,name,picture}),Date.now()+lifetime*1000,url.host)]);
    session(id);return redirect(target.href);
