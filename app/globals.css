@@ -382,3 +382,44 @@ body:has(.hb-home),html:has(.hb-home) { background:#f7f9f6 }
  .studio .actions {grid-template-columns:1fr 1fr}
  .studio .actions :is(.secondary,.action) {font-size:14px;padding-inline:5px}
 }
+
+/* Tutorial hero only. Keep the photo editor and policy pages independent. */
+.hb-doc-head:has(> figure > canvas) {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.hb-doc-head > figure:has(> canvas) { display: grid; justify-items: center; gap: 12px; margin: 0; }
+.hb-doc-head > figure > canvas { border-radius: 16px; }
+.hb-doc-head > figure > figcaption .action {
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  padding: 6px 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.hb-doc-head:has(> figure > canvas) > div > a { margin-top: 12px; min-height: 44px; font-weight: 650; }
+@media (min-width: 820px) {
+  .hb-doc-head:has(> figure > canvas) { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
+  .hb-doc-head > figure > canvas { min-height: min(50svh, 440px); }
+}
+.studio .desk fieldset > label:has(> select:only-child) {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 15px;
+  min-width: 0;
+}
+.studio .desk fieldset > label > select:only-child {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 10px;
+  appearance: auto;
+  font-size: 16px;
+  font-weight: 400;
+}
+@media (max-width: 520px) {
+  .hb-header .hb-brand { flex: 1 1 auto; min-width: 0; gap: 6px; font-size: 16px; line-height: 1.2; }
+  .hb-header .hb-brand img { flex: none; }
+}
