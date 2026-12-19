@@ -1,11 +1,13 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {track} from '@/lib/shipsite-events';
 import {ToolFrame} from '@/components/Layout';
 import {clamp,recorderType,type HeadbopPhoto} from '@/lib/headbop-engine';
 import {defaults,perform,prepare,type Take,type Options} from '@/lib/headbop-session';
 
 type Words=Record<string,string>;
 export default function HeadbopTool({t,title}:{t:Words;title:string}){
+ const source=useRef<'photo'|'sample'>('photo');
  const [photo,setPhoto]=useState<HeadbopPhoto|null>(null),[song,setSong]=useState<{name:string;data:AudioBuffer}|null>(null);
  const [options,setOptions]=useState(defaults),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[drag,setDrag]=useState(false);
  const [take,setTake]=useState<Take>(),[error,setError]=useState(''),[elapsed,setElapsed]=useState(0);
@@ -36,7 +38,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    }
  },[]);
  function context(){return ctx.current??(ctx.current=new AudioContext())}
- async function load(files:File[],sample=false){
+ async function load(files:File[],sample=false,entry:'picker'|'drop'='picker'){
   if(locked||(!files.length&&!sample))return;
   const pictures=files.filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp)$/i.test(f.name));
   const songs=files.filter(f=>!pictures.includes(f)&&(/^(audio|video)\//.test(f.type)||/\.(mp3|wav|m4a|ogg|aac)$/i.test(f.name)));
@@ -45,8 +47,10 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
   stop();setError('');setLoading(true);
   try{
    if(sample||pictures.length){
+    track('task_start',{tool:'headbop',source:sample?'sample':'photo',entry:sample?'sample':entry});
     const img=new Image();const url=sample?'/drawing.svg':URL.createObjectURL(pictures[0]);
     try{img.src=url;await img.decode();if(!img.naturalWidth)throw Error();
+     source.current=sample?'sample':'photo';
      setPhoto({source:img,name:sample?t.sample:pictures[0].name,width:img.naturalWidth,height:img.naturalHeight});
      change({x:50,y:38,w:59,h:42});
     }catch{setError(sample?'sampleError':'invalidImage');return}finally{if(!sample)URL.revokeObjectURL(url)}
@@ -84,10 +88,13 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  function slider(key:keyof Options,min:number,label:string){return <label>{t[label]} <output>{options[key]}%</output><input type="range" data-tool-input={key} value={options[key]} min={min} max={100} step={key==='x'||key==='y'?0.5:1} onChange={e=>change({[key]:+e.target.value})}/></label>}
  function fileChange(e:React.ChangeEvent<HTMLInputElement>){void load(Array.from(e.target.files??[]));e.target.value=''}
  const {x,y,w,h,length}=options;
+ useEffect(()=>{
+  if(take)track('task_complete',{tool:'headbop',source:source.current,format:take.format});
+ },[take]);
  const status=busy?'working':take?'result':error?'error':'idle';
- return <div data-capability="headbop" data-operation="headbop" data-tool="headbop" data-state={status} data-error={error||undefined}>
+ return <div data-shipsite-manual-tasks="true" data-capability="headbop" data-operation="headbop" data-tool="headbop" data-state={status} data-error={error||undefined}>
  <ToolFrame id="headbop-editor" label={title} className="studio">
- <div className={'workspace '+(photo?'loaded':'empty')} onDragOver={e=>{e.preventDefault();if(!locked)setDrag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDrag(false)}} onDrop={e=>{e.preventDefault();setDrag(false);void load(Array.from(e.dataTransfer.files))}} data-drag={drag}>
+ <div className={'workspace '+(photo?'loaded':'empty')} onDragOver={e=>{e.preventDefault();if(!locked)setDrag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDrag(false)}} onDrop={e=>{e.preventDefault();setDrag(false);void load(Array.from(e.dataTransfer.files),false,'drop')}} data-drag={drag}>
  {photo&&<div className="picture">
  <div className="stage">
  {take?<video aria-label={t.resultLabel} controls playsInline preload="auto" src={take.url}/>:<canvas ref={canvas} aria-label={t.previewLabel} width="720" height="1280"/>}
