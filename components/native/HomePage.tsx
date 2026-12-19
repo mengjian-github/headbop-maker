@@ -34,15 +34,18 @@ function sectionContent(section: any) {
   </>;
 }
 
-const faqTopics = new Set(["framing-and-beat", "what-you-can-make", "after-the-download", "browser-support"]);
+const faqTopics = new Set(["editor", "framing-and-beat", "how-the-nod-works", "download-and-recovery", "what-you-can-make", "after-the-download", "browser-support"]);
 
 export default function HomePage({ content, config }: { content: any; config: any }) {
+  const strings = uiStringsFor(config.language);
   const topics = content.sections.filter((section: any) => faqTopics.has(section.id)).map((section: any) => ({
     key: section.id,
     question: <span id={section.id}>{section.title}</span>,
-    answer: sectionContent(section),
+    answer: <>
+      {sectionContent(section)}
+      {section.id === "how-the-nod-works" && <NodDiagram label={strings.nodDiagram} caption={strings.nodCaption} />}
+    </>,
   }));
-  const strings = uiStringsFor(config.language);
   return <>
     <a className="hb-skip" href="#main">{strings.skip}</a>
     <SiteHeader config={config} currentPath="/" />
@@ -87,8 +90,7 @@ export default function HomePage({ content, config }: { content: any; config: an
             </table></div>
             {section.items?.map((item: any) => <p className="hb-table-note" key={item.title}><strong>{item.title}.</strong> <CopyText>{item.body}</CopyText></p>)}
           </Section>;
-          const aside = section.id === "how-the-nod-works" ? <NodDiagram label={strings.nodDiagram} caption={strings.nodCaption} /> : undefined;
-          return <Section key={section.id} id={section.id} title={section.title} aside={aside}>
+          return <Section key={section.id} id={section.id} title={section.title}>
             {sectionContent(section)}
           </Section>;
         })}
