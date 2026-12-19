@@ -18,7 +18,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-19 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a5633cf8-8fc-infra-qa)
 
 ## Lessons
 - 2026-12-17 · Keep writing contact path/payload and event props/occurred_at alongside legacy fields from the original D1 schema. — why: Legacy columns alone stored submissions and events but did not feed the inbox or funnel readers. (from run_97dd5a7a-a5c)
