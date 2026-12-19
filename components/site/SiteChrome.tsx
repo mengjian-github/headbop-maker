@@ -11,7 +11,7 @@ function Brand({config}:Props){
 }
 export function SiteHeader({config,currentPath:fallback}:Props){
   const currentPath=usePathname() || fallback || '/';
-  return <Header actions={<Visitor/>} className="hb-header" brand={<Brand config={config}/>} links={config.nav.map(link=><a key={link.href} href={link.href} aria-current={currentPath===link.href?'page':undefined}>{link.label}</a>)}/>;
+  return <><Header actions={<Visitor/>} className="hb-header" brand={<Brand config={config}/>} links={config.nav.map(link=><a key={link.href} href={link.href} aria-current={currentPath===link.href?'page':undefined}>{link.label}</a>)}/><LoginStatus/></>;
 }
 export function SiteFooter({config,currentPath='/'}:Props){
   return <Footer className="hb-footer" smallprint={<p className="hb-footer-note">{config.footerNote}</p>}>
@@ -20,9 +20,7 @@ export function SiteFooter({config,currentPath='/'}:Props){
   </Footer>
 }
 function Visitor(){
- const [issue,setIssue]=useState('');
  useEffect(()=>{
-   setIssue(new URLSearchParams(location.search).get('sign_in')||'');
    const update=()=>void refreshAccount();
    function openSeparately(event: MouseEvent){
      const link=event.target instanceof Element && event.target.closest('a[data-shipsite-google-login]');
@@ -38,5 +36,10 @@ function Visitor(){
      window.removeEventListener('focus',update);
    };
  },[]);
- return <><AccountArea/>{issue&&<p role="status">{issue==='google_auth_not_configured'?'Google sign-in is not configured yet.':'Sign-in was not completed.'} You can edit without signing in.</p>}</>
+ return <AccountArea className="hb-visitor" labels={{signIn:"Sign in with Google",comingSoon:"Google sign-in unavailable"}}/>;
+}
+function LoginStatus(){
+ const [issue,setIssue]=useState('');
+ useEffect(()=>{setIssue(new URLSearchParams(location.search).get('sign_in')||'');},[]);
+ return issue ? <p className="ss-container hb-login-status" role="status">{issue==='google_auth_not_configured'?'Google sign-in is not configured yet.':'Sign-in was not completed.'} You can edit without signing in.</p> : null;
 }

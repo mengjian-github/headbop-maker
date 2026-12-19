@@ -423,3 +423,17 @@ body:has(.hb-home),html:has(.hb-home) { background:#f7f9f6 }
   .hb-header .hb-brand { flex: 1 1 auto; min-width: 0; gap: 6px; font-size: 16px; line-height: 1.2; }
   .hb-header .hb-brand img { flex: none; }
 }
+
+.hb-visitor {
+  --accent: var(--ink);
+  --on-accent: white;
+  --text: var(--ink);
+  font-size: var(--step--1);
+  line-height: 1.25;
+}
+.hb-login-status {
+  white-space: normal;
+  text-wrap: balance;
+  font-size: var(--step--1);
+  color: var(--ink);
+}
