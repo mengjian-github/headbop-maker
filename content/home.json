@@ -275,6 +275,10 @@
     {
       "question": "Who runs Headbop Maker?",
       "answer": "An independent site run by its owner. There is no company or brand behind it, and it is not affiliated with any tool it names."
+    },
+    {
+      "question": "Is there anything to refund or cancel?",
+      "answer": "No. There is no account, no subscription and no paid tier on this site, so there is nothing to refund or cancel. Make your clips with the free editor, and download them as often as you like."
     }
   ],
   "schema": {
@@ -333,6 +337,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "An independent site run by its owner. There is no company or brand behind it, and it is not affiliated with any tool it names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there anything to refund or cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no account, no subscription and no paid tier on this site, so there is nothing to refund or cancel. Make your clips with the free editor, and download them as often as you like."
             }
           }
         ]

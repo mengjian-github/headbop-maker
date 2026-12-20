@@ -238,10 +238,12 @@ export type OfferCardProps = Marks & {
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
+  /** One verifiable line under the card: the free tool already makes the whole clip from one photo. */
+  sampleLine?: string;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, sampleLine, headingLevel = 3, ...marks }: OfferCardProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot(moment, marks.experiment, !!offer && !!title?.trim());
   const titleId = useTitleId();
@@ -252,6 +254,8 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
+      {/* Free first, on this page's own tool: one verifiable line under the plan's offer, before the terms. */}
+      <p style={look.aside}>{sampleLine}</p>
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );
@@ -294,9 +298,11 @@ export type WaitCompareProps = Marks & {
   strong?: boolean;
   /** The light line's close control's accessible name ("Hide"); the line is dismissible only with it. */
   dismissLabel?: string;
+  /** One verifiable line under the plan's offer: the free tool already makes the whole clip from one photo. */
+  sampleLine?: string;
 };
 
-export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, sampleLine, ...marks }: WaitCompareProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot("wait", marks.experiment, !!offer && !!title?.trim() && waitIsComparable(freeSeconds, paidSeconds));
   const titleId = useTitleId();
@@ -333,6 +339,8 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
         </div>
       </dl>
       <Checkout moment="wait" offer={offer} marks={marks} />
+      {/* Free first, on this page's own tool: one verifiable line under the plan's offer. */}
+      <p style={look.aside}>{sampleLine}</p>
     </section>
   );
 }
@@ -373,9 +381,11 @@ export type LimitCardProps = Marks & {
   formatValue?: (value: number) => string;
   /** The card's id, for the control's aria-describedby. */
   id?: string;
+  /** One verifiable line under the card: the free tool already makes the whole clip from one photo. */
+  sampleLine?: string;
 };
 
-export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, sampleLine, ...marks }: LimitCardProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot("limit", marks.experiment, !!offer && !!title?.trim()
     && allowanceIsComparable(limit) && (limit.paid !== null || !!unlimitedLabel?.trim()));
@@ -396,6 +406,8 @@ export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, u
         </div>
       </dl>
       <Checkout moment="limit" offer={offer} marks={marks} />
+      {/* Free first, on this page's own tool: one verifiable line under the plan's offer. */}
+      <p style={look.aside}>{sampleLine}</p>
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </div>
   );

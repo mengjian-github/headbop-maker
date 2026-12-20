@@ -4,6 +4,7 @@ import {bops,type Bop} from '@/lib/bops';
 import {ToolFrame} from '@/components/Layout';
 import {clamp,recorderType,type HeadbopPhoto} from '@/lib/headbop-engine';
 import {defaults,perform,prepare,type Take,type Options} from '@/lib/headbop-session';
+import {track} from '@/lib/shipsite-events';
 
 type Words=Record<string,string>;
 export default function HeadbopTool({t,title}:{t:Words;title:string}){
@@ -14,6 +15,13 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const moving=useRef<{x:number;y:number;opts:Options;corner:string}|null>(null);
  const [template,setTemplate]=useState<Bop>();
  const [modified,setModified]=useState(false);
+ const trackedResult=useRef(false);
+ useEffect(()=>{
+   if(!take||trackedResult.current)return;
+   trackedResult.current=true;
+   const seconds=Math.round(take.duration*10)/10;
+   track('task_result_shown',{format:take.format||'webm',duration_seconds:seconds>0?String(seconds):''});
+ },[take]);
  useEffect(()=>{
    if(!template||!modified)return;
    function warn(event:BeforeUnloadEvent){event.preventDefault();event.returnValue=true}
@@ -144,7 +152,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {busy&&<div role="status">{elapsed>=length?t.checking:t.rendering}<progress max={length} value={elapsed} aria-label={t.makingVideo}/><small>{t.keepVisible}</small></div>}
  {loading&&<p role="status">{t.loading}</p>}
  {error&&<p role="alert">{t[error]}</p>}
- {take&&<div data-tool-output="video" role="status"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a></div>}
+ {take&&<div data-tool-output="video" role="status" data-demo-run="export"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a><small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small></div>}
  <div className="actions">
  {photo&&!busy&&!take&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
  {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
