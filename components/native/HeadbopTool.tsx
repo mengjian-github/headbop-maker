@@ -37,6 +37,9 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
      if(!preset) change({heads:4});
      void load([],true,preset);
      history.replaceState(history.state,'','/');
+   }else{
+     const bpm=Number(new URLSearchParams(location.search).get('bpm'));
+     if(Number.isInteger(bpm)&&bpm>=40&&bpm<=240) change({tempo:bpm,original:bpm});
    }
  },[]);
  function context(){return ctx.current??(ctx.current=new AudioContext())}

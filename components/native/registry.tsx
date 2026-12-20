@@ -1,3 +1,4 @@
+import Music from "./Music";
 import Templates from "./Templates";
 import Guide from "./Guide";
 import type { ComponentType } from "react";
@@ -26,6 +27,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/how-to-make-a-headbop-animation/": Guide,
   "/headbop-templates/": Templates,
+  "/headbop-maker-with-music/": Music,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

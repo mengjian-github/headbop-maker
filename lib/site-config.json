@@ -69,6 +69,18 @@
       "publicExposure": true
     },
     {
+      "path": "/headbop-maker-with-music/",
+      "contentKey": "music",
+      "title": "Headbop Maker with Music – Tap Tempo & BPM Calculator",
+      "description": "Tap along to your song, check the BPM against a beat and send it to Headbop Maker. Sync a photo to local music and export a video without signing in.",
+      "index": true,
+      "canonical": "/headbop-maker-with-music/",
+      "navLabel": "Tap tempo",
+      "role": "guide",
+      "indexPolicy": "index",
+      "publicExposure": true
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy | Headbop Maker",
@@ -794,6 +806,7 @@
           "href": "/"
         },
         { "label": "Templates", "href": "/headbop-templates/" },
+        { "label": "Tap tempo", "href": "/headbop-maker-with-music/" },
         {
           "label": "Contact Headbop Maker",
           "href": "/contact/"

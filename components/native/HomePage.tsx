@@ -55,7 +55,7 @@ export default function HomePage({ content, config }: { content: any; config: an
           <h1 id="home-title">{content.h1}</h1>
           <HeadbopTool t={strings} title={content.h1} />
           <p className="hb-hero-intro"><CopyText>{content.heroText}</CopyText></p>
-          <a href="/how-to-make-a-headbop-animation/">How to make a Headbop animation with four heads</a>
+          <a href="/how-to-make-a-headbop-animation/">How to make a Headbop animation with four heads</a><p><a href="/headbop-maker-with-music/">Tap to find your song’s BPM</a></p>
         </div>
       </section>
       <div className="hb-home-sections">

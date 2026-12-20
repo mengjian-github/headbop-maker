@@ -39,7 +39,7 @@ export default function Templates({config,content}:{config:any;content:any}){
  const [active,setActive]=useState('');
  return <><SiteHeader config={config} currentPath="/headbop-templates/"/><main id="main" className="ss-main hb-doc">
  <Section><h1>{content.h1}</h1><p><CopyText>{content.heroText}</CopyText></p>
- <Cards>{bops.map(item=><Preview key={item.id} item={item} playing={active===item.id} toggle={()=>setActive(active===item.id?'':item.id)}/>)}</Cards></Section>
+ <Cards>{bops.map(item=><Preview key={item.id} item={item} playing={active===item.id} toggle={()=>setActive(active===item.id?'':item.id)}/>)}</Cards><p><a href="/headbop-maker-with-music/">Tap to find your song’s BPM</a></p></Section>
  <Section title="Make a clip from a template">
  <p>Try the slow single owl for a sleepy reaction, or the four foxes for a fast chorus. Four heads repeat one face from small to large on the same beat.</p>
  <ol><li>Choose Use template. Keep the drawing or replace it with a photo. The tempo, intensity and layout stay in place.</li><li>Drag the box around the head and resize it at the corners. Preview with the built-in beat.</li><li>Make the video, replay it and download the 720 × 1280 WebM with sound. Files stay on your device. No sign-in needed.</li></ol>
