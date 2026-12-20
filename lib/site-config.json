@@ -57,6 +57,18 @@
       "publicExposure": true
     },
     {
+      "path": "/headbop-for-tiktok/",
+      "contentKey": "headbop-for-tiktok",
+      "title": "Headbop for TikTok – Vertical 9:16 Export Guide | Headbop Maker",
+      "description": "Export a beat-synced head bop video sized for TikTok: vertical 9:16 framing, beat alignment with tap tempo, and fixes for aspect and export problems.",
+      "index": true,
+      "canonical": "/headbop-for-tiktok/",
+      "navLabel": "TikTok guide",
+      "role": "guide",
+      "indexPolicy": "index",
+      "publicExposure": true
+    },
+    {
       "path": "/headbop-templates/",
       "contentKey": "templates",
       "title": "Headbop Templates – 10 Animated Presets | Headbop Maker",
@@ -209,6 +221,10 @@
     {
       "href": "/how-to-make-a-headbop-animation/",
       "label": "Tutorial"
+    },
+    {
+      "href": "/headbop-for-tiktok/",
+      "label": "TikTok guide"
     },
     {
       "label": "Meme maker",
@@ -823,6 +839,10 @@
         {
           "label": "Templates",
           "href": "/headbop-templates/"
+        },
+        {
+          "label": "TikTok guide",
+          "href": "/headbop-for-tiktok/"
         },
         {
           "label": "Tap tempo",
