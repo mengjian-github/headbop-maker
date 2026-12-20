@@ -1,0 +1,81 @@
+{
+  "title": "Headbop Meme Maker – Free Export, No Watermark | Headbop Maker",
+  "description": "Turn a photo of yourself or your pet into a head bop meme video. Frame the head, pick a beat preset, and export a watermark-free video – free, no account.",
+  "h1": "Make a Headbop Meme Video from One Photo",
+  "heroText": "The editor is right here. Frame a head, pick a beat, and take home a watermark-free meme headbop video – nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Browse beat presets",
+      "href": "/headbop-templates/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The meme maker is on this page",
+      "body": "Below is the same Headbop Maker editor as on the home page, starting empty. The animated presets from /headbop-templates/ work as meme starting points: load one, frame a head, and you are already making a head bop meme. No account, no upload, no watermark on the result."
+    },
+    {
+      "id": "learn-with-the-sample",
+      "title": "Start with the sample image",
+      "body": "Load the sample image first and practice the one move that makes or breaks a meme headbop video: framing the head.",
+      "items": [
+        {
+          "title": "Drag the head frame down to the chin",
+          "body": "Position the frame so it ends at the chin."
+        },
+        {
+          "title": "Leave the neck outside the frame",
+          "body": "The nod pivots at the neck with a soft edge, so the shoulders and background stay still while the head moves."
+        }
+      ]
+    },
+    {
+      "id": "use-your-photo",
+      "title": "Swap in your own photo – or your pet's",
+      "body": "Once the sample makes sense, import one local image from your phone or computer. It is decoded and processed on your device and never uploaded. Pets and original drawings work because the head does not need to look human – the same chin-and-neck framing applies."
+    },
+    {
+      "id": "beat-presets",
+      "title": "Where the beat and intensity presets come from",
+      "body": "Each preset is a fixed tempo (BPM) and dip-depth value, and the nod phase is computed from one audio clock. That means the same image with the same preset and settings produces the same result every time – and what you hear in the preview is what the export plays back."
+    },
+    {
+      "id": "export",
+      "title": "Export a clean, ready-to-post file",
+      "body": "Export gives you a watermark-free vertical video with sound, rendered locally on your device. No account, no payment. The file is MP4 or WebM depending on your browser's support, and it is named to match its real container so you always know what you saved."
+    },
+    {
+      "id": "where-to-post",
+      "title": "Where to post it and what size to expect",
+      "body": "The export is a vertical clip suited to short-video feeds and chat apps. The exact resolution and format depend on your device and browser – we promise no fixed dimensions and no platform-specific specs, because the honest answer is: it comes out as your device renders it."
+    },
+    {
+      "id": "make-another",
+      "title": "Make another one",
+      "body": "Scroll back up to the editor, import a new photo, and make another head bop meme – a new song, a new pet, a new friend's face. The whole flow stays free and on your device. If you want to add your own track instead of the built-in beats, the with-music guide at /headbop-maker-with-music/ walks through it, and /how-to-make-a-headbop-animation/ covers the four-head layout from one photo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do pet photos work?",
+      "answer": "Yes. The head does not need to look human – frame to the chin, keep the neck out, and the same nod works on cats, dogs or a drawing."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. There is no sign-up, no login and no payment anywhere in the flow."
+    },
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. The image is decoded and processed locally in your browser and is never uploaded."
+    },
+    {
+      "question": "Why does my browser save a WebM instead of an MP4?",
+      "answer": "The export uses whichever container your browser can encode. Some browsers record WebM natively, so the file is named WebM to match its real container – it still plays with sound."
+    },
+    {
+      "question": "The nod lands off the beat – what do I adjust?",
+      "answer": "The nod phase runs off one audio clock, so if it drifts, check your preset's tempo against your track and nudge the first-beat alignment before re-exporting; the preview will show you the corrected timing before you save."
+    }
+  ]
+}

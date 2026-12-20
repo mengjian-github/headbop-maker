@@ -1,4 +1,5 @@
 import Music from "./Music";
+import MemeMaker from "./MemeMaker";
 import Templates from "./Templates";
 import Guide from "./Guide";
 import type { ComponentType } from "react";
@@ -28,6 +29,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-make-a-headbop-animation/": Guide,
   "/headbop-templates/": Templates,
   "/headbop-maker-with-music/": Music,
+  "/headbop-meme-maker/": MemeMaker,
+
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

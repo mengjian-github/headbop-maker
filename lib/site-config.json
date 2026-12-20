@@ -59,7 +59,7 @@
     {
       "path": "/headbop-templates/",
       "contentKey": "templates",
-      "title": "Headbop Templates \u2013 10 Animated Presets | Headbop Maker",
+      "title": "Headbop Templates – 10 Animated Presets | Headbop Maker",
       "description": "Preview five original drawings at different beats. Make a single or four-head video with the drawing or your own photo, free in your browser.",
       "index": true,
       "canonical": "/headbop-templates/",
@@ -188,6 +188,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/headbop-meme-maker/",
+      "contentKey": "headbop-meme-maker",
+      "role": "landing_variant",
+      "title": "Headbop Meme Maker – Free Export, No Watermark",
+      "description": "Turn a photo of yourself or your pet into a head bop meme video. Frame the head, pick a beat preset, and export a watermark-free video – free, no account.",
+      "index": true,
+      "navLabel": "Meme maker",
+      "lastModified": "2026-12-20",
+      "canonical": "/headbop-meme-maker/"
     }
   ],
   "nav": [
@@ -198,6 +209,10 @@
     {
       "href": "/how-to-make-a-headbop-animation/",
       "label": "Tutorial"
+    },
+    {
+      "label": "Meme maker",
+      "href": "/headbop-meme-maker/"
     }
   ],
   "navGroups": [],
@@ -805,8 +820,18 @@
           "label": "Editor",
           "href": "/"
         },
-        { "label": "Templates", "href": "/headbop-templates/" },
-        { "label": "Tap tempo", "href": "/headbop-maker-with-music/" },
+        {
+          "label": "Templates",
+          "href": "/headbop-templates/"
+        },
+        {
+          "label": "Tap tempo",
+          "href": "/headbop-maker-with-music/"
+        },
+        {
+          "label": "Meme maker",
+          "href": "/headbop-meme-maker/"
+        },
         {
           "label": "Contact Headbop Maker",
           "href": "/contact/"
