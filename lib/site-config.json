@@ -57,6 +57,18 @@
       "publicExposure": true
     },
     {
+      "path": "/headbop-templates/",
+      "contentKey": "templates",
+      "title": "Headbop Templates \u2013 10 Animated Presets | Headbop Maker",
+      "description": "Preview five original drawings at different beats. Make a single or four-head video with the drawing or your own photo, free in your browser.",
+      "index": true,
+      "canonical": "/headbop-templates/",
+      "navLabel": "Templates",
+      "role": "guide",
+      "indexPolicy": "index",
+      "publicExposure": true
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy | Headbop Maker",
@@ -781,6 +793,7 @@
           "label": "Editor",
           "href": "/"
         },
+        { "label": "Templates", "href": "/headbop-templates/" },
         {
           "label": "Contact Headbop Maker",
           "href": "/contact/"

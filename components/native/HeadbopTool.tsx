@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {bops,type Bop} from '@/lib/bops';
 import {ToolFrame} from '@/components/Layout';
 import {clamp,recorderType,type HeadbopPhoto} from '@/lib/headbop-engine';
 import {defaults,perform,prepare,type Take,type Options} from '@/lib/headbop-session';
@@ -30,13 +31,16 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    return next;
   })}
  useEffect(()=>{
-   if(new URLSearchParams(location.search).get('template')==='four'){
-     change({heads:4}); void load([],true);
+   const id=new URLSearchParams(location.search).get('template');
+   const preset=bops.find(item=>item.id===id);
+   if(id==='four'||preset){
+     if(!preset) change({heads:4});
+     void load([],true,preset);
      history.replaceState(history.state,'','/');
    }
  },[]);
  function context(){return ctx.current??(ctx.current=new AudioContext())}
- async function load(files:File[],sample=false){
+ async function load(files:File[],sample=false,preset?:Bop){
   if(locked||(!files.length&&!sample))return;
   const pictures=files.filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp)$/i.test(f.name));
   const songs=files.filter(f=>!pictures.includes(f)&&(/^(audio|video)\//.test(f.type)||/\.(mp3|wav|m4a|ogg|aac)$/i.test(f.name)));
@@ -45,10 +49,10 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
   stop();setError('');setLoading(true);
   try{
    if(sample||pictures.length){
-    const img=new Image();const url=sample?'/drawing.svg':URL.createObjectURL(pictures[0]);
+    const img=new Image();const url=sample?preset?.url??'/drawing.svg':URL.createObjectURL(pictures[0]);
     try{img.src=url;await img.decode();if(!img.naturalWidth)throw Error();
-     setPhoto({source:img,name:sample?t.sample:pictures[0].name,width:img.naturalWidth,height:img.naturalHeight});
-     change({x:50,y:38,w:59,h:42});
+     setPhoto({source:img,name:sample?preset?.name??t.sample:pictures[0].name,width:img.naturalWidth,height:img.naturalHeight});
+     change(preset?.options??{x:50,y:38,w:59,h:42});
     }catch{setError(sample?'sampleError':'invalidImage');return}finally{if(!sample)URL.revokeObjectURL(url)}
    }
    if(songs.length){
@@ -109,7 +113,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {!photo&&<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 35v6q0 5 5 5h26q5 0 5-5v-6M28 35V9M15 22 28 9l13 13"/></svg>}
  {photo&&<strong>{photo.name}</strong>}
  <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
- {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button></>}
+ {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>

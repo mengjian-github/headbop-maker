@@ -1,3 +1,4 @@
+import Templates from "./Templates";
 import Guide from "./Guide";
 import type { ComponentType } from "react";
 
@@ -24,6 +25,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/how-to-make-a-headbop-animation/": Guide,
+  "/headbop-templates/": Templates,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,
