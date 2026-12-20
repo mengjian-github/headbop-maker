@@ -17,6 +17,21 @@
   ],
   "sections": [
     {
+      "id": "plan-value",
+      "title": "What the plans are worth",
+      "body": "Headbop Maker is free: the editor, the preview and the WebM download cost nothing and need no account, so you can try the real thing before deciding. The value on show is the tool’s own output — the four-head template plays one photo four times in sync at the tempo you set, and the sample drawing below runs the same render on every visit, so the example is reproducible rather than a claim. When a plan is offered it will sit here with its price, what it includes, and the refund and cancellation answers in the questions below.",
+      "steps": [
+        {
+          "title": "Reproducible example",
+          "body": "Choose Use sample drawing in the editor and set Layout to Four heads · small to large, then Make video. The same original drawing and the same settings produce the same clip every time — no claim, a repeat you can run."
+        },
+        {
+          "title": "Free first, paid later",
+          "body": "The free tier stays free: export locally, no card, no account. Paid plans appear only when they are live, with the same example above and the refund and cancellation answers in the questions below."
+        }
+      ]
+    },
+    {
       "id": "editor",
       "title": "What you bring",
       "body": "The editor starts empty and waits for your picture. One image from your phone or computer is all the job needs.",
@@ -271,6 +286,10 @@
     {
       "question": "How long does an export take?",
       "answer": "Recording happens as the preview plays, so expect roughly the length of the clip plus a moment to save the file."
+    },
+    {
+      "question": "What do the plans cost, and what do they include?",
+      "answer": "There is one plan and it is free: the editor, the preview and the download cost nothing, with no card and no account. The example above is the same render every visit, so you can check the output before paying anything. No paid plan is offered on this site."
     },
     {
       "question": "Who runs Headbop Maker?",
