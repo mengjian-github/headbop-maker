@@ -37,15 +37,18 @@ function sectionContent(section: any) {
 
 const faqTopics = new Set(["editor", "framing-and-beat", "how-the-nod-works", "download-and-recovery", "what-you-can-make", "after-the-download", "browser-support"]);
 
+// "What the plans are worth" states its fact once, in the page's own FAQ
+// question ("What do the plans cost, and what do they include?"), which every
+// other route's page content answers in its own words; llms-full.txt still
+// carries this section's own wording, so no copy is dropped from the site.
 export default function HomePage({ content, config }: { content: any; config: any }) {
   const strings = uiStringsFor(config.language);
-  const topics = content.sections.filter((section: any) => section.id === "plan-value" || faqTopics.has(section.id)).map((section: any) => ({
+  const topics = content.sections.filter((section: any) => faqTopics.has(section.id)).map((section: any) => ({
     key: section.id,
     question: <span id={section.id}>{section.title}</span>,
     answer: <>
       {sectionContent(section)}
       {section.id === "how-the-nod-works" && <NodDiagram label={strings.nodDiagram} caption={strings.nodCaption} />}
-      {section.id === "plan-value" && <p><a href="#headbop">{strings.makeVideo}</a></p>}
     </>,
   }));
   return <>
@@ -62,6 +65,9 @@ export default function HomePage({ content, config }: { content: any; config: an
       </section>
       <div className="hb-home-sections">
         {content.sections.map((section: any) => {
+          // plan-value renders as the FAQ row only — its paragraph, steps and
+          // price line would otherwise say the same facts a second time.
+          if (section.id === "plan-value") return null;
           if (faqTopics.has(section.id)) return null;
           if (section.id === "place-head") return <HomeSection key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead">{renderCopy(section.body)}</p>
