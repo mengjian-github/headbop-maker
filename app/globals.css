@@ -444,10 +444,25 @@ body:has(.hb-home),html:has(.hb-home) { background:#f7f9f6 }
   --gutter: var(--ss-group);
   text-align: center;
 }
-.bop-gallery article {
-  padding-inline: var(--ss-related);
+.bop-gallery > article.ss-stack {
+  min-inline-size: 0;
+  flex: 0 0 min(100%, 19rem);
+  padding-inline: 0;
   align-items: center;
   scroll-margin-block-start: var(--ss-section);
+}
+@media (min-width: 35rem) {
+  .bop-gallery > article.ss-stack {
+    flex-basis: min(19rem, calc((100% - var(--ss-group))/2 - 0.5px));
+  }
+}
+@media (min-width: 64rem) {
+  .bop-gallery > article.ss-stack {
+    flex-basis: calc((100% - 3 * var(--ss-group))/4 - 0.5px);
+  }
+  .bop-gallery > article.ss-stack h2 {
+    font-size: clamp(1.65rem, 2.53vw, 2.1rem);
+  }
 }
 .bop-gallery article :is(button, a) {
   display: inline-flex;
