@@ -211,6 +211,18 @@
       "navLabel": "Meme maker",
       "lastModified": "2026-12-20",
       "canonical": "/headbop-meme-maker/"
+    },
+    {
+      "path": "/pet-headbop-maker/",
+      "contentKey": "pet-headbop-maker",
+      "role": "landing_variant",
+      "title": "Pet Headbop Maker – Free Dog & Cat Headbop Video, No Watermark",
+      "description": "Turn a dog or cat photo into a head bop video. Frame the head by hand, pick a beat preset, and export a watermark-free pet headbop video – free, no account.",
+      "index": true,
+      "navLabel": "Pet Headbop Maker",
+      "lastModified": "2026-12-20",
+      "indexPolicy": "index",
+      "canonical": "/pet-headbop-maker/"
     }
   ],
   "nav": [
@@ -229,6 +241,10 @@
     {
       "label": "Meme maker",
       "href": "/headbop-meme-maker/"
+    },
+    {
+      "label": "Pet Headbop Maker",
+      "href": "/pet-headbop-maker/"
     }
   ],
   "navGroups": [],
@@ -851,6 +867,10 @@
         {
           "label": "Meme maker",
           "href": "/headbop-meme-maker/"
+        },
+        {
+          "label": "Pet Headbop Maker",
+          "href": "/pet-headbop-maker/"
         },
         {
           "label": "Contact Headbop Maker",

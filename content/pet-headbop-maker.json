@@ -1,0 +1,64 @@
+{
+  "title": "Pet Headbop Maker – Free Dog & Cat Headbop Video, No Watermark | Headbop Maker",
+  "description": "Turn a dog or cat photo into a head bop video. Frame the head by hand, pick a beat preset, and export a watermark-free pet headbop video – free, no account.",
+  "h1": "Make a Pet Headbop Video from One Photo",
+  "heroText": "The editor is right here. Frame your dog's or cat's head, pick a beat, and take home a watermark-free headbop for pets – nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Browse beat presets",
+      "href": "/headbop-templates/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The pet headbop maker is on this page",
+      "body": "Below is the same Headbop Maker editor as on the home page, starting empty. It is built for a pet photo: frame the head by hand with the drag handles, so no face detection is involved and any clear photo of your dog or cat works. Start with /headbop-templates/, frame the head, and you are already making a dog headbop or a cat headbop. No account, no upload, no watermark on the result."
+    },
+    {
+      "id": "long-ears-and-whiskers",
+      "title": "Frame long ears and whiskers without cropping them off",
+      "body": "A pet head is not a human head, so frame it by its chin line instead of its eyes. Pull the frame down until it ends at the chin, and leave the neck outside the frame: the nod pivots at the neck with a soft edge, so the shoulders and background stay still while the head moves. Give long ears and whiskers a little room inside the frame before you export – once they sit outside the crop, a dog headbop loses them on every dip. The same chin-line framing works for a cat headbop, whatever the whisker length."
+    },
+    {
+      "id": "pet-worked-example",
+      "title": "A worked example: from one dog photo to a headbop for pets",
+      "body": "Try this once with your own pet photo: 1) Load the sample drawing first and drag the head frame down to the chin line. 2) Leave the neck outside the frame and watch the shoulders stay still while the head nods. 3) Swap in your dog or cat photo – it is decoded and processed on your device and never uploaded. 4) Re-frame to the chin line, leaving a little room for the ears and whiskers. 5) Pick a beat preset, press play, and check that each dip lands on the beat before you export."
+    },
+    {
+      "id": "pet-photo-to-beat",
+      "title": "From a pet photo to the beat: presets and export",
+      "body": "Each beat preset is a fixed tempo (BPM) and dip-depth value, and the nod phase is computed from one audio clock – so the same pet photo with the same preset produces the same headbop for pets every time, and what you hear in the preview is what the export plays back. Export gives you a watermark-free vertical video with sound, rendered locally on your device: no account, no payment, no watermark. The file is MP4 or WebM depending on your browser's support and is named to match its real container. The animated presets at /headbop-templates/ are a fast starting point, and if you want your own track behind the nod, the with-music guide at /headbop-maker-with-music/ walks through it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do dog photos work for a dog headbop?",
+      "answer": "Yes. Frame to the chin line, leave the neck outside the frame, and give the ears room inside the crop – the same nod that works on a face works on a dog, with no face detection involved."
+    },
+    {
+      "question": "Do cat photos work for a cat headbop?",
+      "answer": "Yes. Cats work exactly the same way: chin-line framing, neck outside the frame, and a little space left for the whiskers so they never leave the crop."
+    },
+    {
+      "question": "Can I use a photo of a bird?",
+      "answer": "Yes. The head does not need to look human or even mammalian – frame the head at the chin line, keep the neck out of the frame, and the nod works on a bird photo too."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The pet headbop maker is free: there is no sign-up, no login and no payment anywhere in the flow."
+    },
+    {
+      "question": "Does my pet photo leave my device?",
+      "answer": "No. The image is decoded and processed locally in your browser and is never uploaded."
+    },
+    {
+      "question": "Why does my browser save a WebM instead of an MP4?",
+      "answer": "The export uses whichever container your browser can encode. Some browsers record WebM natively, so the file is named WebM to match its real container – it still plays with sound, with no watermark."
+    },
+    {
+      "question": "The nod lands off the beat – what do I adjust?",
+      "answer": "The nod phase runs off one audio clock, so if it drifts, check your preset's tempo against your track and nudge the first-beat alignment before re-exporting; the preview will show you the corrected timing before you save."
+    }
+  ]
+}

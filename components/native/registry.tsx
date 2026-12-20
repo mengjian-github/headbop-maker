@@ -1,5 +1,6 @@
 import Music from "./Music";
 import MemeMaker from "./MemeMaker";
+import PetMaker from "./PetMaker";
 import Templates from "./Templates";
 import Guide from "./Guide";
 import TikTokGuide from "./TikTokGuide";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/headbop-templates/": Templates,
   "/headbop-maker-with-music/": Music,
   "/headbop-meme-maker/": MemeMaker,
+  "/pet-headbop-maker/": PetMaker,
 
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
