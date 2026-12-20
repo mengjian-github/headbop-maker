@@ -39,12 +39,13 @@ const faqTopics = new Set(["editor", "framing-and-beat", "how-the-nod-works", "d
 
 export default function HomePage({ content, config }: { content: any; config: any }) {
   const strings = uiStringsFor(config.language);
-  const topics = content.sections.filter((section: any) => faqTopics.has(section.id)).map((section: any) => ({
+  const topics = content.sections.filter((section: any) => section.id === "plan-value" || faqTopics.has(section.id)).map((section: any) => ({
     key: section.id,
     question: <span id={section.id}>{section.title}</span>,
     answer: <>
       {sectionContent(section)}
       {section.id === "how-the-nod-works" && <NodDiagram label={strings.nodDiagram} caption={strings.nodCaption} />}
+      {section.id === "plan-value" && <p><a href="#headbop">{strings.makeVideo}</a></p>}
     </>,
   }));
   return <>

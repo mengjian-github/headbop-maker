@@ -1,6 +1,7 @@
 const NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const ALLOWED = new Set([
-  "page_view", "task_start", "task_complete", "task_error", "export",
+  // task_result_shown is the measurement truth the owner asked for: the moment a visitor gets a result.
+  "page_view", "task_start", "task_complete", "task_error", "export", "task_result_shown",
   "paywall_shown", "cta_click", "price_view", "first_paid_use",
   "checkout_cancel_return", "checkout_failure_return",
 ]);
