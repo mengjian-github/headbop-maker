@@ -12,6 +12,14 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const [take,setTake]=useState<Take>(),[error,setError]=useState(''),[elapsed,setElapsed]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),picker=useRef<HTMLInputElement>(null),audioPicker=useRef<HTMLInputElement>(null),ctx=useRef<AudioContext|null>(null),run=useRef<AbortController|null>(null),form=useRef<HTMLFieldSetElement>(null);
  const moving=useRef<{x:number;y:number;opts:Options;corner:string}|null>(null);
+ const [template,setTemplate]=useState<Bop>();
+ const [modified,setModified]=useState(false);
+ useEffect(()=>{
+   if(!template||!modified)return;
+   function warn(event:BeforeUnloadEvent){event.preventDefault();event.returnValue=true}
+   window.addEventListener('beforeunload',warn);
+   return ()=>window.removeEventListener('beforeunload',warn);
+ },[template,modified]);
  const local=options.source==='local';
  const ready=!!photo&&(!local||!!song);
  const locked=busy||loading;
@@ -24,7 +32,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
   }
  },[photo,options,playing,busy,take,local,elapsed]);
  function stop(){run.current?.abort();run.current=null;setBusy(false);setPlaying(false)}
- function change(patch:Partial<Options>){stop();setError('');setTake(undefined);setElapsed(0);setOptions(v=>{
+ function change(patch:Partial<Options>){if(template)setModified(true);stop();setError('');setTake(undefined);setElapsed(0);setOptions(v=>{
    const next={...v,...patch};
    next.x=clamp(next.x,next.w/2,100-next.w/2);
    next.y=clamp(next.y,next.h/2,100-next.h/2);
@@ -54,6 +62,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    if(sample||pictures.length){
     const img=new Image();const url=sample?preset?.url??'/drawing.svg':URL.createObjectURL(pictures[0]);
     try{img.src=url;await img.decode();if(!img.naturalWidth)throw Error();
+     if(preset)setTemplate(preset);
      setPhoto({source:img,name:sample?preset?.name??t.sample:pictures[0].name,width:img.naturalWidth,height:img.naturalHeight});
      change(preset?.options??{x:50,y:38,w:59,h:42});
     }catch{setError(sample?'sampleError':'invalidImage');return}finally{if(!sample)URL.revokeObjectURL(url)}
@@ -115,6 +124,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  <div className={photo?'files':'drop'}>
  {!photo&&<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 35v6q0 5 5 5h26q5 0 5-5v-6M28 35V9M15 22 28 9l13 13"/></svg>}
  {photo&&<strong>{photo.name}</strong>}
+ {template&&<a className="link" href={`/headbop-templates/#${template.id}`}>Change template</a>}
  <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
  {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
  </div>
@@ -136,7 +146,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  <div className="actions">
  {photo&&!busy&&!take&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
  {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
- {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null)}}>{t.startOver}</button>}
+ {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined)}}>{t.startOver}</button>}
  </div>
  </div></div></ToolFrame></div>
 }

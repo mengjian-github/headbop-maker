@@ -437,3 +437,22 @@ body:has(.hb-home),html:has(.hb-home) { background:#f7f9f6 }
   font-size: var(--step--1);
   color: var(--ink);
 }
+
+.bop-gallery {
+  --cluster-horizontal-alignment: center;
+  --cluster-vertical-alignment: stretch;
+  --gutter: var(--ss-group);
+  text-align: center;
+}
+.bop-gallery article {
+  padding-inline: var(--ss-related);
+  align-items: center;
+  scroll-margin-block-start: var(--ss-section);
+}
+.bop-gallery article :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--ss-control);
+  padding-inline: var(--ss-related);
+}
