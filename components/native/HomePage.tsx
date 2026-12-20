@@ -1,4 +1,5 @@
 import { Cards, Closing, Faq, Section } from "@/components/Layout";
+import { ClosingAction, HomeFaqSection, HomeSection } from "@/components/HomeSection";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import HeadbopTool from "./HeadbopTool";
@@ -61,12 +62,12 @@ export default function HomePage({ content, config }: { content: any; config: an
       <div className="hb-home-sections">
         {content.sections.map((section: any) => {
           if (faqTopics.has(section.id)) return null;
-          if (section.id === "place-head") return <Section key={section.id} id={section.id} title={section.title}>
+          if (section.id === "place-head") return <HomeSection key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead">{renderCopy(section.body)}</p>
             <p>{section.preview}</p>
             <p><a href="/how-to-make-a-headbop-animation/">Headbop tutorial: compare three tempos on four heads</a></p>
-          </Section>;
-          if (section.id === "wide-frame") return <Section key={section.id} id={section.id} title={section.title}>
+          </HomeSection>;
+          if (section.id === "wide-frame") return <HomeSection key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead">{renderCopy(section.body)}</p>
             <Cards>{section.examples.map((example: {title: string; body: string; image: string; alt: string}) =>
               <figure key={example.image}>
@@ -75,12 +76,12 @@ export default function HomePage({ content, config }: { content: any; config: an
               </figure>
             )}</Cards>
             <p>{section.repeat} <a href="#headbop-editor">{section.link}</a></p>
-          </Section>;
+          </HomeSection>;
           if (section.id === "start-now") return <div key={section.id}>
-            <Section id="faq" title={strings.faq}><Faq items={[...topics, ...content.faq]} /></Section>
-            <Closing id={section.id} title={section.title} line={section.body} action={<a className="hb-primary" href="#headbop">{strings.makeVideo}</a>} />
+            <HomeFaqSection id="faq" title={strings.faq}><Faq items={[...topics, ...content.faq]} /></HomeFaqSection>
+            <ClosingAction id={section.id} title={section.title} line={section.body} action={<a className="hb-primary" href="#headbop">{strings.makeVideo}</a>} />
           </div>;
-          if (section.id === "free-tools-comparison") return <Section key={section.id} id={section.id} title={section.title}>
+          if (section.id === "free-tools-comparison") return <HomeSection key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead"><CopyText>{section.body}</CopyText></p>
             <div className="ss-scroll hb-comparison"><table>
               <caption>{section.table.caption} · {strings.checked} <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time></caption>
@@ -90,10 +91,10 @@ export default function HomePage({ content, config }: { content: any; config: an
                 : <td key={`${row.recordKey}-${index}`}>{cell}</td>)}</tr>)}</tbody>
             </table></div>
             {section.items?.map((item: any) => <p className="hb-table-note" key={item.title}><strong>{item.title}.</strong> <CopyText>{item.body}</CopyText></p>)}
-          </Section>;
-          return <Section key={section.id} id={section.id} title={section.title}>
+          </HomeSection>;
+          return <HomeSection key={section.id} id={section.id} title={section.title}>
             {sectionContent(section)}
-          </Section>;
+          </HomeSection>;
         })}
       </div>
     </main>
