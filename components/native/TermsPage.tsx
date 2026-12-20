@@ -9,7 +9,12 @@ export default function TermsPage({content,config}:{content:any;config:any}) {
   <SiteHeader config={config} currentPath="/terms/" />
   <main id="main" className="ss-main hb-doc hb-terms">
    <article><div className="ss-container hb-doc-head">
-    <div><h1>{content.h1}</h1><p><CopyText>{content.heroText}</CopyText></p></div>
+    <div><h1>{content.h1}</h1>
+     <p>{content.heroText.split(/(17 December 2026)/).map((part:string, i:number) =>
+      i % 2 ? <time key={i} itemProp="dateModified" dateTime="2026-12-17">{part}</time>
+            : <CopyText key={i}>{part}</CopyText>
+     )}</p>
+    </div>
     
    </div>
    {content.sections.map((s:any,i:number)=><Section key={s.id} id={s.id} title={s.title} className={i===1?"hb-tone":"hb-article"}>
