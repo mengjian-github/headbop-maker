@@ -64,6 +64,7 @@ export default function HomePage({ content, config }: { content: any; config: an
           if (section.id === "place-head") return <Section key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead">{renderCopy(section.body)}</p>
             <p>{section.preview}</p>
+            <p><a href="/how-to-make-a-headbop-animation/">Headbop tutorial: compare three tempos on four heads</a></p>
           </Section>;
           if (section.id === "wide-frame") return <Section key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead">{renderCopy(section.body)}</p>

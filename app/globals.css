@@ -398,7 +398,10 @@ body:has(.hb-home),html:has(.hb-home) { background:#f7f9f6 }
   font-weight: 650;
   cursor: pointer;
 }
-.hb-doc-head:has(> figure > canvas) > div > a { margin-top: 12px; min-height: 44px; font-weight: 650; }
+.hb-doc-head figcaption { text-align: center; }
+.hb-doc-head figcaption .ss-cluster { justify-content: center; }
+.hb-doc-head figcaption .action[aria-pressed="true"] { background: var(--ink); color: white; text-decoration: underline; }
+.hb-doc-head figcaption a { min-height: 44px; font-weight: 650; }
 @media (min-width: 820px) {
   .hb-doc-head:has(> figure > canvas) { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
   .hb-doc-head > figure > canvas { min-height: min(50svh, 440px); }

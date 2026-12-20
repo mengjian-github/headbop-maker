@@ -39,15 +39,17 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    return next;
   })}
  useEffect(()=>{
-   const id=new URLSearchParams(location.search).get('template');
+   const params=new URLSearchParams(location.search);
+   const id=params.get('template');
+   const bpm=Number(params.get('bpm'));
+   const validTempo=Number.isInteger(bpm)&&bpm>=40&&bpm<=240;
    const preset=bops.find(item=>item.id===id);
    if(id==='four'||preset){
-     if(!preset) change({heads:4});
+     if(!preset) change({heads:4,...(validTempo?{tempo:bpm,original:bpm}:{})});
      void load([],true,preset);
      history.replaceState(history.state,'','/');
-   }else{
-     const bpm=Number(new URLSearchParams(location.search).get('bpm'));
-     if(Number.isInteger(bpm)&&bpm>=40&&bpm<=240) change({tempo:bpm,original:bpm});
+   }else if(validTempo){
+     change({tempo:bpm,original:bpm});
    }
  },[]);
  function context(){return ctx.current??(ctx.current=new AudioContext())}
