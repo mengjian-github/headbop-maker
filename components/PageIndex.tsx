@@ -33,6 +33,8 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
     const section = mark.current?.closest<HTMLElement>(".ss-section");
     const page = section?.parentElement;
     if (!section || !page || !page.matches(indexedPage)) return;
+    // A page that carries the tool sets its sections across the full width: there is no rail beside them to hold the index.
+    if (document.querySelector("main .ss-tool")) return;
     const siblings = Array.from(page.children) as HTMLElement[];
     if (siblings.find((el) => el.matches(".ss-section[data-reading][aria-labelledby]")) !== section) return;
     const sections = siblings.slice(siblings.indexOf(section)).filter((el) => el.matches(".ss-section[aria-labelledby]:not(.ss-closing)") && el.id);
