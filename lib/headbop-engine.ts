@@ -1,5 +1,20 @@
+/**
+ * Shared headbop engine: the beat, the head cut-out and the recorder format.
+ * Everything here is local to the browser; no image ever leaves the device.
+ */
 export type HeadFrame = { x: number; y: number; width: number; height: number };
 export type HeadbopPhoto = { source: CanvasImageSource; width: number; height: number; name: string };
+/** A cut-out of the framed head, in photo pixels (x, y, width, height) with a neck pivot. */
+export type HeadCut = {
+  canvas: HTMLCanvasElement;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  pivotX: number;
+  pivotY: number;
+  scale: number;
+};
 
 export const OUTPUT_WIDTH = 720;
 export const OUTPUT_HEIGHT = 1280;
@@ -9,7 +24,7 @@ export function makeBeatBuffer(context: BaseAudioContext, bpm: number, seconds: 
   const sampleRate = context.sampleRate;
   const length = Math.max(1, Math.ceil(seconds * sampleRate));
   const buffer = context.createBuffer(2, length, sampleRate);
-  const beatSamples = Math.max(1, Math.round(sampleRate * 60 / bpm));
+  const beatSamples = Math.max(1, Math.round((sampleRate * 60) / bpm));
   for (let channel = 0; channel < 2; channel++) {
     const data = buffer.getChannelData(channel);
     for (let start = 0; start < length; start += beatSamples) {
@@ -27,105 +42,73 @@ export function makeBeatBuffer(context: BaseAudioContext, bpm: number, seconds: 
   return buffer;
 }
 
-export function motionAt(seconds: number, bpm: number, intensity: number) {
-  const beat = seconds * bpm / 60;
-  const nod = Math.pow((1 + Math.cos(beat * Math.PI * 2)) / 2, 2);
-  return { beat, nod, dip: nod * intensity * 0.46, angle: nod * intensity * 0.00062 };
-}
-
-function coverGeometry(photo: HeadbopPhoto, width: number, height: number) {
-  const scale = Math.max(width / photo.width, height / photo.height);
-  return { scale, x: (width - photo.width * scale) / 2, y: (height - photo.height * scale) / 2 };
-}
-
-function frameRect(photo: HeadbopPhoto, frame: HeadFrame, width: number, height: number) {
-  return { x: width * frame.x / 100, y: height * frame.y / 100,
-    width: width * frame.width / 100, height: height * frame.height / 100 };
-}
-
-export function makeHeadLayer(photo: HeadbopPhoto, frame: HeadFrame) {
-  const layer = document.createElement("canvas");
-  layer.width = OUTPUT_WIDTH;
-  layer.height = OUTPUT_HEIGHT;
-  const context = layer.getContext("2d");
-  if (!context) throw new Error("canvas_unavailable");
-  const cover = coverGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
-  context.drawImage(photo.source, cover.x, cover.y, photo.width * cover.scale, photo.height * cover.scale);
-  const rect = frameRect(photo, frame, OUTPUT_WIDTH, OUTPUT_HEIGHT);
-  const mask = document.createElement("canvas");
-  mask.width = OUTPUT_WIDTH;
-  mask.height = OUTPUT_HEIGHT;
-  const mc = mask.getContext("2d");
-  if (!mc) throw new Error("canvas_unavailable");
-  const feather = Math.max(5, Math.min(rect.width, rect.height) * 0.055);
-  mc.fillStyle = "#fff";
+/** Cut the framed head out of the photo with a soft edge; the neck is the pivot it nods on. */
+export function makeHeadCut(photo: HeadbopPhoto, frame: HeadFrame, neck = 0.9): HeadCut {
+  const width = Math.max(8, (photo.width * frame.width) / 100);
+  const height = Math.max(8, (photo.height * frame.height) / 100);
+  const x = (photo.width * frame.x) / 100 - width / 2;
+  const y = (photo.height * frame.y) / 100 - height / 2;
+  const scale = Math.min(1, 900 / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(8, Math.round(width * scale));
+  canvas.height = Math.max(8, Math.round(height * scale));
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('canvas_unavailable');
+  context.drawImage(photo.source, -x * scale, -y * scale, photo.width * scale, photo.height * scale);
+  const feather = Math.max(3, Math.min(canvas.width, canvas.height) * 0.055);
+  const mask = document.createElement('canvas');
+  mask.width = canvas.width;
+  mask.height = canvas.height;
+  const mc = mask.getContext('2d');
+  if (!mc) throw new Error('canvas_unavailable');
+  mc.fillStyle = '#fff';
   mc.beginPath();
-  mc.roundRect(rect.x + feather, rect.y + feather, Math.max(1, rect.width - feather * 2), Math.max(1, rect.height - feather * 2), Math.min(rect.width, rect.height) * 0.19);
+  mc.roundRect(
+    feather,
+    feather,
+    Math.max(1, canvas.width - feather * 2),
+    Math.max(1, canvas.height - feather * 2),
+    Math.min(canvas.width, canvas.height) * 0.19,
+  );
   mc.fill();
-  context.globalCompositeOperation = "destination-in";
+  context.globalCompositeOperation = 'destination-in';
   context.filter = `blur(${feather}px)`;
   context.drawImage(mask, 0, 0);
-  context.filter = "none";
-  context.globalCompositeOperation = "source-over";
-  return { layer, neck: { x: rect.x + rect.width / 2, y: rect.y + rect.height * 0.9 }, rect };
-}
-
-export function renderHeadbopFrame(
-  canvas: HTMLCanvasElement,
-  photo: HeadbopPhoto,
-  frame: HeadFrame,
-  seconds: number,
-  bpm: number,
-  intensity: number,
-  prepared?: ReturnType<typeof makeHeadLayer>,
-  heads = 1,
-) {
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  if (canvas.width !== OUTPUT_WIDTH || canvas.height !== OUTPUT_HEIGHT) {
-    canvas.width = OUTPUT_WIDTH;
-    canvas.height = OUTPUT_HEIGHT;
-  }
-  const cover = coverGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
-  context.globalCompositeOperation = "source-over";
-  context.clearRect(0, 0, OUTPUT_WIDTH, OUTPUT_HEIGHT);
-  context.drawImage(photo.source, cover.x, cover.y, photo.width * cover.scale, photo.height * cover.scale);
-  const moving = prepared ?? makeHeadLayer(photo, frame);
-  const motion = motionAt(seconds, bpm, intensity);
-  context.save();
-  if (heads === 4) {
-    context.fillStyle = '#fce6bb';
-    context.fillRect(0,0,OUTPUT_WIDTH,OUTPUT_HEIGHT);
-    const {rect, neck, layer} = moving;
-    const fit = Math.min(OUTPUT_WIDTH * .69 / rect.width, OUTPUT_HEIGHT * .28 / rect.height);
-    for (const [i, factor] of [.48,.65,.82,1].entries()) {
-      const scale = fit * factor;
-      context.save();
-      context.translate(OUTPUT_WIDTH * (i%2 ? .57 : .42), OUTPUT_HEIGHT * [.10,.28,.51,.79][i] + scale * rect.height * .4 + motion.dip * factor);
-      context.scale(scale, scale);
-      context.rotate(motion.angle);
-      context.drawImage(layer,-neck.x,-neck.y);
-      context.restore();
-    }
-    context.restore();
-    return;
-  }
-  context.translate(moving.neck.x, moving.neck.y + motion.dip);
-  context.rotate(motion.angle);
-  context.translate(-moving.neck.x, -moving.neck.y);
-  context.drawImage(moving.layer, 0, 0);
-  context.restore();
+  context.filter = 'none';
+  context.globalCompositeOperation = 'source-over';
+  return {
+    canvas,
+    x,
+    y,
+    width,
+    height,
+    pivotX: canvas.width / 2,
+    pivotY: canvas.height * clamp(neck, 0.4, 1),
+    scale,
+  };
 }
 
 export function formatTime(seconds: number) {
   const safe = Math.max(0, Number.isFinite(seconds) ? seconds : 0);
-  return `${Math.floor(safe / 60)}:${Math.floor(safe % 60).toString().padStart(2, "0")}`;
+  return `${Math.floor(safe / 60)}:${Math.floor(safe % 60).toString().padStart(2, '0')}`;
 }
 
-export function recorderType(requested: "webm" | "mp4") {
-  if (typeof MediaRecorder === "undefined") return "";
-  const candidates = requested === "mp4"
-    ? ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4"]
-    : ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
-  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) ?? "";
+/** The first container this browser can really record, or an empty string. */
+export function recorderType(requested: 'webm' | 'mp4') {
+  if (typeof MediaRecorder === 'undefined') return '';
+  const candidates =
+    requested === 'mp4'
+      ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4']
+      : ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) ?? '';
+}
+
+/** Video-only recorder type, for a clip exported without sound. */
+export function recorderTypeSilent(requested: 'webm' | 'mp4') {
+  if (typeof MediaRecorder === 'undefined') return '';
+  const candidates =
+    requested === 'mp4'
+      ? ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4']
+      : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) ?? '';
 }
