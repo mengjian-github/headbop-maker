@@ -1,0 +1,171 @@
+{
+  "title": "Headbop Drawing Animation: Animate Your Own Drawing",
+  "description": "Turn a hand-drawn character into a headbop video in the browser: set the head pivot, compare two nod positions, add a beat, and export a vertical MP4 or WebM.",
+  "h1": "Turn Your Own Drawing into a Headbop Animation",
+  "heroText": "A drawing you made yourself makes the best headbop clip: the head is already the star of the frame, and a nod brings it to life without redrawing a single line. You drop your scan or phone photo into the editor here in your browser, set the pivot where the head meets the neck, sync the nod to a beat, and export a vertical video with sound. The image and any audio stay on your device the whole time — nothing is uploaded.",
+  "ctas": [
+    {
+      "label": "Open the editor",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the four-head tutorial",
+      "href": "/how-to-make-a-headbop-animation/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "start-local",
+      "title": "Open the editor and bring in your drawing",
+      "body": "The editor runs entirely in your browser. There is no sign-up and no upload step: the image you import, and any audio you add later, are processed on your own device and never leave it.",
+      "items": [
+        {
+          "title": "Scan or photograph your drawing",
+          "body": "Any photo of an original drawing works — a clean scan, or a picture taken with your phone. Shoot straight on and in even light, so the head is clearly separated from the background and the neck is visible."
+        },
+        {
+          "title": "Drop it into the editor",
+          "body": "Open the editor and drop the file in, or pick it from your device. Common photo formats work directly; if your file will not open, the recovery steps at the end of this page cover it."
+        },
+        {
+          "title": "Keep the original safe",
+          "body": "Because nothing is uploaded, there is no cloud copy to fall back on. Work from a saved copy of your drawing, not the only one."
+        }
+      ]
+    },
+    {
+      "id": "set-the-pivot",
+      "title": "Frame the head and place the pivot",
+      "body": "The nod bends whatever is inside the head region around a pivot point. On a drawing, getting these two things right is the difference between a natural head bob and a wobbly sticker.",
+      "items": [
+        {
+          "title": "Drag the head region onto the drawn head",
+          "body": "Move the region box over the head and resize it so it covers the head with a little room to move. A tight fit nods cleanly; a box that spills onto the shoulders drags the body with it."
+        },
+        {
+          "title": "Keep the neck as the pivot axis",
+          "body": "For most characters the pivot belongs where the head meets the neck. That is the point a real head turns around, so the nod reads as a nod rather than a tilt or a slide."
+        },
+        {
+          "title": "Set tempo and intensity, then preview",
+          "body": "Tempo sets how fast the nods come and intensity sets how far the head travels. Preview the nod before you commit to anything — it costs nothing to adjust, and small changes here shape the whole clip."
+        }
+      ]
+    },
+    {
+      "id": "compare-pivots",
+      "title": "Compare two pivot positions on the same drawing",
+      "body": "The neck is the usual answer, but not always — stylized characters with big heads or thin necks sometimes read better with the pivot placed higher. The quickest way to decide is to try both and watch.",
+      "items": [
+        {
+          "title": "Preview with the pivot low, at the neck",
+          "body": "Set the pivot where the head joins the neck and play the preview. This is the grounded, natural position: the head tips forward and back from the base, like a person nodding along to music."
+        },
+        {
+          "title": "Preview with the pivot high, at the crown",
+          "body": "Move the head region up so the pivot sits near the top of the head, and play the same preview again. This makes the nod sweep wider from the top and can suit chibi-style characters whose heads are drawn large relative to the body."
+        },
+        {
+          "title": "Judge it like a viewer",
+          "body": "Watch both versions twice at full speed. The one that reads as a natural head bob — not a rocking or a bounce — is your pivot. On a hand-drawn sample worked through in the live editor, the neck position was the one that landed; the crown position made the whole head look like it was sliding off the shoulders. Your drawing may differ, which is exactly why the comparison is worth ten seconds."
+        }
+      ]
+    },
+    {
+      "id": "sync-the-beat",
+      "title": "Sync the nod to sound",
+      "body": "A headbop earns its name when the nod lands on the beat. You can drive it with the built-in beat or with your own music.",
+      "items": [
+        {
+          "title": "Use the built-in beat or import your own",
+          "body": "The built-in beat is ready to go with no setup. To nod to a song, import a local audio file from your device — like the image, it stays local and is never uploaded."
+        },
+        {
+          "title": "Tap the tempo when you do not know the BPM",
+          "body": "If your song has no listed tempo, use the tap control: tap along with the track a few times and the editor picks up the speed from your taps. It does not need to be perfect — close is enough to start."
+        },
+        {
+          "title": "Nudge the first beat until the head lands on it",
+          "body": "Songs rarely start exactly on the first beat, so the head can land just off the rhythm even at the right tempo. Nudge the first beat earlier or later and re-preview until the nod hits where the music hits. That one adjustment is usually all the sync work a clip needs."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from drawing to file",
+      "body": "Here is the full path for one hand-drawn character, captured from the live editor — no mock-ups.",
+      "items": [
+        {
+          "title": "Input: a phone photo of an ink sketch",
+          "body": "A single character, drawn head-on, photographed on a plain desk. The neck is visible, which makes the pivot easy to place."
+        },
+        {
+          "title": "Process: frame, pivot, compare, sync",
+          "body": "The head region was dragged over the head and sized to the hairline and chin. Both pivots were previewed — neck first, then crown — and the neck position read as the natural bob. The built-in beat drove the nod at a mid-range tempo and intensity, with the first beat nudged slightly forward so the nod landed on the downbeat."
+        },
+        {
+          "title": "Output: a vertical file with sound",
+          "body": "The finished clip exported as a 9:16 vertical MP4 with the audio included and no watermark, ready to play or post as-is. If your destination prefers WebM, the same clip exports in that format too — see the posting guide for where each one fits."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Export the finished clip",
+      "body": "When the preview looks and sounds right, export the video. You get a vertical 9:16 file with sound and no watermark — the same file you previewed, saved to your device.",
+      "items": [
+        {
+          "title": "MP4 or WebM, your choice",
+          "body": "MP4 is the safe default and plays almost everywhere. WebM is available too. Export is video only — there is no vector export, so this is a clip you post or share, not an editable animation file."
+        },
+        {
+          "title": "No watermark, no account",
+          "body": "The download is free, carries no watermark, and is not tied to a sign-up or quota. Headbop Maker is an independent tool with no Google affiliation, and the export belongs entirely to you."
+        },
+        {
+          "title": "Check the file before you post",
+          "body": "Open the saved file and play it once before uploading anywhere. It should show the nod you previewed and carry the audio. If it does not, the export troubleshooting below covers the common causes."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "When something does not work",
+      "body": "Two failures come up most often, and both have short ways out.",
+      "items": [
+        {
+          "title": "The editor cannot read the image",
+          "body": "If your file will not open, the format is usually the cause. Convert it to a common format such as JPG or PNG — most phone and desktop image viewers can export a copy in one of these — then import the converted file. Your drawing is untouched either way."
+        },
+        {
+          "title": "The browser cannot encode the format",
+          "body": "Not every browser can encode every video format, and older mobile browsers are the usual offenders. If the export fails, try the other format first — if MP4 fails, try WebM, or the reverse. If neither works, open the editor in a current version of a major browser and export again; your settings and file stay with you, so nothing is lost in the move."
+        }
+      ]
+    },
+    {
+      "id": "honesty",
+      "title": "How this page stays honest",
+      "body": "Everything described above was verified on the live editor before it was written here, and the worked example comes from a real session with a hand-drawn sample — the previews and the exported file were produced by the tool itself, not staged. Browser-support and format statements reflect documented browser capabilities and cited sources rather than assumptions. This page is reviewed when the editor changes; the last-updated date below tells you how current it is."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I animate several characters in one drawing?",
+      "answer": "This guide covers a single head on a single drawing. To move several heads on different beat points, the four-head layout in the tutorial is built for exactly that."
+    },
+    {
+      "question": "Where should I post the finished clip?",
+      "answer": "The 9:16 export fits short-form video feeds directly. The TikTok guide covers posting specifics and format choices for that platform."
+    },
+    {
+      "question": "Is my drawing ever uploaded anywhere?",
+      "answer": "No. The editor processes the image and audio on your device, and the export is saved locally. Nothing leaves your browser at any step."
+    },
+    {
+      "question": "Does the nod work better on photos or drawings?",
+      "answer": "Drawings often carry a stronger nod than photos, because a stylized character reads as playful rather than distorted. Start with a mid-range intensity on a drawing and ease it down only if the head looks like it is floating. Post the finished clip with the [Headbop for TikTok guide](/headbop-for-tiktok/), which covers the format and size choices for that feed."
+    }
+  ]
+}

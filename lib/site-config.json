@@ -73,6 +73,32 @@
       "lastModified": "2026-12-21"
     },
     {
+      "path": "/headbop-drawing-animation/",
+      "contentKey": "headbop-drawing-animation",
+      "title": "Turn Your Own Drawing into a Headbop Animation",
+      "description": "Animate your own hand-drawn character: frame the head, place the pivot, set tempo and intensity, sync to a built-in beat or local audio, and export MP4 or WebM in your browser.",
+      "index": true,
+      "canonical": "/headbop-drawing-animation/",
+      "navLabel": "Drawing Animation",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/headbop-drawing-animation/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
       "path": "/headbop-for-tiktok/",
       "contentKey": "guide-tiktok",
       "title": "Headbop for TikTok: Vertical 9:16 Export Guide",
@@ -323,18 +349,45 @@
       "copyContractRef": "copy:485ad082747a55e1ac1b8ef02b815ec1a86518f659a2f4d27a1796b5e0ca5f76",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/headbop-drawing-animation/",
+      "contentKey": "headbop-drawing-animation",
+      "role": "guide",
+      "title": "Headbop Drawing Animation: Animate Your Own Drawing",
+      "description": "Turn a hand-drawn character into a headbop video in the browser: set the head pivot, compare two nod positions, add a beat, and export a vertical MP4 or WebM.",
+      "index": true,
+      "navLabel": "Drawing Animation",
+      "lastModified": "2026-12-21",
+      "canonical": "/headbop-drawing-animation/"
     }
   ],
   "nav": [
     {
       "label": "Maker",
       "href": "/"
+    },
+    {
+      "label": "Drawing Animation",
+      "href": "/headbop-drawing-animation/"
     }
   ],
   "navGroups": [
     {
       "label": "Guides",
       "items": [
+        {
+          "label": "Four-head tutorial",
+          "href": "/how-to-make-a-headbop-animation/"
+        },
+        {
+          "label": "TikTok guide",
+          "href": "/headbop-for-tiktok/"
+        },
+        {
+          "label": "Drawing Animation",
+          "href": "/headbop-drawing-animation/"
+        },
         {
           "label": "With music",
           "href": "/headbop-maker-with-music/"
@@ -1652,6 +1705,10 @@
         {
           "label": "TikTok guide",
           "href": "/headbop-for-tiktok/"
+        },
+        {
+          "label": "Drawing Animation",
+          "href": "/headbop-drawing-animation/"
         }
       ]
     },

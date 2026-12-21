@@ -38,7 +38,7 @@
     {
       "id": "steps",
       "title": "The steps",
-      "body": "Six steps, all in the browser. Nothing is uploaded.",
+      "body": "Six steps, all in the browser. Nothing is uploaded. Working from a hand-drawn character instead of a photo? The [Headbop drawing animation guide](/headbop-drawing-animation/) covers the head region, pivot and export for drawings.",
       "steps": [
         {
           "title": "1. Pick a photo with clear heads",
