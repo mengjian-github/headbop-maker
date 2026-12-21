@@ -34,7 +34,7 @@ export function motionAt(seconds: number, bpm: number, intensity: number) {
   return { beat, nod, dip: nod * intensity * 0.46, angle: nod * intensity * 0.00062 };
 }
 
-function photoGeometry(photo: HeadbopPhoto, width: number, height: number, fit: Fit = "cover") {
+function photoGeometry(photo: HeadbopPhoto, width: number, height: number, fit: "cover" | "contain" = "cover") {
   const scale = fit === "contain"
     ? Math.min(width / photo.width, height / photo.height)
     : Math.max(width / photo.width, height / photo.height);
@@ -52,7 +52,7 @@ export function makeHeadLayer(photo: HeadbopPhoto, frame: HeadFrame) {
   layer.height = OUTPUT_HEIGHT;
   const context = layer.getContext("2d");
   if (!context) throw new Error("canvas_unavailable");
-  const cover = coverGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+  const cover = photoGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
   context.drawImage(photo.source, cover.x, cover.y, photo.width * cover.scale, photo.height * cover.scale);
   const rect = frameRect(photo, frame, OUTPUT_WIDTH, OUTPUT_HEIGHT);
   const mask = document.createElement("canvas");
@@ -89,7 +89,7 @@ export function renderHeadbopFrame(
     canvas.width = OUTPUT_WIDTH;
     canvas.height = OUTPUT_HEIGHT;
   }
-  const cover = coverGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+  const cover = photoGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
   context.globalCompositeOperation = "source-over";
   context.clearRect(0, 0, OUTPUT_WIDTH, OUTPUT_HEIGHT);
   context.drawImage(photo.source, cover.x, cover.y, photo.width * cover.scale, photo.height * cover.scale);

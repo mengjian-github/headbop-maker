@@ -6,8 +6,8 @@ export type Options = typeof defaults;
 export type Take = {url:string; format:string; duration:number; width:number; height:number};
 export function prepare(photo: HeadbopPhoto, opts:Options){
   const frame={x:opts.x-opts.w/2,y:opts.y-opts.h/2,width:opts.w,height:opts.h};
-  const layer=makeHeadLayer(photo,frame,opts.fit);
-  return (canvas:HTMLCanvasElement,time:number,power=opts.power)=>renderHeadbopFrame(canvas,photo,frame,time,opts.tempo,power,layer,opts.heads,opts.fit);
+  const layer=makeHeadLayer(photo,frame);
+  return (canvas:HTMLCanvasElement,time:number,power=opts.power)=>renderHeadbopFrame(canvas,photo,frame,time,opts.tempo,power,layer,opts.heads);
 }
 async function check(blob:Blob,format:string,seconds:number):Promise<Take>{
   const url=URL.createObjectURL(blob);
