@@ -139,7 +139,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {photo&&<strong>{photo.name}</strong>}
  {template&&<a className="link" href={`/headbop-templates/#${template.id}`}>{t.changeTemplate}</a>}
  <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
- {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
+ {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">{t.templatesLink ?? "Browse templates"}</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>

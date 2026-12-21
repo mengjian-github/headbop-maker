@@ -23,6 +23,7 @@ const primary = {
   dropHint: "Drop one photo and an optional song here",
   photoOnly: "JPG, PNG or WebP · optional MP3, WAV or M4A",
   trySample: "Use sample drawing",
+  templatesLink: "Browse templates",
   changePhoto: "Change photo",
   changeSong: "Change song",
   removeSong: "Remove song",

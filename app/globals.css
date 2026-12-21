@@ -165,15 +165,18 @@ img, svg, video, canvas { max-width: 100%; }
 
 /* The reading page: measured columns, tonal sections, no ornamental rules. */
 /* Sections sit on the same lines as the hero above them (kit grid). */
-.hb-home-sections { --ss-measure: 4800px; display: grid; grid-template-columns: var(--ss-lines); padding-top: 12px; }
-.hb-home-sections > * { grid-column: content; min-inline-size: 0; }
-.hb-home .ss-section { display: grid; grid-template-columns: var(--ss-lines); padding-block: 64px; }
-.hb-home .ss-section > :not(.ss-container) { grid-column: content; }
-/* The muted ink on the stage ground (#181B22 / #4A5568 on #1D2129 reads 1.07:1).
-   Only text set on a stage band takes these; ground itself stays #1D2129. */
-.hb-home .ss-section > .ss-container { grid-column: feature; }
-.hb-home .ss-closing { padding-block: 64px; }
+/* Sections sit on the page's content edge, exactly as the kit frames every other
+   page: the container is not re-gridded, its head and body keep the kit's own
+   rail (head left, body right) below 72rem. */
+.hb-home-sections { --ss-measure: 80ch; display: block; padding-top: 12px; }
+.hb-home .ss-section { padding-block: 64px; }
 .hb-home .ss-section:nth-child(even) { background: var(--hb-mint-light); }
+.hb-home .ss-closing { padding-block: 64px; }
+@media (min-width: 72rem) {
+  .hb-home .ss-section > .ss-container { display: block; }
+  .hb-home .ss-section > .ss-container > .ss-head { max-width: 54ch; }
+  .hb-home .ss-section > .ss-container > .ss-body { max-width: 78ch; }
+}
 .hb-section-lead { max-width: 74ch; margin-top: 0; color: var(--soft); font-size: 17px; line-height: 1.7; text-wrap: pretty; }
 .hb-home .ss-section h2, .hb-home .ss-closing h2 { letter-spacing: -.035em; text-wrap: balance; }
 .hb-card { height: 100%; padding: 24px; border: 0; border-radius: var(--hb-radius); background: var(--hb-mint); box-shadow: none; }

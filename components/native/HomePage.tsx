@@ -27,7 +27,7 @@ export default function HomePage({ content, config }: { content: any; config: an
     <a className="hb-skip" href="#main">{strings.skip}</a>
     <SiteHeader config={config} currentPath="/" />
     <main id="main" className="ss-main hb-home">
-      <section id="headbop" className="hb-tool-hero" aria-labelledby="home-title">
+      <section id="headbop" className="hb-tool-hero ss-full" aria-labelledby="home-title">
         <div className="ss-container">
           <h1 id="home-title">{content.h1}</h1>
           <HeadbopTool t={strings} title={content.h1} />

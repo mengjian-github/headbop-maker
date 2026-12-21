@@ -1,6 +1,7 @@
 export type HeadFrame = { x: number; y: number; width: number; height: number };
 export type HeadbopPhoto = { source: CanvasImageSource; width: number; height: number; name: string };
 
+export type Fit = "fill" | "contain";
 export const OUTPUT_WIDTH = 720;
 export const OUTPUT_HEIGHT = 1280;
 export const clamp = (value: number, min = 0, max = 100) => Math.min(max, Math.max(min, value));
@@ -33,8 +34,10 @@ export function motionAt(seconds: number, bpm: number, intensity: number) {
   return { beat, nod, dip: nod * intensity * 0.46, angle: nod * intensity * 0.00062 };
 }
 
-function coverGeometry(photo: HeadbopPhoto, width: number, height: number) {
-  const scale = Math.max(width / photo.width, height / photo.height);
+function photoGeometry(photo: HeadbopPhoto, width: number, height: number, fit: Fit = "cover") {
+  const scale = fit === "contain"
+    ? Math.min(width / photo.width, height / photo.height)
+    : Math.max(width / photo.width, height / photo.height);
   return { scale, x: (width - photo.width * scale) / 2, y: (height - photo.height * scale) / 2 };
 }
 
