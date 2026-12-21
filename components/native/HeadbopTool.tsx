@@ -103,7 +103,8 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
     const finished=await perform(canvas.current,audio,photo,song?.data??null,options,record,begin,session.signal,setElapsed);
     if(session.signal.aborted){if(finished)URL.revokeObjectURL(finished.url);return}
     setTake(finished);setElapsed(0);
-  }catch(e){if(!session.signal.aborted)setError(e instanceof Error&&t[e.message]?e.message:record?'recorderError':'audioError')}
+    if(record)void emit('export_success',{format:finished.format,width:finished.width,height:finished.height,duration:Number(finished.duration.toFixed(1))});
+  }catch(e){if(!session.signal.aborted){setError(e instanceof Error&&t[e.message]?e.message:record?'recorderError':'audioError');if(record)void emit('export_failed',{reason:String(e instanceof Error?e.message:e).slice(0,60)})}}
   finally{if(run.current===session)stop()}
  }
  function number(key:keyof Options,min:number,max:number,label:string,step=1){return <label>{t[label]}<input type="number" required min={min} max={max} step={step} data-tool-input={key} value={options[key]||options[key]===0?options[key]:''} onChange={e=>change({[key]:e.target.valueAsNumber})}/></label>}
