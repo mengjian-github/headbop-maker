@@ -4,8 +4,8 @@
   "description": "Turn your photo, pet photo or drawing into a beat-synced head-bop video. Free, no sign-up, no watermark. Runs in your browser; download a 9:16 MP4 or WebM with sound.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1d2129",
-  "theme_color": "#1d2129",
+  "background_color": "#eceef2",
+  "theme_color": "#eceef2",
   "icons": [
     {
       "src": "/favicon.svg",

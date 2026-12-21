@@ -41,6 +41,10 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a8f47d86-d6b-headbop-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_a8f47d86-d6b"
+PUBLIC_SALES = "true"
+STRIPE_TEST_PRICE_HD_EXPORT = "price_1Up72uGILeKe9UoaXQjDp5xd"
+STRIPE_TEST_PRODUCT_HD_EXPORT = "prod_VqogicOLuLu63m"
 
 [env.production]
 name = "headbop-maker-net"
@@ -61,6 +65,10 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a8f47d86-d6b-headbop-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a8f47d86-d6b"
+PUBLIC_SALES = "true"
+STRIPE_PRICE_HD_EXPORT = "price_1Up72yGILeKe9UoakNp57yvI"
+STRIPE_PRODUCT_HD_EXPORT = "prod_VqogenpEJcIFG8"
 
 [[env.preview.d1_databases]]
 binding = "DB"

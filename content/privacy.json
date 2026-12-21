@@ -35,11 +35,6 @@
       "id": "your-rights",
       "title": "Your rights and questions",
       "body": "If you have a privacy question or a deletion request, use the [contact form](/contact/) and tell us what you need. Since files never leave your browser, deleting a file on your device removes every copy the tool worked with. Using this site also means agreeing to the [terms of use](/terms/)."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
