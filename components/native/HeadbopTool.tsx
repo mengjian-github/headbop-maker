@@ -147,7 +147,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  <div className="pair">{number('tempo',40,240,'bpm')}{slider('power',0,'intensity')}</div>
  <details><summary>{t.options}</summary><div className="pair">
  {slider('x',0,'frameX')}{slider('y',0,'frameY')}{slider('w',8,'frameWidth')}{slider('h',8,'frameHeight')}
- <label>{t.source}<select data-tool-input="source" value={options.source} onChange={e=>change({source:e.target.value})}><option value="beat">{t.builtInBeat}</option><option value="local">{t.local}</option></select></label>
+ <label>{t.source}<select data-tool-input="source" value={local?'local':'beat'} onChange={e=>{const next=e.target.value;change({source:next});if(next==='beat')setSong(null)}}><option value="beat">{t.builtInBeat}</option><option value="local">{t.local}</option></select></label>
  {local&&<>{number('original',30,300,'original')}{number('start',0,song?.data.duration||3600,'start',0.01)}{number('offset',0,song?.data.duration||3600,'offset',0.01)}<small>{t.timing}</small></>}
  {number('length',1,30,'length')}{lengthLimit&&<LimitCard offer={hdOffer} title={t.limitTitle} limit={{free:5,paid:30,unit:'seconds'}} freeLabel={t.limitFreeLabel} paidLabel={t.limitPaidLabel} workaround={t.limitWorkaround} id="hb-length-limit"/>}
  <label>{t.format}<select data-tool-input="format" value={options.format} onChange={e=>change({format:e.target.value})}><option value="webm">{t.webm}</option><option value="mp4">{t.mp4}</option><option value="auto">{t.auto}</option></select></label>
