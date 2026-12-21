@@ -1,8 +1,15 @@
 {
   "available": [
-    "/images/entities/headbopify-free.svg",
-    "/images/entities/headbopmake-free.svg",
-    "/images/entities/vibeheadbop-free.svg"
+    "/images/entities/tpl-gentle-nod.svg",
+    "/images/entities/tpl-pop-loop.svg",
+    "/images/entities/tpl-meme-bang.svg",
+    "/images/entities/tpl-slow-sway.svg",
+    "/images/entities/tpl-club-bounce.svg",
+    "/images/entities/tpl-band-of-four.svg",
+    "/images/entities/tpl-family-groove.svg",
+    "/images/entities/tpl-crowd-jump.svg",
+    "/images/entities/tpl-pets-in-sync.svg",
+    "/images/entities/tpl-lofi-crew.svg"
   ],
   "missing": []
 }

@@ -1,912 +1,1667 @@
 {
-  "title": "Headbop Maker",
-  "description": "Make a beat-synced head-bop video from a photo, pet photo, or drawing. Use your own audio or a built-in beat and save a vertical video without a watermark.",
+  "title": "Headbop Maker — Head-Bop Video from Your Own Photo",
+  "description": "Turn your photo, pet photo or drawing into a beat-synced head-bop video. Free, no sign-up, no watermark. Runs in your browser; download a 9:16 MP4 or WebM with sound.",
   "brandName": "Headbop Maker",
   "domain": "headbop-maker.net",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Headbop Maker – Free Head Bop Videos from One Photo",
-      "description": "Use Headbop Maker to animate a photo, pet picture or drawing. Make a solo or four-head Head Bop video with sound for free. Your files stay on your device.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Headbop Maker",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:00583fe95fab03d2fe6b13f086b05a8a4d4f4195b3bfa98e43f2b6aad1b1c874",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/how-to-make-a-headbop-animation/",
-      "contentKey": "guide",
-      "title": "How to Make a Headbop Animation | Headbop Maker",
-      "description": "Animate four heads from one pet photo. Try a working example, line up the nods with a beat and export a vertical video with sound.",
-      "index": true,
-      "canonical": "/how-to-make-a-headbop-animation/",
-      "navLabel": "Tutorial",
-      "role": "guide",
-      "indexPolicy": "index",
-      "publicExposure": true
-    },
-    {
-      "path": "/headbop-for-tiktok/",
-      "contentKey": "headbop-for-tiktok",
-      "title": "Headbop for TikTok – Vertical 9:16 Export Guide | Headbop Maker",
-      "description": "Export a beat-synced head bop video sized for TikTok: vertical 9:16 framing, beat alignment with tap tempo, and fixes for aspect and export problems.",
-      "index": true,
-      "canonical": "/headbop-for-tiktok/",
-      "navLabel": "TikTok guide",
-      "role": "guide",
-      "indexPolicy": "index",
-      "publicExposure": true
-    },
-    {
-      "path": "/headbop-templates/",
-      "contentKey": "templates",
-      "title": "Headbop Templates – 10 Animated Presets | Headbop Maker",
-      "description": "Preview five original drawings at different beats. Make a single or four-head video with the drawing or your own photo, free in your browser.",
-      "index": true,
-      "canonical": "/headbop-templates/",
-      "navLabel": "Templates",
-      "role": "guide",
-      "indexPolicy": "index",
-      "publicExposure": true
-    },
-    {
-      "path": "/headbop-maker-with-music/",
-      "contentKey": "music",
-      "title": "Headbop Maker with Music – Tap Tempo & BPM Calculator",
-      "description": "Tap along to your song, check the BPM against a beat and send it to Headbop Maker. Sync a photo to local music and export a video without signing in.",
-      "index": true,
-      "canonical": "/headbop-maker-with-music/",
-      "navLabel": "Tap tempo",
-      "role": "guide",
-      "indexPolicy": "index",
-      "publicExposure": true
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy | Headbop Maker",
-      "description": "How Headbop Maker handles your photos and audio: everything is processed in your browser, nothing is uploaded, and only anonymous usage counts are recorded.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "bd66302fdc162f7d1a2dfb4db70a31d0b8b2e24f316508abf7da2f6cf2315465",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:619b65f218e3189e889ead743e39ed620276ffcff56195150851326427ccacf2",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Headbop Maker – Report a Problem or Ask a Question",
-      "description": "Write to the person who runs Headbop Maker: report a wrong result, suggest a feature, or send a privacy request. The form on this page reaches the owner directly.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact Headbop Maker – Report a Problem or Ask a Question",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "d24f576f21fd5e5c3233a497fc8fcf4483257344ec6fb1a4a0a8fb1ebf6ffbb0",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:40f8d0b2d1db9e6abde4f793f6dc12c78b7cc36b9319207bc2fa2111e0a92482",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Headbop Maker Terms of Use",
-      "description": "Headbop Maker terms of use: what you may import, who owns the videos you export, and the limits of a free browser tool provided as is.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Headbop Maker Terms of Use",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ca5ea670b4bea8e3774f80a9a8a6cf46af76b8b53c55eadbd97009144c11e51a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:a677512811ce33c7deb86d2e1b5fd72262755bf29b8676ebe122d71b263e56ce",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Headbop Maker Cookie Policy",
-      "description": "Headbop Maker cookie policy: no tracking or advertising cookies, no accounts, and your photos stay on your device. See what the site stores and how to control it.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "Headbop Maker Cookie Policy",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "67ffc8dbedd02cbd2881cc4ce7591178927ea6f0b90383163105dd207372ed9e",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:838cc6051cfaeffb9c90fbda0724a15135e6c4a178bcc094b68fa94893d953c8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-17"
-    },
-    {
-      "path": "/headbop-meme-maker/",
-      "contentKey": "headbop-meme-maker",
-      "role": "landing_variant",
-      "title": "Headbop Meme Maker – Free Export, No Watermark",
-      "description": "Turn a photo of yourself or your pet into a head bop meme video. Frame the head, pick a beat preset, and export a watermark-free video – free, no account.",
-      "index": true,
-      "navLabel": "Meme maker",
-      "lastModified": "2026-12-20",
-      "canonical": "/headbop-meme-maker/"
-    },
-    {
-      "path": "/pet-headbop-maker/",
-      "contentKey": "pet-headbop-maker",
-      "role": "landing_variant",
-      "title": "Pet Headbop Maker – Free Dog & Cat Headbop Video, No Watermark",
-      "description": "Turn a dog or cat photo into a head bop video. Frame the head by hand, pick a beat preset, and export a watermark-free pet headbop video – free, no account.",
-      "index": true,
-      "navLabel": "Pet Headbop Maker",
-      "lastModified": "2026-12-20",
-      "indexPolicy": "index",
-      "canonical": "/pet-headbop-maker/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Headbop Maker – Free Head Bop Videos from One Photo",
+    "description": "Turn one photo into a beat-synced head-bob video. Frame the head, pick your tempo, and download a vertical MP4 with sound. Free, no sign-up, nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5cf6ba9d8fde3c5ca06ada62c528287b2c1c7f29872f1755c28f5a9dbead5088",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:58b9ae38b33fd39f943887ff2ead345c630b7aed482f9c76cb0f714c839d3935",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/how-to-make-a-headbop-animation/",
+    "contentKey": "guide-four-head",
+    "title": "Four-Head Tutorial: How to Make a Headbop Animation",
+    "description": "Make a four-head headbop animation from one photo: frame each head region, pick a beat, set tempo and intensity, and export a vertical MP4. Free, in your browser.",
+    "index": true,
+    "canonical": "/how-to-make-a-headbop-animation/",
+    "navLabel": "Four-head tutorial",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-make-a-headbop-animation/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e5c7e5118a6df5c21a6ece3fd4e19b3ff19556011203f8eaee6bbd81549cfff0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0332c4973414dd92677c5c86f0609e1d68f85af06b591b5e1bb25293c83d6d13",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/headbop-for-tiktok/",
+    "contentKey": "guide-tiktok",
+    "title": "Headbop for TikTok: Vertical 9:16 Export Guide",
+    "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound, keep the file watermark-free, and upload it as-is. Steps for desktop and mobile.",
+    "index": true,
+    "canonical": "/headbop-for-tiktok/",
+    "navLabel": "TikTok guide",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/headbop-for-tiktok/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "dc706a7eb4266ef459b5ddcb9badcc062ce784afe398d1fb2fbc8899379296fb",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:24350163aa257c358d3759d54fca16da273cdb43355bcd75739116e928eee080",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/headbop-templates/",
+    "contentKey": "templates",
+    "title": "Headbop Templates: 10 Animated Presets to Start From",
+    "description": "Start a headbop video from a ready preset: single head or four heads, tempo and intensity already tuned, built-in beat included. Preview one and open it in the editor.",
+    "index": true,
+    "canonical": "/headbop-templates/",
+    "navLabel": "Templates",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/headbop-templates/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cb86c44dee03ce13e3f1fa7ace2f5034f44bde079a3d7c1ec74602cfe62e3c0f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c6231565ddd5073adb98536c71906846daede9eb04086084cdd32f3ef94d1816",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/headbop-maker-with-music/",
+    "contentKey": "with-music",
+    "title": "Headbop Maker with Music: Tap Tempo & BPM Calculator",
+    "description": "Tap along with your song to measure its BPM, check it against a played beat, then hand the tempo straight to the headbop editor. Runs in your browser, no upload.",
+    "index": true,
+    "canonical": "/headbop-maker-with-music/",
+    "navLabel": "With music",
+    "role": "tool_adjacent",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/headbop-maker-with-music/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5a0bb4d30b5d028446d5b14e00e50cff83656359959298a5b0313975640857a0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:74c9e90adfdb0fd71d64edae0a306bf11a8c76444a95ab6ef35e140143bbc02a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/headbop-meme-maker/",
+    "contentKey": "meme",
+    "title": "Headbop Meme Maker: Free Export, No Watermark",
+    "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download a free MP4 with no watermark and no sign-up.",
+    "index": true,
+    "canonical": "/headbop-meme-maker/",
+    "navLabel": "Meme maker",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/headbop-meme-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e0814d935519f294325d2bc38c6f0d51f63a95f6fe3fb0351b3f5fc3bb32ccd0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5eea71739ab1b0bc05b85ab4215419c0b3b769507f2f305e7bf5a2759071fd60",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/pet-headbop-maker/",
+    "contentKey": "pet",
+    "title": "Pet Headbop Maker: Dog & Cat Headbop Videos",
+    "description": "Make a headbop video from your dog or cat photo: frame the pet's head, pick a beat, and download a free vertical MP4 with sound. Runs in the browser, no sign-up.",
+    "index": true,
+    "canonical": "/pet-headbop-maker/",
+    "navLabel": "Pet Headbop Maker",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pet-headbop-maker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2b3a5089b26cbc0171a58ce97c04a81ca405b5f4f312725b469b72c18042b465",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1bbadd995f70f694304f771e81d16c47a7471855fa8e85c875ed1974758657a7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Headbop Maker",
+    "description": "Write to Headbop Maker through the message form: report a wrong result, suggest a feature, or ask about your files. Here is what to include for a fast answer.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f8c850054cc4a9763e879dd3fe1e606dd584007c127ad51a174d6b77bafd7093",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:bc9ae7f8e700fdc847b4223863ddbf9791e446a9f8224410b9dfd1d340501d3a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Headbop Maker Terms of Use",
+    "description": "Plain terms for Headbop Maker: a free browser tool, no account, your photos stay yours. What you may upload, export and how the service is provided.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:77e40e0b2c144e05c35f397cf9898a431df909cbd2107b1d2f166e7dbd75233e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Headbop Maker Cookie Policy",
+    "description": "Headbop Maker stores no tracking cookies. Only small browser-local settings such as your last tempo and intensity, kept on your device. How to clear them.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6b18b0e12d5e64e72ffea1254fd83093054587178d82a1a7b2cf8cf686b288f6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy – How Headbop Maker Handles Your Files",
+    "description": "How Headbop Maker handles your photos: images and audio stay in your browser, nothing is uploaded, and no account is needed.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:485ad082747a55e1ac1b8ef02b815ec1a86518f659a2f4d27a1796b5e0ca5f76",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  }
+],
   "nav": [
-    {
-      "label": "Editor",
-      "href": "/"
-    },
-    {
-      "href": "/how-to-make-a-headbop-animation/",
-      "label": "Tutorial"
-    },
-    {
-      "href": "/headbop-for-tiktok/",
-      "label": "TikTok guide"
-    },
-    {
-      "label": "Meme maker",
-      "href": "/headbop-meme-maker/"
-    },
-    {
-      "label": "Pet Headbop Maker",
-      "href": "/pet-headbop-maker/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Maker",
+    "href": "/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "With music",
+        "href": "/headbop-maker-with-music/"
+      },
+      {
+        "label": "Templates",
+        "href": "/headbop-templates/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#b8ef57",
-    "surface": "#f2ffe0",
-    "text": "#102c21",
-    "accent": "#064734",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#1d2129",
+  "surface": "#ffffff",
+  "text": "#181b22",
+  "accent": "#c81e3c",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
-    "sectionSequence": [],
-    "density": "comfortable",
-    "motion": "responsive",
-    "motionMotifs": [
-      "",
-      "",
-      ""
-    ],
-    "typeScale": 1.28,
-    "headingWeight": 800,
-    "headingCase": "none",
-    "contentMeasure": 80,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#b8ef57",
-      "surface": "#f2ffe0",
-      "text": "#102c21",
-      "accent": "#064734",
-      "secondary": "#ff9bcd",
-      "gradient": {
-        "angle": 165,
-        "from": "#a3db53",
-        "to": "#83bd4d"
-      },
-      "font": "'DM Sans', sans-serif",
-      "headingFont": "'Baloo 2', sans-serif"
+  "layoutArchetype": "Dark studio stage framing a single bounded two-bay white wor",
+  "navigationModel": "Standard left-aligned mark and wordmark, four compact groupe",
+  "heroComposition": "Tool routes: one compact single-line H1 on the charcoal stag",
+  "radiusFamily": "14px workbench and content cards, 10px buttons/inputs/drop z",
+  "buttonGeometry": "52px solid crimson primary button with white text, 44px whit",
+  "surfaceTreatment": "Flat tone steps only: deep charcoal stage #1D2129, pure whit",
+  "backgroundTexture": "None; separation comes from clean flat tone steps and genero",
+  "dataDisplay": "Large Outfit display numerals for BPM and clip specs (tabula",
+  "iconLanguage": "20px geometric 2px stroke icons paired with clear labels (up",
+  "sectionSequence": [
+    "header",
+    "studio-stage-and-tool",
+    "short-answer",
+    "workflow-steps-and-framing-rules",
+    "privacy-and-why-free",
+    "faq",
+    "closing-tool-verb",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "Four-beat pulse lamp strip stepping sequentially at the acti",
+    "Short 469ms rhythmic head-bob translation inside the 9:16 vi",
+    "150ms crisp colour and border state feedback on buttons, dro"
+  ],
+  "typeScale": 1.45,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 74,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#1d2129",
+    "surface": "#ffffff",
+    "text": "#181b22",
+    "accent": "#c81e3c",
+    "secondary": "#f5b700",
+    "gradient": {
+      "angle": 165,
+      "from": "#32212b",
+      "to": "#50202f"
     },
-    "variantDefaults": {
-      "primary": "",
-      "secondary": "",
-      "upload": "",
-      "input": "",
-      "select": "",
-      "slider": "",
-      "faq": "",
-      "actions": ""
-    },
-    "aestheticDirection": "",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1,
-        "section": 0.95
-      },
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "ease-out"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "The chin lands on the beat.",
-      "lede": "Turn your pet photo or drawing into a vertical video that nods along with your song."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Plus Jakarta Sans', system-ui, sans-serif",
+    "headingFont": "'Outfit', system-ui, sans-serif"
   },
+  "variantDefaults": {
+    "hero": "Tool routes render one compact single-line H1 on the charcoa",
+    "tool": "One full-width bounded white workbench card split into left",
+    "primary": "52px solid crimson #C81E3C button with white text; deepens o",
+    "secondary": "44px white button with 2px dark ink border; shifts border an",
+    "upload": "Full-width dashed upload well (#F8FAFC) with a clear Choose",
+    "cards": "Unframed definition rows by default; elevated white cards on",
+    "steps": "Plain-sized sequence numbers in a narrow left column beside",
+    "faq": "Single-column stacked disclosure with question above answer,"
+  },
+  "aestheticDirection": "beat-frame studio",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.15,
+      "section": 1.25
+    },
+    "headingTracking": "-0.02em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.2, 0, 0.2, 1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "One photo. One head-bob. Zero upload.",
+    "lede": "Turn a selfie, pet photo, or drawing into a beat-synced vertical video right in your browser — free, no sign-in, no watermark."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "studio-header-strip"
+      },
+      {
+        "type": "hero",
+        "variant": "compact-page-title"
+      },
+      {
+        "type": "prose",
+        "variant": "legal-reading-column"
+      },
+      {
+        "type": "footer",
+        "variant": "studio-footer-columns"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav"
+          "type": "nav",
+          "variant": "studio-header-strip"
         },
         {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "variant": "框底颈点固定，预览下巴随鼓点下沉",
-          "capability": "headbop"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "cards",
-          "source": "editor"
-        },
-        {
-          "type": "steps",
-          "source": "framing-and-beat"
+          "type": "stack",
+          "variant": "charcoal-studio-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-tool-title"
+            },
+            {
+              "type": "group",
+              "label": "editor",
+              "emphasis": "lead",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "two-bay-studio-workbench",
+                  "capability": "headbop-editor"
+                },
+                {
+                  "type": "toast",
+                  "variant": "workbench-status-line"
+                }
+              ]
+            },
+            {
+              "type": "prose",
+              "variant": "short-answer-under-tool",
+              "source": "framing-and-beat"
+            }
+          ]
         },
         {
           "type": "row",
           "children": [
             {
-              "type": "media",
-              "span": 5
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "numbered-workflow-steps",
+                  "source": "download-and-recovery"
+                }
+              ]
             },
             {
-              "type": "cards",
-              "source": "how-the-nod-works",
-              "span": 7
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "framing-and-beat-rules",
+                  "source": "framing-and-beat"
+                }
+              ]
             }
           ]
         },
         {
-          "type": "dataGrid",
-          "source": "download-and-recovery"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "editorial-explanation",
+                  "source": "why-free"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "local-privacy-card"
+                }
+              ]
+            }
+          ]
         },
         {
-          "type": "table",
-          "source": "free-tools-comparison",
-          "mobilePresentation": "cards"
+          "type": "faq",
+          "variant": "plain-disclosure-list"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-underlined-verb",
+          "source": "closing"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
+    }
+  },
+  "/headbop-maker-with-music/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "stack",
+          "variant": "charcoal-studio-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-tool-title"
+            },
+            {
+              "type": "group",
+              "label": "tap-tempo",
+              "emphasis": "lead",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "tap-tempo-pad-workbench",
+                  "capability": "tap-tempo-bpm"
+                },
+                {
+                  "type": "toast",
+                  "variant": "workbench-status-line"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "numbered-workflow-steps",
+          "source": "how-tap-tempo"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "editorial-explanation",
+                  "source": "why-check"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "aside-note-card",
+                  "source": "local-audio"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "plain-disclosure-list"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-underlined-verb"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
+    }
+  },
+  "/headbop-templates/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "stack",
+          "variant": "charcoal-studio-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-tool-title"
+            },
+            {
+              "type": "group",
+              "label": "template-gallery",
+              "emphasis": "lead",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "preset-gallery-and-editor",
+                  "capability": "headbop-editor"
+                },
+                {
+                  "type": "toast",
+                  "variant": "workbench-status-line"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "cards",
-          "source": "what-you-can-make"
+          "variant": "preset-spec-rows",
+          "source": "preset-table"
         },
         {
-          "type": "group",
+          "type": "steps",
+          "variant": "numbered-workflow-steps",
+          "source": "use-a-preset"
+        },
+        {
+          "type": "faq",
+          "variant": "plain-disclosure-list",
+          "source": "which-one"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-underlined-verb"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
+    }
+  },
+  "/how-to-make-a-headbop-animation/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "hero",
+          "variant": "guide-title-band"
+        },
+        {
+          "type": "row",
           "children": [
             {
-              "type": "prose",
-              "source": "after-the-download"
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "guide-lede",
+                  "source": "what-four-head"
+                }
+              ]
             },
             {
-              "type": "prose",
-              "source": "browser-support"
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "framing-diagram-figure",
+                  "source": "what-four-head"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "numbered-workflow-steps",
+          "source": "steps"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "guide-column",
+                  "source": "timing-tips"
+                }
+              ]
             },
             {
-              "type": "faq"
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "guide-column",
+                  "source": "manual-alternative"
+                }
+              ]
             }
           ]
         },
         {
           "type": "actions",
-          "source": "start-now"
+          "variant": "guide-tool-handoff"
         },
         {
-          "type": "footer"
+          "type": "footer",
+          "variant": "studio-footer-columns"
         }
       ]
     }
   },
-  "routeCompositions": {
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "actions",
-            "variant": "真实联系表单 data-shipsite-contact"
-          },
-          {
-            "type": "toast"
-          },
-          {
-            "type": "cards",
-            "source": "what-to-write-about"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-help-with"
-          },
-          {
-            "type": "prose",
-            "source": "when-to-expect-an-answer"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "your-files"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-record"
-          },
-          {
-            "type": "prose",
-            "source": "retention-and-rights"
-          },
-          {
-            "type": "prose",
-            "source": "who-runs-it"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "using-the-maker"
-          },
-          {
-            "type": "prose",
-            "source": "your-media-your-videos"
-          },
-          {
-            "type": "prose",
-            "source": "an-independent-site"
-          },
-          {
-            "type": "prose",
-            "source": "as-is-and-liability"
-          },
-          {
-            "type": "prose",
-            "source": "changes-and-questions"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-set"
-          },
-          {
-            "type": "prose",
-            "source": "your-media-stays-local"
-          },
-          {
-            "type": "prose",
-            "source": "your-browser-controls"
-          },
-          {
-            "type": "prose",
-            "source": "changes-and-more"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/headbop-for-tiktok/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "hero",
+          "variant": "guide-title-band"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "guide-lede",
+                  "source": "why-916"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "framing-diagram-figure",
+                  "source": "why-916"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "numbered-workflow-steps",
+          "source": "export-steps"
+        },
+        {
+          "type": "cards",
+          "variant": "audio-choice-rows",
+          "source": "sound-choice"
+        },
+        {
+          "type": "actions",
+          "variant": "guide-tool-handoff"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
     }
   },
+  "/pet-headbop-maker/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "stack",
+          "variant": "charcoal-studio-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-tool-title"
+            },
+            {
+              "type": "group",
+              "label": "pet-editor",
+              "emphasis": "lead",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "pet-preset-workbench",
+                  "capability": "headbop-editor"
+                },
+                {
+                  "type": "toast",
+                  "variant": "workbench-status-line"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "editorial-explanation",
+                  "source": "framing-pets"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "framing-diagram-figure",
+                  "source": "framing-pets"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "numbered-workflow-steps",
+          "source": "pet-steps"
+        },
+        {
+          "type": "cards",
+          "variant": "privacy-boundary-rows",
+          "source": "pet-privacy"
+        },
+        {
+          "type": "faq",
+          "variant": "plain-disclosure-list"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-underlined-verb"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
+    }
+  },
+  "/headbop-meme-maker/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "stack",
+          "variant": "charcoal-studio-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-tool-title"
+            },
+            {
+              "type": "group",
+              "label": "meme-editor",
+              "emphasis": "lead",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "meme-preset-workbench",
+                  "capability": "headbop-editor"
+                },
+                {
+                  "type": "toast",
+                  "variant": "workbench-status-line"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "definition-rows",
+          "source": "what-makes-it-funny"
+        },
+        {
+          "type": "steps",
+          "variant": "numbered-workflow-steps",
+          "source": "make-it"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "editorial-explanation",
+                  "source": "where-it-ends"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "export-format-facts"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "plain-disclosure-list"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-underlined-verb"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "studio-header-strip"
+        },
+        {
+          "type": "hero",
+          "variant": "compact-page-title"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "toast",
+                  "variant": "form-status-line"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "contact-checklist-steps",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "cards",
+                  "variant": "contact-meta-aside",
+                  "source": "what-to-include"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "editorial-explanation",
+          "source": "not-helped"
+        },
+        {
+          "type": "footer",
+          "variant": "studio-footer-columns"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "headbop",
-      "title": "Headbop Maker",
-      "jtbd": "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser.",
-      "inputs": [
-        {
-          "id": "image",
-          "kind": "file",
-          "label": "Photo or drawing",
-          "help": "Play preview toggles to Pause preview. Create video records the framed region. [data-download] appears after verification.",
-          "required": true,
-          "typical": {
-            "kind": "photo",
-            "profile": "12 MP phone portrait JPEG, 3–6 MB"
-          }
-        },
-        {
-          "id": "audio",
-          "kind": "file",
-          "label": "Local audio",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "3–5 minute MP3 song, 4–10 MB"
-          }
-        },
-        {
-          "id": "x",
-          "kind": "number",
-          "label": "Head X (%)"
-        },
-        {
-          "id": "y",
-          "kind": "number",
-          "label": "Head Y (%)"
-        },
-        {
-          "id": "w",
-          "kind": "number",
-          "label": "Width (%)"
-        },
-        {
-          "id": "h",
-          "kind": "number",
-          "label": "Height (%)"
-        },
-        {
-          "id": "source",
-          "kind": "select",
-          "label": "Sound",
-          "options": [
-            {
-              "value": "beat",
-              "label": "Built-in beat"
-            },
-            {
-              "value": "local",
-              "label": "Local audio"
-            }
-          ]
-        },
-        {
-          "id": "original",
-          "kind": "number",
-          "label": "Original tempo (BPM)"
-        },
-        {
-          "id": "tempo",
-          "kind": "number",
-          "label": "Tempo (BPM)"
-        },
-        {
-          "id": "power",
-          "kind": "number",
-          "label": "Intensity (%)"
-        },
-        {
-          "id": "offset",
-          "kind": "number",
-          "label": "First beat (s)"
-        },
-        {
-          "id": "start",
-          "kind": "number",
-          "label": "Clip start (s)"
-        },
-        {
-          "id": "format",
-          "kind": "select",
-          "label": "Format",
-          "options": [
-            {
-              "value": "auto",
-              "label": "Best supported"
-            },
-            {
-              "value": "mp4",
-              "label": "MP4"
-            },
-            {
-              "value": "webm",
-              "label": "WebM"
-            }
-          ]
-        },
-        {
-          "id": "length",
-          "kind": "number",
-          "label": "Length (s)"
+  {
+    "id": "headbop-editor",
+    "title": "Headbop Maker Editor",
+    "jtbd": "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Choose a photo or drawing",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "JPG, PNG, or WebP under 15 MB",
+          "content": "portrait, pet photo, or character drawing with clear head region"
         }
-      ],
-      "output": {
-        "label": "Download video",
-        "description": "A playable 9:16 video with sound, no watermark, verified MP4 or WebM, recorded in real time. Show actual format, duration and resolution."
       },
-      "acceptance": [
-        {
-          "id": "photo-beat",
-          "given": {
-            "tempo": "120",
-            "power": "65",
-            "length": "3",
-            "format": "webm"
+      {
+        "id": "sample",
+        "kind": "select",
+        "label": "Image source",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "My own photo"
           },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "image",
-              "fixture": "image-png",
-              "count": 1
-            },
-            {
-              "do": "click",
-              "target": "Play preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "expect-canvas-change"
-            },
-            {
-              "do": "click",
-              "target": "Pause preview"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "download",
-              "target": "[data-download]",
-              "type": "webm"
-            }
-          ]
-        },
-        {
-          "id": "song",
-          "given": {
-            "source": "local",
-            "original": "120",
-            "tempo": "120",
-            "power": "80",
-            "length": "3",
-            "format": "webm"
+          {
+            "value": "headphones-cat",
+            "label": "Cat with headphones (sample)"
           },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "image",
-              "fixture": "image-png",
-              "count": 1
-            },
-            {
-              "do": "click",
-              "target": "Play preview"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "expect-canvas-change"
-            },
-            {
-              "do": "click",
-              "target": "Pause preview"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "download",
-              "target": "[data-download]",
-              "type": "webm"
-            }
-          ],
-          "files": {
-            "audio": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
+          {
+            "value": "four-head-cast",
+            "label": "Four-head cast (sample)"
           }
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Canvas, Web Audio and browser recording run locally. No media leaves this device."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser."
+        ]
+      },
+      {
+        "id": "fit",
+        "kind": "select",
+        "label": "Frame fit",
+        "required": true,
+        "options": [
+          {
+            "value": "cover",
+            "label": "Fill the frame"
+          },
+          {
+            "value": "contain",
+            "label": "Show the whole image"
+          }
+        ]
+      },
+      {
+        "id": "tempo",
+        "kind": "number",
+        "label": "Tempo (BPM)",
+        "required": true
+      },
+      {
+        "id": "intensity",
+        "kind": "number",
+        "label": "Head-bob intensity (%)",
+        "required": true
+      },
+      {
+        "id": "audiomode",
+        "kind": "select",
+        "label": "Sound track",
+        "required": true,
+        "options": [
+          {
+            "value": "builtin",
+            "label": "Built-in beat"
+          },
+          {
+            "value": "local",
+            "label": "Local audio file"
+          }
+        ]
+      },
+      {
+        "id": "audiofile",
+        "kind": "file",
+        "label": "Choose local audio",
+        "required": true
+      },
+      {
+        "id": "duration",
+        "kind": "select",
+        "label": "Clip length",
+        "required": true,
+        "options": [
+          {
+            "value": "4",
+            "label": "4 beats"
+          },
+          {
+            "value": "8",
+            "label": "8 beats"
+          },
+          {
+            "value": "16",
+            "label": "16 beats"
+          }
+        ]
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
+    "output": {
+      "label": "Watermark-free 9:16 headbop video (MP4 or WebM with sound)",
+      "description": "A playable vertical 9:16 video rendered in the browser from the framed head region and chosen tempo/intensity, ready to preview with Play/Pause and download."
+    },
+    "acceptance": [
+      {
+        "id": "four-head-sample-120",
+        "given": {
+          "sample": "four-head-cast",
+          "fit": "contain",
+          "tempo": "120",
+          "intensity": "45",
+          "audiomode": "builtin",
+          "duration": "8"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "120 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "Four-head"
+          },
+          {
+            "kind": "contains",
+            "value": "9:16"
+          },
+          {
+            "kind": "contains",
+            "value": "8 beats"
+          },
+          {
+            "kind": "contains",
+            "value": "No watermark"
+          }
+        ],
+        "expectedState": "success"
+      },
+      {
+        "id": "single-head-phonk-128",
+        "given": {
+          "sample": "headphones-cat",
+          "fit": "cover",
+          "tempo": "128",
+          "intensity": "60",
+          "audiomode": "builtin",
+          "duration": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "128 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "Cat with headphones"
+          },
+          {
+            "kind": "contains",
+            "value": "9:16"
+          },
+          {
+            "kind": "contains",
+            "value": "4 beats"
+          }
+        ],
+        "expectedState": "success"
+      },
+      {
+        "id": "missing-photo-error",
+        "given": {
+          "sample": "none",
+          "fit": "cover",
+          "tempo": "120",
+          "intensity": "45",
+          "audiomode": "builtin",
+          "duration": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Choose a photo or try a sample"
+          }
+        ],
+        "expectedState": "error"
+      },
+      {
+        "id": "audiofile-test-music",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "audiofile": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        },
+        "expectedState": "success",
+        "platformNote": "Added by Shipsite: no successful case uploaded a file to audiofile, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Your photos, drawings, and local audio stay inside your browser and are never uploaded to any server."
   },
+  {
+    "id": "tap-tempo-bpm",
+    "title": "Tap Tempo & BPM Calculator",
+    "jtbd": "Measure a song's tempo from the visitor's taps, let them check it against a played beat, and hand that tempo to the editor, in the browser with no upload.",
+    "inputs": [
+      {
+        "id": "tapintervalsms",
+        "kind": "text",
+        "label": "Tap intervals (ms)",
+        "placeholder": "e.g. 500, 500, 500, 500"
+      },
+      {
+        "id": "manualbpm",
+        "kind": "number",
+        "label": "Manual BPM correction",
+        "placeholder": "e.g. 128"
+      }
+    ],
+    "output": {
+      "label": "Measured tempo in BPM with half-time and double-time options",
+      "description": "Displays the measured BPM computed from the average tap interval (60000 / meanMs), plus half-time and double-time equivalents, with a Play check beat toggle and a button to carry that BPM into the hea"
+    },
+    "acceptance": [
+      {
+        "id": "steady-120-bpm",
+        "given": {
+          "tapintervalsms": "500, 500, 500, 500"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "120 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "60 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "240 BPM"
+          }
+        ],
+        "expectedState": "success"
+      },
+      {
+        "id": "rock-108-bpm",
+        "given": {
+          "tapintervalsms": "555, 555, 555"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "108 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "54 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "216 BPM"
+          }
+        ],
+        "expectedState": "success"
+      },
+      {
+        "id": "manual-tempo-128",
+        "given": {
+          "manualbpm": "128"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "128 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "64 BPM"
+          },
+          {
+            "kind": "contains",
+            "value": "256 BPM"
+          }
+        ],
+        "expectedState": "success"
+      },
+      {
+        "id": "too-few-intervals-error",
+        "given": {
+          "tapintervalsms": "500"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Enter at least 2 tap intervals"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Tap timing and metronome playback run entirely in your browser; no audio file is uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser.","Measure a song's tempo from the visitor's taps, let them check it against a played beat, and hand that tempo to the editor, in the browser with no upload."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "4e2285df900711985bf6e4684c311c91c69b4fcf5d5d80d3a7512d0b9ac3aad6",
   "assetPlan": [
-    {
-      "path": "/images/entities/headbopify-free.svg",
-      "subject": "Headbopify",
-      "purpose": "",
-      "alt": "Headbopify",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "headbopify-free",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/headbopmake-free.svg",
-      "subject": "headbopmake.com",
-      "purpose": "",
-      "alt": "headbopmake.com",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "headbopmake-free",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vibeheadbop-free.svg",
-      "subject": "Vibe Headbop",
-      "purpose": "",
-      "alt": "Vibe Headbop",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vibeheadbop-free",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#B8EF57;--surface:#F2FFE0;--surface-alt:#fff;--text:#102C21;--accent:#064734;--on-accent:#fff;--line:#397350;--radius:12px}body{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif}h1,h2,h3,.ss-brand{font-family:'Baloo 2',sans-serif;font-weight:800}p,li{line-height:1.6}a,summary{color:var(--accent);text-decoration:underline}.ss-tool{background:var(--surface);border-radius:24px}.ss-drop{background:white;border:2px dashed var(--line);border-radius:12px}.ss-drop:hover,.ss-secondary:hover,input:hover,select:hover,textarea:hover{background-color:#def9ba;border-color:var(--accent)}.ss-drop.drag-over{background:#cdf58f;border-style:solid}.ss-secondary,input,textarea,select{background:white;color:var(--text);border:2px solid var(--line);border-radius:12px;box-sizing:border-box}.ss-primary{background:var(--accent);color:white;border:0;border-radius:12px;font-weight:700}.ss-primary:hover{background:#033326}button:active,.ss-primary:active,.ss-secondary:active{background:#061f17;color:white;transform:translateY(2px)}:focus-visible{outline:3px solid #102c21;outline-offset:3px}:disabled,[aria-disabled=true],.ss-primary[aria-disabled=true]{background:#bad5c5;color:#304d40;border-color:#607f6c}a:hover,summary:hover{color:#000;text-decoration-thickness:3px}select{appearance:none;background-image:var(--chevron)}input[type=range]{appearance:none;background:var(--accent);border:0;height:6px}input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--accent);border:3px solid white;outline:2px solid var(--accent);border-radius:50%;inline-size:22px;block-size:22px}input[type=range]:hover{background:#071f14}output{font-variant-numeric:tabular-nums}[aria-pressed=true]{background:#b8ef57}button{transition:background-color 120ms ease-out,transform 120ms ease-out}[data-state=success] video{animation:arrive 180ms ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  {
+    "path": "/images/entities/tpl-gentle-nod.svg",
+    "subject": "Gentle nod",
+    "purpose": "",
+    "alt": "Gentle nod",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-gentle-nod",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-pop-loop.svg",
+    "subject": "Pop loop",
+    "purpose": "",
+    "alt": "Pop loop",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-pop-loop",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-meme-bang.svg",
+    "subject": "Meme bang",
+    "purpose": "",
+    "alt": "Meme bang",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-meme-bang",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-slow-sway.svg",
+    "subject": "Slow sway",
+    "purpose": "",
+    "alt": "Slow sway",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-slow-sway",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-club-bounce.svg",
+    "subject": "Club bounce",
+    "purpose": "",
+    "alt": "Club bounce",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-club-bounce",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-band-of-four.svg",
+    "subject": "Band of four",
+    "purpose": "",
+    "alt": "Band of four",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-band-of-four",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-family-groove.svg",
+    "subject": "Family groove",
+    "purpose": "",
+    "alt": "Family groove",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-family-groove",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-crowd-jump.svg",
+    "subject": "Crowd jump",
+    "purpose": "",
+    "alt": "Crowd jump",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-crowd-jump",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-pets-in-sync.svg",
+    "subject": "Pets in sync",
+    "purpose": "",
+    "alt": "Pets in sync",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-pets-in-sync",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-lofi-crew.svg",
+    "subject": "Lofi crew",
+    "purpose": "",
+    "alt": "Lofi crew",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-lofi-crew",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root {\n  --background: #1D2129;\n  --surface: #FFFFFF;\n  --surface-alt: #F3F5F8;\n  --text: #181B22;\n  --text-muted: #4A5568;\n  --line: #C8D0DC;\n  --accent: #C81E3C;\n  --accent-hover: #A81730;\n  --accent-active: #8E1228;\n  --on-accent: #FFFFFF;\n  --accent-soft: #FDF2F4;\n  --secondary: #F5B700;\n  --stage: #1D2129;\n  --stage-text: #F8FAFC;\n  --stage-muted: #CBD5E1;\n  --stage-line: #394150;\n  --radius: 14px;\n  --radius-control: 10px;\n  --font-display: 'Outfit', system-ui, sans-serif;\n  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;\n}\n\nbody {\n  background: var(--surface-alt);\n  color: var(--text);\n  font-family: var(--font-body);\n  line-height: 1.55;\n}\n\nh1, h2, h3, .ss-wordmark, .bpm-readout, .result-metric strong {\n  font-family: var(--font-display);\n  color: var(--text);\n}\n\n.ss-header {\n  background: var(--surface);\n  border-bottom: 1px solid var(--line);\n}\n\n.ss-header-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 24px;\n}\n\n.ss-nav a {\n  color: var(--text);\n  font-weight: 600;\n  padding: 8px 10px;\n  border-radius: 8px;\n  text-decoration: none;\n  transition: background-color 150ms ease, color 150ms ease;\n}\n\n.ss-nav a:hover {\n  background: var(--surface-alt);\n  color: var(--accent);\n}\n\n.ss-nav a:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 2px;\n}\n\n.ss-hero {\n  background: var(--stage);\n  color: var(--stage-text);\n  border-bottom: 0;\n}\n\n.ss-hero h1 {\n  color: var(--stage-text);\n  font-weight: 700;\n  letter-spacing: -0.02em;\n}\n\n.ss-hero .ss-tool {\n  background: var(--surface);\n  color: var(--text);\n  border: 1px solid #D5DCE6;\n  border-radius: var(--radius);\n}\n\n.ss-tool-body[data-split] {\n  display: grid;\n  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);\n  gap: 28px;\n  align-items: start;\n}\n\n@media (max-width: 820px) {\n  .ss-tool-body[data-split] {\n    grid-template-columns: 1fr;\n    gap: 20px;\n  }\n}\n\n.ss-monitor {\n  background: #181C24;\n  border-radius: 12px;\n  padding: 14px;\n  color: #F8FAFC;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.ss-viewfinder {\n  position: relative;\n  aspect-ratio: 9 / 16;\n  max-height: 330px;\n  margin-inline: auto;\n  border-radius: 8px;\n  background: #232936;\n  overflow: hidden;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.ss-focus-brackets::before,\n.ss-focus-brackets::after {\n  content: '';\n  position: absolute;\n  width: 22px;\n  height: 22px;\n  border-color: var(--accent);\n  border-style: solid;\n  pointer-events: none;\n}\n\n.ss-focus-brackets::before {\n  top: 10px;\n  left: 10px;\n  border-width: 3px 0 0 3px;\n}\n\n.ss-focus-brackets::after {\n  bottom: 10px;\n  right: 10px;\n  border-width: 0 3px 3px 0;\n}\n\n.ss-beat-strip {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 8px;\n}\n\n.ss-beat-cell {\n  height: 8px;\n  border-radius: 4px;\n  background: #333B4D;\n  transition: background-color 120ms ease, transform 120ms ease;\n}\n\n.ss-beat-cell.is-active {\n  background: var(--secondary);\n  transform: scaleY(1.25);\n}\n\n.ss-drop {\n  background: #F8FAFC;\n  border: 2px dashed #5E6878;\n  border-radius: 12px;\n  padding: 28px 20px;\n  text-align: center;\n  transition: background-color 150ms ease, border-color 150ms ease;\n}\n\n.ss-drop:hover {\n  background: #FDF4F6;\n  border-color: var(--accent);\n}\n\n.ss-drop.is-dragover {\n  background: #FCE8EC;\n  border-color: var(--accent);\n  border-style: solid;\n}\n\nbutton.ss-primary {\n  background: var(--accent);\n  color: var(--on-accent);\n  border: 2px solid var(--accent);\n  border-radius: var(--radius-control);\n  font-family: var(--font-body);\n  font-weight: 600;\n  min-height: 52px;\n  padding: 12px 22px;\n  cursor: pointer;\n  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;\n}\n\nbutton.ss-primary:hover {\n  background: var(--accent-hover);\n  border-color: var(--accent-hover);\n}\n\nbutton.ss-primary:active {\n  background: var(--accent-active);\n  border-color: var(--accent-active);\n  transform: translateY(1px);\n}\n\nbutton.ss-primary:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\nbutton.ss-primary[aria-disabled=\"true\"],\nbutton.ss-primary:disabled {\n  background: #E7BEC6;\n  border-color: #D9A3AE;\n  color: #4F1B24;\n  cursor: not-allowed;\n}\n\nbutton.ss-secondary {\n  background: var(--surface);\n  color: var(--text);\n  border: 2px solid var(--text);\n  border-radius: var(--radius-control);\n  font-family: var(--font-body);\n  font-weight: 600;\n  min-height: 44px;\n  padding: 9px 16px;\n  cursor: pointer;\n  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;\n}\n\nbutton.ss-secondary:hover {\n  background: var(--surface-alt);\n  border-color: var(--accent);\n  color: var(--accent);\n}\n\nbutton.ss-secondary:active {\n  background: #E5E9F0;\n}\n\nbutton.ss-secondary:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 2px;\n}\n\nselect, input[type=\"text\"], input[type=\"number\"], input[type=\"email\"], textarea {\n  background: var(--surface);\n  color: var(--text);\n  border: 1.5px solid #8A96A8;\n  border-radius: var(--radius-control);\n  min-height: 44px;\n  padding: 9px 12px;\n  font-family: var(--font-body);\n  font-size: 16px;\n  transition: border-color 150ms ease, background-color 150ms ease;\n}\n\nselect:hover, input[type=\"text\"]:hover, input[type=\"number\"]:hover, input[type=\"email\"]:hover, textarea:hover {\n  border-color: var(--text);\n  background: #FAFBFD;\n}\n\nselect:focus-visible, input:focus-visible, textarea:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 1px;\n  border-color: var(--accent);\n}\n\ninput[type=\"range\"] {\n  accent-color: var(--accent);\n  width: 100%;\n  height: 28px;\n}\n\n.ss-section {\n  background: var(--surface-alt);\n  border-bottom: 0;\n}\n\n.ss-section.is-surface {\n  background: var(--surface);\n}\n\n.ss-beat-card {\n  background: var(--surface);\n  border-radius: var(--radius);\n  padding: 20px 22px;\n}\n\n.ss-footer {\n  background: var(--stage);\n  color: var(--stage-muted);\n  border-top: 0;\n}\n\n.ss-footer a {\n  color: var(--stage-text);\n  text-decoration: none;\n}\n\n.ss-footer a:hover {\n  color: var(--secondary);\n  text-decoration: underline;\n}\n\n.ss-footer a:focus-visible {\n  outline: 3px solid var(--secondary);\n  outline-offset: 2px;\n}\n\n[data-state=\"result-playing\"] .ss-preview-bob {\n  animation: headbop-nod 469ms ease-in-out infinite;\n}\n\n@keyframes headbop-nod {\n  0%, 100% { transform: translateY(0px) rotate(0deg); }\n  50% { transform: translateY(10px) rotate(2deg); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  [data-state=\"result-playing\"] .ss-preview-bob {\n    animation: none;\n  }\n  button.ss-primary, button.ss-secondary, .ss-beat-cell {\n    transition: none;\n  }\n}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "headbop"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "headbop-editor",
+    "tap-tempo-bpm"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Maker",
-      "links": [
-        {
-          "label": "Editor",
-          "href": "/"
-        },
-        {
-          "label": "Templates",
-          "href": "/headbop-templates/"
-        },
-        {
-          "label": "TikTok guide",
-          "href": "/headbop-for-tiktok/"
-        },
-        {
-          "label": "Tap tempo",
-          "href": "/headbop-maker-with-music/"
-        },
-        {
-          "label": "Meme maker",
-          "href": "/headbop-meme-maker/"
-        },
-        {
-          "label": "Pet Headbop Maker",
-          "href": "/pet-headbop-maker/"
-        },
-        {
-          "label": "Contact Headbop Maker",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Policies",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Headbop Maker is independent of the other editors mentioned here.",
-  "contactEmail": "hello@headbop-maker.net",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-17MN45D2WV",
-    "clarity": "zuhjryh5qd",
-    "cloudflare": "cf5fc053f3024f83b22e3379d18d099f",
-    "gtm": "GTM-KG74MCGW",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "headbop-maker.net"
-    }
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Headbop Maker",
+        "href": "/"
+      },
+      {
+        "label": "Headbop Templates",
+        "href": "/headbop-templates/"
+      },
+      {
+        "label": "With music",
+        "href": "/headbop-maker-with-music/"
+      },
+      {
+        "label": "Pet Headbop Maker",
+        "href": "/pet-headbop-maker/"
+      },
+      {
+        "label": "Meme maker",
+        "href": "/headbop-meme-maker/"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "Four-head tutorial",
+        "href": "/how-to-make-a-headbop-animation/"
+      },
+      {
+        "label": "TikTok guide",
+        "href": "/headbop-for-tiktok/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ]
   }
+],
+  "footerNote": "Headbop Maker is an independent browser tool and is not affiliated with TikTok, CapCut, or any video platform. Photos and audio stay on your device."
 }

@@ -1,64 +1,39 @@
 {
   "title": "Headbop Maker Terms of Use",
-  "description": "Headbop Maker terms of use: what you may import, who owns the videos you export, and the limits of a free browser tool provided as is.",
+  "description": "Plain terms for Headbop Maker: a free browser tool, no account, your photos stay yours. What you may upload, export and how the service is provided.",
   "h1": "Headbop Maker Terms of Use",
-  "heroText": "The short version: bring media you have the right to use, and what you make is yours. These terms were last updated on 17 December 2026.",
-  "ctas": [
-    {
-      "label": "Make a headbop video",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "using-the-maker",
-      "title": "Using the maker",
-      "body": "You can use [Headbop Maker](/) for free without an account. By using the editor, you agree to these terms.",
-      "items": [
-        {
-          "title": "Permitted uses",
-          "body": "You can make videos for personal or commercial projects using photos, pet pictures, drawings and audio you own or have permission to use."
-        },
-        {
-          "title": "Prohibited uses",
-          "body": "Don’t import material without the necessary rights. Don’t use the editor to harm others or break the law."
-        }
-      ]
+      "id": "the-short-version",
+      "title": "The short version",
+      "body": "Headbop Maker is free and needs no account. You import a photo, a drawing or local audio from your own device, the tool runs in your browser, and the beat-synced video you download is yours. These terms apply to every visit, and the [privacy page](/privacy/) explains where your files go: nowhere, because nothing leaves your device."
     },
     {
-      "id": "your-media-your-videos",
-      "title": "Your media, your videos",
-      "body": "You keep the rights you brought to the editor. Choosing a file or recording a video transfers no ownership to us.",
-      "items": [
-        {
-          "title": "Your soundtrack",
-          "body": "If you use a song instead of the built-in beat, check your permission covers the way you plan to publish the video. Downloading a song doesn’t necessarily give you those rights."
-        },
-        {
-          "title": "Your export",
-          "body": "You can save, share or use your MP4 or WebM commercially, subject to the rights in the original material. We claim no rights over your video."
-        },
-        {
-          "title": "Your data",
-          "body": "See the [privacy policy](/privacy/) for what the editor processes on your device and what the site records."
-        }
-      ]
+      "id": "your-content",
+      "title": "Your content stays yours",
+      "body": "You keep all rights to the photos you import — a pet photo, a portrait of a friend, an original drawing. Headbop Maker claims no license over them and stores none of them. The video you export, in MP4 or WebM, belongs to you, and you may post it, share it or use it however your rights in the source image and audio allow."
     },
     {
-      "id": "an-independent-site",
-      "title": "An independent site",
-      "body": "Headbop Maker is run by its owner. No other headbop tool, app or brand is affiliated with it or sponsors or endorses it."
+      "id": "acceptable-use",
+      "title": "What you may not do",
+      "body": "Use the tool only with images and audio you have the right to animate: your own work, or material the owner permits. Do not upload a photo taken or owned by someone else without their permission, do not use local audio you have no license for, and do not use the tool to make anything harassing, deceptive or unlawful. We may ask you to stop using the site if you do."
     },
     {
-      "id": "as-is-and-liability",
-      "title": "Provided as is",
-      "body": "Preview and recording depend on your device and browser. Keep your originals and check your download before closing the tab. The maker comes without warranties and the owner is not liable for lost files or damages beyond what the law requires."
+      "id": "no-warranty",
+      "title": "The service is provided as is",
+      "body": "Headbop Maker is a free tool provided as is, without any warranty. It depends on your browser: video export uses your browser's own recording and encoding, so results can vary between browsers and devices. If an export fails or a result looks wrong, [write to us through the contact page](/contact/) and tell us what you used, and we will look at it. Nothing on the site is advice, and we do not promise any particular result."
     },
     {
-      "id": "changes-and-questions",
-      "title": "Changes and questions",
-      "body": "These terms may change. The date above identifies the current version. Send questions to the owner through the [contact form](/contact/)."
+      "id": "liability",
+      "title": "Limits of liability",
+      "body": "To the extent the law allows, Headbop Maker is not liable for lost files, lost time or any indirect damage that comes from using the tool. You are responsible for the material you import and for what you do with the videos you make. Some places do not allow certain limits, so this section applies only as far as your local law permits."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update this page as the tool changes, and the date at the top of the page shows when it last changed. Keeping the tool free and simple is the whole idea, so changes will stay in that spirit. Questions about these terms go through the contact form, and we answer every message we can."
     }
   ],
   "schema": {

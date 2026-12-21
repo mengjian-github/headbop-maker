@@ -1,0 +1,130 @@
+{
+  "title": "Pet Headbop Maker: Dog & Cat Headbop Videos",
+  "description": "Make a headbop video from your dog or cat photo: frame the pet's head, pick a beat, and download a free vertical MP4 with sound. Runs in the browser, no sign-up.",
+  "h1": "Pet headbop maker: dog and cat headbop videos",
+  "heroText": "A pet photo already carries the face; the headbop gives it a sense of rhythm it never had. Frame your dog or cat's head, choose a beat, and download a free vertical MP4 with sound. It runs in your browser, your photo never leaves your device, and no sign-up is needed.",
+  "ctas": [
+    {
+      "label": "Bop my pet",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try the pets preset",
+      "href": "/headbop-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "framing-pets",
+      "title": "Framing a pet's head",
+      "body": "Animal heads sit differently in the frame than human ones, and the box placement decides whether the nod reads.",
+      "items": [
+        {
+          "title": "Include the ears",
+          "body": "Dog and cat ears are part of the head's silhouette and move most when the nod bends. A box that stops at the eyes clips the motion and looks stiff."
+        },
+        {
+          "title": "A front-facing shot nods best",
+          "body": "A pet looking at the camera gives the box a full head to bend. A profile shot still works but reads as more of a sway than a nod."
+        },
+        {
+          "title": "Multiple pets, multiple boxes",
+          "body": "Frame each animal separately, and keep the boxes close in size so the pets bop in step. The pets-in-sync preset sets this up for four."
+        }
+      ]
+    },
+    {
+      "id": "pet-steps",
+      "title": "From photo to bopping pet",
+      "body": "Four steps, under two minutes.",
+      "steps": [
+        {
+          "title": "1. Pick a clear pet photo",
+          "body": "A local photo where the whole head is visible. Sharp eyes and ears make the motion readable."
+        },
+        {
+          "title": "2. Frame the head region",
+          "body": "Drag and resize the box around the pet's head, ears included. Adjust until the preview bends the whole head, not just the muzzle."
+        },
+        {
+          "title": "3. Choose the beat",
+          "body": "The built-in beat works as-is, or import local audio. Medium tempo with moderate intensity suits most pets; high intensity suits kittens and clowns."
+        },
+        {
+          "title": "4. Download the MP4",
+          "body": "Export the 9:16 vertical MP4 with sound, free and watermark-free, ready to send to the family group chat."
+        }
+      ]
+    },
+    {
+      "id": "pet-privacy",
+      "title": "Your pet's photo stays yours",
+      "body": "The tool runs entirely in your browser.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "The photo is read on your device and animated there. It is not sent to a server, stored, or used for anything else."
+        },
+        {
+          "title": "No account",
+          "body": "There is no sign-up and nothing to cancel. Make the clip, download it, close the tab."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a photo with me and my pet?",
+      "answer": "Yes. Frame a head region for each of you, or use a four-head preset and offset the nods so you and your pet bop out of step, which is half the charm."
+    },
+    {
+      "question": "What if my pet is in profile?",
+      "answer": "It still works. The motion reads as more of a sway; ease the intensity down and the profile nod looks natural."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The editor runs in the mobile browser and the drag handles work by touch. Export happens on the device."
+    },
+    {
+      "question": "What format is the finished video?",
+      "answer": "A 9:16 vertical MP4 or WebM with the audio included, free and without a watermark."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pet headbop maker: dog and cat headbop videos",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a photo with me and my pet?"
+          },
+          {
+            "@type": "Question",
+            "name": "What if my pet is in profile?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?"
+          },
+          {
+            "@type": "Question",
+            "name": "What format is the finished video?"
+          }
+        ]
+      }
+    ]
+  }
+}

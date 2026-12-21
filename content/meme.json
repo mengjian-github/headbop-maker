@@ -1,0 +1,130 @@
+{
+  "title": "Headbop Meme Maker: Free Export, No Watermark",
+  "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download a free MP4 with no watermark and no sign-up.",
+  "h1": "Headbop meme maker: free, no sign-up, no watermark",
+  "heroText": "The headbop meme works because a serious face nods earnestly to a beat. Here you make one from your own photo in the browser: frame the head region, pick a beat, and download the MP4 free. No account, no upload of your photo, no watermark stamped across the finished clip.",
+  "ctas": [
+    {
+      "label": "Make my meme video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Start from a preset",
+      "href": "/headbop-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-makes-it-funny",
+      "title": "What makes a headbop meme land",
+      "body": "The joke is the mismatch: a still face doing something rhythmic and sincere.",
+      "items": [
+        {
+          "title": "A face that is not already joking",
+          "body": "ID photos, passport photos and stern portraits nod funnier than posed selfies. The straighter the face, the better the clip."
+        },
+        {
+          "title": "A beat with attitude",
+          "body": "Fast, hard-hitting beats carry the gag. Start from the meme presets in the templates, or import local audio from the sound everyone is using."
+        },
+        {
+          "title": "Keep it short",
+          "body": "Two to four seconds is the whole joke. Longer clips repeat the punchline, and replays are what carry a meme."
+        }
+      ]
+    },
+    {
+      "id": "make-it",
+      "title": "Making the meme, start to finish",
+      "body": "About a minute, all in the browser.",
+      "steps": [
+        {
+          "title": "1. Save your photo locally",
+          "body": "Any photo on your device works. Nothing is uploaded, so the clip stays as private as the file on your disk."
+        },
+        {
+          "title": "2. Frame the head region",
+          "body": "Drag the box around the face. Tight to the head, with a little room above for the nod."
+        },
+        {
+          "title": "3. Pick a hard beat and push the intensity",
+          "body": "Memes take strong motion. High intensity on a fast built-in beat, or your own sound for the joke you have in mind."
+        },
+        {
+          "title": "4. Export the MP4",
+          "body": "Download the 9:16 MP4 with sound. Free, watermark-free, ready to post anywhere vertical video goes."
+        }
+      ]
+    },
+    {
+      "id": "where-it-ends",
+      "title": "What this tool does not do",
+      "body": "Honest limits, so you know before you start.",
+      "items": [
+        {
+          "title": "It animates, it does not caption",
+          "body": "The tool makes the nodding video. Adding caption text happens in the app you post to, which is where captions belong anyway."
+        },
+        {
+          "title": "It moves one photo, not several",
+          "body": "Each clip animates the head regions of one image. A meme with two different photos is two clips."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free with no sign-up?",
+      "answer": "Yes. You can make and download a meme video without an account, a payment or a watermark, and your photo stays on your device."
+    },
+    {
+      "question": "Which photos make the funniest memes?",
+      "answer": "Photos with a serious, front-facing face: IDs, portraits, a stern group photo. Frame the head tightly and pick a fast beat with high intensity."
+    },
+    {
+      "question": "Can I use a sound from TikTok or Instagram?",
+      "answer": "You can import local audio you have the rights to use. Sounds from inside those apps are licensed there, so for those, add the sound in the app you post to."
+    },
+    {
+      "question": "What export format do I get?",
+      "answer": "A 9:16 vertical MP4 or WebM with the audio included. Both play as normal video files and post directly to the major apps."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Headbop meme maker: free, no sign-up, no watermark",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it really free with no sign-up?"
+          },
+          {
+            "@type": "Question",
+            "name": "Which photos make the funniest memes?"
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a sound from TikTok or Instagram?"
+          },
+          {
+            "@type": "Question",
+            "name": "What export format do I get?"
+          }
+        ]
+      }
+    ]
+  }
+}

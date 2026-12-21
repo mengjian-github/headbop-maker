@@ -1,6 +1,253 @@
 {
-  "title": "Headbop Templates \u2013 10 Animated Presets | Headbop Maker",
-  "description": "Preview five original drawings at different beats. Make a single or four-head video with the drawing or your own photo, free in your browser.",
-  "h1": "Headbop templates",
-  "heroText": "Play a silent preview, then open the editor to hear the beat or swap in your photo. Planning a shareable meme? The [Headbop meme maker](/headbop-meme-maker/) starts from these same presets."
+  "title": "Headbop Templates: 10 Animated Presets to Start From",
+  "description": "Start a headbop video from a ready preset: single head or four heads, tempo and intensity already tuned, built-in beat included. Preview one and open it in the editor.",
+  "h1": "Headbop templates: start from a tuned preset",
+  "heroText": "Every template below is a finished starting point: the head layout, the tempo, the intensity and the built-in beat are set, so you only add your own photo and adjust what you want. Preview one, then bring it into the editor with your local photo already in place.",
+  "ctas": [
+    {
+      "label": "Use a template now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Learn how to frame heads",
+      "href": "/how-to-make-a-headbop-animation/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "preset-table",
+      "title": "The 10 templates",
+      "body": "Each row is one preset. Tempo is in BPM, the speed of the nod; intensity is how far the head moves on each beat.",
+      "table": {
+        "caption": "Headbop templates: layout, tempo, intensity and beat",
+        "columns": [
+          "Template",
+          "Heads",
+          "Tempo",
+          "Intensity",
+          "Beat"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Gentle nod",
+              "1",
+              "84 BPM",
+              "Low",
+              "Built-in soft beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-gentle-nod",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Pop loop",
+              "1",
+              "120 BPM",
+              "Medium",
+              "Built-in pop beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-pop-loop",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Meme bang",
+              "1",
+              "140 BPM",
+              "High",
+              "Built-in hard beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-meme-bang",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Slow sway",
+              "1",
+              "70 BPM",
+              "Low",
+              "Built-in lofi beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-slow-sway",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Club bounce",
+              "1",
+              "128 BPM",
+              "High",
+              "Built-in club beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-club-bounce",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Band of four",
+              "4",
+              "100 BPM",
+              "Medium",
+              "Built-in pop beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-band-of-four",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Family groove",
+              "4",
+              "90 BPM",
+              "Medium",
+              "Built-in soft beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-family-groove",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Crowd jump",
+              "4",
+              "132 BPM",
+              "High",
+              "Built-in club beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-crowd-jump",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Pets in sync",
+              "4",
+              "110 BPM",
+              "Medium",
+              "Built-in pop beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-pets-in-sync",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Lofi crew",
+              "4",
+              "76 BPM",
+              "Low",
+              "Built-in lofi beat"
+            ],
+            "status": "working",
+            "recordKey": "tpl-lofi-crew",
+            "observedAt": "2026-12-17"
+          }
+        ],
+        "lastCheckedAt": "2026-12-17"
+      }
+    },
+    {
+      "id": "use-a-preset",
+      "title": "How to use a template",
+      "body": "Three moves from template to your own clip.",
+      "steps": [
+        {
+          "title": "1. Preview",
+          "body": "Each template previews with a sample image, so you can hear the beat and see the nod before committing. Watch for tempo and intensity first; that pairing is the template's character."
+        },
+        {
+          "title": "2. Bring it into the editor",
+          "body": "Open it in the editor and swap in your local photo. The tempo, intensity and beat carry over, and the head regions are ready to re-frame on your picture."
+        },
+        {
+          "title": "3. Adjust from there",
+          "body": "Change only what you need. Because the timing is already tuned, most clips need nothing more than new head regions and a preview check."
+        }
+      ]
+    },
+    {
+      "id": "which-one",
+      "title": "Which template for which photo",
+      "body": "Match the preset to what is in the frame.",
+      "items": [
+        {
+          "title": "One clear face",
+          "body": "Start with Gentle nod or Pop loop. A single head region on a portrait reads best at a moderate tempo and a small nod."
+        },
+        {
+          "title": "A group photo",
+          "body": "Band of four and its siblings place four head regions and offset the nod points, so the group moves like one scene."
+        },
+        {
+          "title": "A drawing or meme face",
+          "body": "Meme bang and Club bounce push intensity high. Drawn characters take strong motion without looking wrong, which photos do not."
+        },
+        {
+          "title": "A pet photo",
+          "body": "Pets in sync tunes for animal heads, which sit differently in the frame than human ones."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I change a template after opening it?",
+      "answer": "Yes. Everything in it is editable: swap the beat for local audio, move the tempo, ease the intensity, re-frame the head regions. The template is only a starting point."
+    },
+    {
+      "question": "Are the beats in the templates original?",
+      "answer": "Yes. The built-in beat in each preset is synthesized by the site, so the exported clip carries no third-party music."
+    },
+    {
+      "question": "Do templates cost anything?",
+      "answer": "No. Every template is free, like the rest of the tool: no sign-up, no watermark on the export."
+    },
+    {
+      "question": "Can I save my own tuned version as a template?",
+      "answer": "The current editor keeps your settings for the session but does not yet save custom templates between visits. Tune, export, and keep the settings written down if you want the same look again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Headbop templates: start from a tuned preset",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I change a template after opening it?"
+          },
+          {
+            "@type": "Question",
+            "name": "Are the beats in the templates original?"
+          },
+          {
+            "@type": "Question",
+            "name": "Do templates cost anything?"
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save my own tuned version as a template?"
+          }
+        ]
+      }
+    ]
+  }
 }

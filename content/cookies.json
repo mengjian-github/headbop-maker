@@ -1,45 +1,24 @@
 {
   "title": "Headbop Maker Cookie Policy",
-  "description": "Headbop Maker cookie policy: no tracking or advertising cookies, no accounts, and your photos stay on your device. See what the site stores and how to control it.",
-  "h1": "Headbop Maker Cookies",
-  "heroText": "This page explains what Headbop Maker stores in your browser and how to control it. Last updated 17 December 2026.",
-  "ctas": [
-    {
-      "label": "Make a headbop video",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "description": "Headbop Maker stores no tracking cookies. Only small browser-local settings such as your last tempo and intensity, kept on your device. How to clear them.",
+  "h1": "Headbop Maker Cookie Policy",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What this site sets",
-      "body": "Headbop Maker sets no cookies of its own.",
-      "items": [
-        {
-          "title": "Tracking and advertising",
-          "body": "The site counts actions like finishing an export without a tracking cookie. There’s no advertising network or cross-site profile."
-        },
-        {
-          "title": "Sign-in sessions",
-          "body": "Optional Google sign-in uses a ten-minute security cookie and seven-day session and status cookies. Signing out clears the session cookies. Anonymous editing needs none of them."
-        }
-      ]
+      "id": "what-we-store",
+      "title": "What Headbop Maker stores",
+      "body": "Headbop Maker sets no advertising cookies and sends nothing to trackers. The editor keeps a few small settings on your own device, in your browser's local storage: choices like the last tempo and intensity you used, so the tool feels the same when you come back. Your photos, your local audio and every beat-synced video you export never touch a server, so there is nothing about them to store or track."
     },
     {
-      "id": "your-media-stays-local",
-      "title": "Your media stays on your device",
-      "body": "The tab holds your picture, soundtrack and preview in memory while you edit. Recording a video neither sets a cookie nor saves a copy on the server."
+      "id": "third-parties",
+      "title": "No third-party cookies",
+      "body": "The site loads no ad scripts, no analytics that profile you and no embeds that set their own cookies, so no third party places a cookie through these pages. If that ever changes, this page will say so first, in plain words, before the change goes live."
     },
     {
-      "id": "your-browser-controls",
-      "title": "Your browser controls",
-      "body": "You can block or clear cookies in your browser settings and still use the [maker](/). Clearing cookies won’t delete your downloaded videos or change which recording formats your browser supports."
-    },
-    {
-      "id": "changes-and-more",
-      "title": "Changes and more detail",
-      "body": "We update the date above when this policy changes. The [privacy policy](/privacy/) explains what the site keeps when you send a message. Use the [contact form](/contact/) for questions about your data."
+      "id": "clearing",
+      "title": "Clearing what is stored",
+      "body": "You can erase the stored settings at any time by clearing your browser's site data, and the tool works just as well without them: it simply starts from its defaults. Clearing site data also deletes nothing you exported, because your videos were already saved on your device. Questions about storage or privacy go through the [contact form](/contact/), and the [privacy page](/privacy/) covers the whole picture in one short read."
     }
   ],
   "schema": {

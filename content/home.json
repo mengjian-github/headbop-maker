@@ -1,369 +1,222 @@
 {
   "title": "Headbop Maker – Free Head Bop Videos from One Photo",
-  "description": "Use Headbop Maker to animate a photo, pet picture or drawing. Make a solo or four-head Head Bop video with sound for free. Your files stay on your device.",
+  "description": "Turn one photo into a beat-synced head-bob video. Frame the head, pick your tempo, and download a vertical MP4 with sound. Free, no sign-up, nothing uploaded.",
   "h1": "Headbop Maker",
-  "heroText": "Turn a photo, a pet photo or an original drawing into a short vertical video where the head nods on the beat, with sound. Headbop Maker is free, with no sign-up, and your files never leave your device: the whole edit runs in your browser.",
+  "heroText": "Drop in a photo, pet picture or original drawing, frame the head, and this free headbop maker nods it to a beat you choose. Everything runs in your browser: your image never leaves your device, no sign-up is needed, and the finished clip downloads as a vertical MP4 with sound.",
   "ctas": [
     {
-      "label": "Make my headbop video",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "How your files stay private",
-      "href": "/privacy/",
+      "label": "See the four-head tutorial",
+      "href": "/how-to-make-a-headbop-animation/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "plan-value",
-      "title": "What the plans are worth",
-      "body": "Headbop Maker is free: the editor, the preview and the WebM download cost nothing and need no account, so you can try the real thing before deciding. The value on show is the tool’s own output — the four-head template plays one photo four times in sync at the tempo you set, and the sample drawing below runs the same render on every visit, so the example is reproducible rather than a claim. When a plan is offered it will sit here with its price, what it includes, and the refund and cancellation answers in the questions below.",
+      "id": "editor",
+      "title": "How the editor works",
+      "body": "The first screen is the tool itself, not a pitch. You bring one image and the editor walks you through three short steps to a finished file.",
       "steps": [
         {
-          "title": "Reproducible example",
-          "body": "Choose Use sample drawing in the editor and set Layout to Four heads · small to large, then Make video. The same original drawing and the same settings produce the same clip every time — no claim, a repeat you can run."
+          "title": "Import your image",
+          "body": "Add a photo, a pet picture or an original drawing in one drop. The editor reads common image formats and shows a clear message if it cannot read yours. Not ready to use your own picture yet? One 'Try a sample' button loads an example image so you can see a full run first."
         },
         {
-          "title": "Free first, paid later",
-          "body": "The free tier stays free: export locally, no card, no account. Paid plans appear only when they are live, with the same example above and the refund and cancellation answers in the questions below."
+          "title": "Frame the head region",
+          "body": "Drag the box onto the head and resize it until it hugs the part that should move. This is the only manual step, and it is why the tool works on faces, animals and drawings alike: you point at the head, the editor does the nodding. [The four-head tutorial](/how-to-make-a-headbop-animation/) shows this on four different heads."
+        },
+        {
+          "title": "Preview the nod",
+          "body": "Play the animation before you commit. Nudge the framing or the motion until the bob reads naturally, then export. A rough preview that looks right usually means a finished file that looks right."
         }
       ]
-    },
-    {
-      "id": "editor",
-      "title": "What you bring",
-      "body": "The editor starts empty and waits for your picture. One image from your phone or computer is all the job needs.",
-      "items": [
-        {
-          "title": "A photo of yourself",
-          "body": "A straight-on shot with the whole head visible gives the nod room to move. Sharp focus helps the motion read clearly."
-        },
-        {
-          "title": "A pet photo or a drawing",
-          "body": "Cats, dogs and original characters all work, because the head does not need to look human. A snout, big ears or a stylised sketch are no problem."
-        },
-        {
-          "title": "The sample",
-          "body": "Choose Use sample drawing to load the original Headbop Maker character. Press Play preview to judge the motion before using your own picture."
-        }
-      ]
-    },
-    {
-      "id": "place-head",
-      "title": "Place the head region",
-      "body": "In Headbop Maker, choose Use sample drawing. Drag inside the frame to center it on the cat’s face. Pull a corner to resize it around the headphones and chin, leaving the green collar out. Headbop Maker clamps the frame to the photo, so you cannot drag it off the edge.",
-      "preview": "For a first test in the head bop maker, keep one head, the built-in beat, 120 BPM and 65% intensity. Press Play preview. Watch the chin dip on each beat, then pause to adjust the frame."
-    },
-    {
-      "id": "wide-frame",
-      "title": "What moves when the frame is too wide?",
-      "body": "Headbop Maker moves the pixels inside the frame, including any scenery you catch. These two views show the same drawing at the bottom of the same nod. Only the selection changes.",
-      "examples": [
-        {
-          "title": "Close fit · 68% wide, 44% high",
-          "body": "Neck: the chin dips above a steady collar. Background: the sides of the yellow circle stay put.",
-          "image": "/close-frame.webp",
-          "alt": "Sample cat drawing at the bottom of a nod with a close head selection: the chin dips while the green collar and the sides of the yellow circle stay still. A dashed line marks the selection."
-        },
-        {
-          "title": "Too wide · 100% wide, 64% high",
-          "body": "Neck: the green collar dips with the chin. Background: the yellow edge shifts against the pink.",
-          "image": "/wide-frame.webp",
-          "alt": "The same drawing at the same beat with a wide selection: the green collar dips with the chin and the yellow circle’s edge shifts against the pink. A dashed line marks the selection."
-        }
-      ],
-      "repeat": "To compare in the head bop animation maker, load the sample drawing and set Head X to 50% and Head Y to 32% in both previews. Change only Width and Height — 68 × 44 for the close fit, 100 × 64 for the wide one — keep one head, 120 BPM and 65% intensity, then play again.",
-      "link": "Back to Headbop Maker"
     },
     {
       "id": "framing-and-beat",
-      "title": "Frame the head, set the beat",
-      "body": "Four short moves take you from a still picture to a nodding preview.",
-      "steps": [
-        {
-          "title": "Place the head region",
-          "body": "Drag the frame over the head and resize it until it fits. The nod pivots at the neck with a soft edge, so the shoulders and background stay still while the head moves. Hair and ears can sit outside the frame when they should stay still."
-        },
-        {
-          "title": "Choose the sound",
-          "body": "Pick the built-in beat, a steady synthesized drum pulse, or load a song from your device and bop to that instead."
-        },
-        {
-          "title": "Set tempo and intensity",
-          "body": "Tempo is the speed of the nod in beats per minute; intensity is how far the head dips. A slow song wants a lower tempo and a gentler dip. Match the tempo to the song, not to a number you like."
-        },
-        {
-          "title": "Check the beat sync",
-          "body": "Play the preview and watch one full loop. The dip should land as the beat hits; nudge the tempo until the motion and the music agree."
-        }
-      ]
-    },
-    {
-      "id": "how-the-nod-works",
-      "title": "A nod, not a new performance",
-      "body": "The motion is a rhythmic dip and a slight tilt, timed to the beat you chose.",
+      "title": "Framing and beat",
+      "body": "Two choices decide whether the nod looks natural: where the head region sits and how fast it bobs. Both stay adjustable until the moment you export.",
       "items": [
         {
-          "title": "The face stays yours",
-          "body": "The expression in your photo never changes. The fun comes from the timing, the same trick behind every headbop clip."
+          "title": "Head placement",
+          "body": "The box you draw sets the pivot. Centre it on the head, not the whole body, and the nod reads as a nod instead of a wobble."
         },
         {
-          "title": "No invented frames",
-          "body": "The editor moves the head you framed instead of inventing new frames, which is why the result still looks exactly like your photo."
+          "title": "Tempo and intensity",
+          "body": "Pick the built-in synthesized beat or import a local audio file, then set the tempo and how far the head travels. A fast tempo with small travel often reads better than a slow one with big swings."
         },
         {
-          "title": "Why the beat matters",
-          "body": "A nod off the beat reads as a glitch; a nod on it reads as a joke. A steady song makes this easy; a loose live recording takes more nudging."
+          "title": "Tap tempo for your own song",
+          "body": "Tap along with your track and the editor measures its speed, so the head lands on the beat instead of beside it. You can check the measured tempo against a played beat before handing it to the edit. [The tap tempo guide](/headbop-maker-with-music/) walks through it."
         }
       ]
     },
     {
       "id": "download-and-recovery",
-      "title": "Download, and if it fails",
-      "body": "Export records a vertical 9:16 video with the audio in the file and no watermark, saved straight to your device.",
+      "title": "Download and recovery",
+      "body": "The finished clip exports as a vertical 9:16 video with audio, and it carries no watermark. The export happens on your device, so the file lands in your downloads folder like any other file.",
       "items": [
         {
-          "title": "MP4 or WebM",
-          "body": "The editor checks what your browser can record and writes the format it supports, extension matching the contents ([format checks](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static), [recorded type](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/mimeType))."
+          "title": "MP4 or WebM, with sound",
+          "body": "Choose the format your player and platform prefer; both come with the beat or song mixed in and a sensible filename, so nothing needs renaming before you post it."
         },
         {
-          "title": "Play the saved file",
-          "body": "Open the download in your gallery or a player: the head should move and the beat should play. A silent or frozen file means the export failed; run it again."
+          "title": "When a format is not supported",
+          "body": "If the editor cannot read your image, it says so and tells you which common formats to convert to instead of failing silently. A rare browser that cannot encode video gets the same treatment: a clear message naming a recent desktop browser such as Chrome or Edge, not a broken download."
         },
         {
-          "title": "If a song will not load",
-          "body": "Some audio files cannot be decoded. Try a different file, or switch to the built-in beat and keep going."
-        },
-        {
-          "title": "If saving fails",
-          "body": "In-app browsers inside social apps often block downloads. Open this page in a full browser such as Chrome, Edge, Firefox or Safari and run the export again."
-        },
-        {
-          "title": "If the result looks wrong",
-          "body": "[Tell us what happened](/contact/): your device and browser, a description of the picture or song, and the result you expected. You never need to send your files."
+          "title": "Made for vertical feeds",
+          "body": "The 9:16 frame drops straight into TikTok, Reels and Shorts with no cropping. [The TikTok export guide](/headbop-for-tiktok/) covers settings and sizes."
         }
       ]
     },
     {
-      "id": "free-tools-comparison",
-      "title": "How the free options compare",
-      "body": "The free headbop tools differ in small ways that decide the result: whether your own song goes in, and whether the download carries a watermark. These rows were read on each tool's own page on 17 Dec 2026.",
+      "id": "why-free",
+      "title": "Why this headbop maker is free",
+      "body": "You pay nothing here, and there is no account to make. The tools people compare it to each give up something you get in one pass.",
       "items": [
         {
-          "title": "What the rows do not show",
-          "body": "No table can tell you how the motion feels on your own photo. The sample and the preview are the honest test."
-        }
-      ],
-      "table": {
-        "caption": "Free headbop makers compared",
-        "columns": [
-          "Maker",
-          "Cost",
-          "Your own song",
-          "Watermark on video"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Headbopify",
-              "Free",
-              "Yes",
-              "None"
-            ],
-            "status": "working",
-            "recordKey": "headbopify-free",
-            "evidenceRefs": [
-              "ev_134"
-            ],
-            "observedAt": "2026-12-17",
-            "sourceUrl": "https://headbopify.com/"
-          },
-          {
-            "cells": [
-              "headbopmake.com",
-              "Free",
-              "No import; add music after export",
-              "None"
-            ],
-            "status": "working",
-            "recordKey": "headbopmake-free",
-            "evidenceRefs": [
-              "ev_156",
-              "ev_275"
-            ],
-            "observedAt": "2026-12-17",
-            "sourceUrl": "https://headbopmake.com/"
-          },
-          {
-            "cells": [
-              "Vibe Headbop",
-              "Free; clean 1080p costs 2 credits",
-              "Yes",
-              "Small on free exports"
-            ],
-            "status": "working",
-            "recordKey": "vibeheadbop-free",
-            "evidenceRefs": [
-              "ev_212"
-            ],
-            "observedAt": "2026-12-17",
-            "sourceUrl": "https://vibeheadbop.com/free-headbop-maker?c=cat&g=2step&r=wave&l=4&heads=1&acc=s&bpm=120&bg=neon&ar=16:9&dur=5"
-          }
-        ],
-        "lastCheckedAt": "2026-12-17"
-      }
-    },
-    {
-      "id": "what-you-can-make",
-      "title": "What people make with it",
-      "body": "One photo and a steady beat are enough for a reaction clip people recognise.",
-      "items": [
-        {
-          "title": "Pet reactions",
-          "body": "A cat or dog nodding to a phonk loop is the classic. Frame the muzzle with room for the dip and let the beat carry the joke."
+          "title": "Headbopify",
+          "body": "Headbopify exports without a watermark and takes custom songs, and its tutorial walks through tap tempo and picking the song's start point ([headbopify.com](https://headbopify.com/), read 10 Dec 2026)."
         },
         {
-          "title": "Original characters",
-          "body": "Drawings and OCs bop like anyone else. A plain or transparent background keeps the motion clean and the character easy to read."
+          "title": "Vibe Headbop",
+          "body": "Vibe Headbop's free local export carries a small watermark, and the watermark-free 1080p option costs credits ([vibeheadbop.com/pricing](https://vibeheadbop.com/pricing), read 10 Dec 2026)."
         },
         {
-          "title": "Your own face",
-          "body": "Send a nodding version of yourself into a group chat, or turn an inside-joke song into a clip of your reaction."
+          "title": "headbopmake.com",
+          "body": "headbopmake.com does not import outside audio directly, so you export a silent clip first and add music afterwards ([headbopmake.com](https://headbopmake.com/), read 10 Dec 2026)."
+        },
+        {
+          "title": "What you get here",
+          "body": "Sound, no watermark and a vertical file in one free pass, with framing that forgives pets and drawings. The trade-off is honest too: no AI generates a new performance for you. You choose the photo and the beat; the tool animates what you framed."
         }
       ]
     },
     {
-      "id": "after-the-download",
-      "title": "After the download",
-      "body": "The saved file is an ordinary video: post it, send it, or keep it. What you make from your own material is yours.",
-      "items": [
-        {
-          "title": "Posting it",
-          "body": "The vertical shape suits short-video feeds and stories. Add captions or stickers in whatever app you already use."
-        },
-        {
-          "title": "Making another",
-          "body": "Come back with a different photo or song; each visit starts the same empty editor, ready for the next clip."
-        }
-      ]
-    },
-    {
-      "id": "browser-support",
-      "title": "Devices and browsers",
-      "body": "Use a recent browser such as Chrome, Edge, Firefox or Safari, on desktop or a phone. Keep the tab in front while a video records.",
-      "items": [
-        {
-          "title": "Slower devices",
-          "body": "If the preview stutters, close other tabs and try again. On a slower phone the editor may record at a lower resolution and tells you which before you save."
-        },
-        {
-          "title": "Your files",
-          "body": "The photo, the song and the finished video follow one rule, set out in [how your files stay private](/privacy/)."
-        }
-      ]
-    },
-    {
-      "id": "start-now",
-      "title": "Ready when you are",
-      "body": "Your photo, your beat, one short video, and the editor is right above."
+      "id": "closing",
+      "title": "Make your first headbop video",
+      "body": "The editor is ready above with the built-in beat loaded."
     }
   ],
   "faq": [
     {
-      "question": "Is there a limit on how many videos I can make?",
-      "answer": "No. There is no counter and no daily cap, and nothing to unlock with an account. Make as many videos as you like, one after another."
+      "question": "Is Headbop Maker really free?",
+      "answer": "Yes. The whole flow, from import to a finished download, is free with no account and no payment step. Nothing on the page asks for a card or a subscription, and the clip you download is yours to post."
     },
     {
-      "question": "Can I use any song or photo?",
-      "answer": "Use material you made or have permission to use. The editor does not check copyright, so a chart track or someone else's face is your call and your responsibility; your own photo, pet photo or drawing is the safe pick."
+      "question": "Which browsers can I use?",
+      "answer": "Any recent browser works for trying the preview. For the export step, use a current desktop browser such as Chrome or Edge, which can encode video reliably. Mobile browsers run the editor, but desktop is the safest place to download the file."
     },
     {
-      "question": "What kind of picture works best?",
-      "answer": "A sharp, straight-on image with the whole head visible and a little space below the chin. If the head is tiny in the frame, crop closer before you import."
+      "question": "What kind of photo gives the best result?",
+      "answer": "A sharp, front-facing shot nods most naturally, because the head has a clear point to pivot around. Blurry or very dark photos still animate, but the bob reads less cleanly. Pets often work better from a slight angle than from straight on."
     },
     {
-      "question": "How long does an export take?",
-      "answer": "Recording happens as the preview plays, so expect roughly the length of the clip plus a moment to save the file."
+      "question": "Can I use my own song?",
+      "answer": "Yes. Import a local audio file instead of the built-in beat and the head nods to your track. If the song has an unusual speed, use the tap tempo guide first so the measured tempo matches the music."
     },
     {
-      "question": "What do the plans cost, and what do they include?",
-      "answer": "There is one plan and it is free: the editor, the preview and the download cost nothing, with no card and no account. The example above is the same render every visit, so you can check the output before paying anything. No paid plan is offered on this site."
+      "question": "What file do I get at the end?",
+      "answer": "A vertical 9:16 video with sound, in MP4 or WebM, with no watermark added. It is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
     },
     {
-      "question": "Who runs Headbop Maker?",
-      "answer": "An independent site run by its owner. There is no company or brand behind it, and it is not affiliated with any tool it names."
-    },
-    {
-      "question": "Is there anything to refund or cancel?",
-      "answer": "No. There is no account, no subscription and no paid tier on this site, so there is nothing to refund or cancel. Make your clips with the free editor, and download them as often as you like."
+      "question": "Can I turn a meme picture into a headbop?",
+      "answer": "Yes, any still image works, including memes and drawings. If you want ready-made motion styles for meme formats, the meme maker page lists presets built for that kind of picture."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Headbop Maker",
+        "@type": "WebPage",
+        "@id": "https://headbop-maker.net/#webpage",
         "url": "https://headbop-maker.net/",
+        "name": "Headbop Maker – Free Head Bop Videos from One Photo",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://headbop-maker.net/#site"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://headbop-maker.net/#site",
+        "url": "https://headbop-maker.net/",
+        "name": "Headbop Maker",
+        "publisher": {
+          "@id": "https://headbop-maker.net/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://headbop-maker.net/#org",
+        "name": "Headbop Maker",
+        "url": "https://headbop-maker.net/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://headbop-maker.net/#app",
+        "name": "Headbop Maker",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
+        "operatingSystem": "Any modern browser",
+        "url": "https://headbop-maker.net/",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://headbop-maker.net/#org"
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://headbop-maker.net/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is there a limit on how many videos I can make?",
+            "name": "Is Headbop Maker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. There is no counter and no daily cap, and nothing to unlock with an account. Make as many videos as you like, one after another."
+              "text": "Yes. The whole flow, from import to a finished download, is free with no account and no payment step. Nothing on the page asks for a card or a subscription, and the clip you download is yours to post."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use any song or photo?",
+            "name": "Which browsers can I use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use material you made or have permission to use. The editor does not check copyright, so a chart track or someone else's face is your call and your responsibility; your own photo, pet photo or drawing is the safe pick."
+              "text": "Any recent browser works for trying the preview. For the export step, use a current desktop browser such as Chrome or Edge, which can encode video reliably. Mobile browsers run the editor, but desktop is the safest place to download the file."
             }
           },
           {
             "@type": "Question",
-            "name": "What kind of picture works best?",
+            "name": "What kind of photo gives the best result?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A sharp, straight-on image with the whole head visible and a little space below the chin. If the head is tiny in the frame, crop closer before you import."
+              "text": "A sharp, front-facing shot nods most naturally, because the head has a clear point to pivot around. Blurry or very dark photos still animate, but the bob reads less cleanly. Pets often work better from a slight angle than from straight on."
             }
           },
           {
             "@type": "Question",
-            "name": "How long does an export take?",
+            "name": "Can I use my own song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Recording happens as the preview plays, so expect roughly the length of the clip plus a moment to save the file."
+              "text": "Yes. Import a local audio file instead of the built-in beat and the head nods to your track. If the song has an unusual speed, use the tap tempo guide first so the measured tempo matches the music."
             }
           },
           {
             "@type": "Question",
-            "name": "Who runs Headbop Maker?",
+            "name": "What file do I get at the end?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "An independent site run by its owner. There is no company or brand behind it, and it is not affiliated with any tool it names."
+              "text": "A vertical 9:16 video with sound, in MP4 or WebM, with no watermark added. It is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
             }
           },
           {
             "@type": "Question",
-            "name": "Is there anything to refund or cancel?",
+            "name": "Can I turn a meme picture into a headbop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. There is no account, no subscription and no paid tier on this site, so there is nothing to refund or cancel. Make your clips with the free editor, and download them as often as you like."
+              "text": "Yes, any still image works, including memes and drawings. If you want ready-made motion styles for meme formats, the meme maker page lists presets built for that kind of picture."
             }
           }
         ]

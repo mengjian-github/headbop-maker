@@ -1,70 +1,58 @@
 {
-  "title": "Privacy | Headbop Maker",
-  "description": "How Headbop Maker handles your photos and audio: everything is processed in your browser, nothing is uploaded, and only anonymous usage counts are recorded.",
-  "h1": "Privacy",
-  "heroText": "This page sets out what the editor reads, what the site records, and how to ask us a privacy question.",
+  "title": "Privacy – How Headbop Maker Handles Your Files",
+  "description": "How Headbop Maker handles your photos: images and audio stay in your browser, nothing is uploaded, and no account is needed.",
+  "h1": "Privacy – How Headbop Maker Handles Your Files",
+  "heroText": "This site makes headbop videos from your own images, so it is built to need as little of your data as possible. Here is exactly what happens to what you give it.",
   "ctas": [
     {
-      "label": "Back to the editor",
-      "href": "/",
+      "label": "Write to us about privacy",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
+      "id": "what-stays-local",
+      "title": "What stays on your device",
+      "body": "Your photos, drawings and audio files are processed entirely in your own browser. Nothing you drop into the editor is uploaded to a server, stored by the site, or seen by anyone else."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "The site has no accounts and no sign-in, so it holds no profile of you. It does keep ordinary, short-lived technical records of page visits, like any website does, and it uses them only to keep the site working."
+    },
+    {
+      "id": "sharing",
+      "title": "What we never do",
+      "body": "We do not sell your data, we do not run advertising or tracking cookies, and we do not share your files, because we never receive them. Your finished video is created on your device and stays there unless you post it yourself."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only the cookies the page needs to work are used. Details, including how to clear them, are in the [cookie policy](/cookies/)."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and questions",
+      "body": "If you have a privacy question or a deletion request, use the [contact form](/contact/) and tell us what you need. Since files never leave your browser, deleting a file on your device removes every copy the tool worked with. Using this site also means agreeing to the [terms of use](/terms/)."
+    },
+    {
       "id": "your-files",
       "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    },
-    {
-      "id": "what-we-record",
-      "title": "What the site records",
-      "body": "We count page visits and actions like starting an export, finishing it or trying again after an error. We don’t build visitor profiles or use advertising or tracking cookies.",
-      "items": [
-        {
-          "title": "When you make a video",
-          "body": "Google sign-in is optional. Google shares your verified email and basic profile (name and photo) for the account menu. Our session database holds these details for a seven-day session. Signing out removes that session; expired records are purged at the next successful sign-in. Media stays in your editor tab. You don’t need to give us your name or email address to use [Headbop Maker](/)."
-        },
-        {
-          "title": "When you contact us",
-          "body": "We store the message and reply address you submit so we can respond. We also store a hash of your IP address to limit repeated submissions."
-        }
-      ]
-    },
-    {
-      "id": "retention-and-rights",
-      "title": "Keeping, deleting and asking",
-      "body": "Closing the editor clears the working copy from the page. We have no copy of your picture, song or video to recover or delete.",
-      "items": [
-        {
-          "title": "Your downloads",
-          "body": "A video you saved stays in your downloads or the folder you chose until you remove it."
-        },
-        {
-          "title": "Your requests",
-          "body": "Use the [contact form](/contact/) to ask about your data or request deletion of a message. Include the email address you used when sending it."
-        }
-      ]
-    },
-    {
-      "id": "who-runs-it",
-      "title": "Who runs this site",
-      "body": "Headbop Maker is an independent site run by its owner, with no company or brand behind it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Privacy | Headbop Maker",
-    "url": "https://headbop-maker.net/privacy/",
+    "@id": "https://headbop-maker.net/privacy/#article",
+    "headline": "Privacy – How Headbop Maker Handles Your Files",
     "inLanguage": "en",
-    "author": {
-      "@type": "Organization",
-      "name": "Headbop Maker"
-    },
     "publisher": {
-      "@type": "Organization",
-      "name": "Headbop Maker"
+      "@id": "https://headbop-maker.net/#org"
+    },
+    "isPartOf": {
+      "@id": "https://headbop-maker.net/#site"
     }
   }
 }

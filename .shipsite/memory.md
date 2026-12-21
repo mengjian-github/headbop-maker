@@ -18,7 +18,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-21 · Headbop Maker uses the Beat-Frame Studio design system: deep charcoal-slate stage (#1D2129), pure white two-bay workbench (#FFFFFF), signal crimson (#C81E3C), warm beat amber (#F5B700), Outfit + Plus Jakarta Sans, and a  — why: Validated via check_design (0 findings) and self_check_draft (0 source defects) for headbop-maker.net to give casual mobile creators an unmistakable, fast, privacy-first vertical headbop editor without colliding with generic software-blue or terracotta templat (from run_8a26378f-971-design)
 
 ## Open issues
 - 2026-12-19 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a5633cf8-8fc-infra-qa)

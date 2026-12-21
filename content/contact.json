@@ -1,68 +1,92 @@
 {
-  "title": "Contact Headbop Maker – Report a Problem or Ask a Question",
-  "description": "Write to the person who runs Headbop Maker: report a wrong result, suggest a feature, or send a privacy request. The form on this page reaches the owner directly.",
+  "title": "Contact Headbop Maker",
+  "description": "Write to Headbop Maker through the message form: report a wrong result, suggest a feature, or ask about your files. Here is what to include for a fast answer.",
   "h1": "Contact Headbop Maker",
-  "heroText": "Write through the form on this page; it goes straight to the owner. Include an email address in your message so you can get a reply.",
+  "heroText": "Headbop Maker is an independent site run by its owner. Whatever brought you here, the message form below is the way in, and a short message with the right details gets a faster answer.",
   "ctas": [
     {
-      "label": "Make a headbop video",
-      "href": "/",
+      "label": "Write your message",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to put in your message",
-      "body": "Enter your reply address in the email field. Describe the edit in words rather than sending a photo, a song or a link to a private video.",
+      "id": "what-to-write",
+      "title": "What people write about",
+      "body": "Three kinds of message cover almost everything.",
       "items": [
         {
-          "title": "A nod that looks or sounds wrong",
-          "body": "Tell us your device and browser, the kind of picture you chose, your tempo and intensity, and whether you used a song or the built-in beat. Did the problem show up in preview or only in the download?"
+          "title": "A result that looks wrong",
+          "body": "If the exported video plays oddly or the nod misses the beat, say what photo you used, the tempo and intensity you set, and what you expected to see."
         },
         {
-          "title": "A feature idea",
-          "body": "What were you trying to make in [Headbop Maker](/)? Tell us which step you reached and what you wanted to change next."
+          "title": "A feature request or a question",
+          "body": "Missing a beat style, a format, or unsure how something works? Say what you were trying to do when you got stuck."
         },
         {
-          "title": "A deletion request",
-          "body": "Identify the earlier message by its date and reply address. The [privacy policy](/privacy/) explains which information the owner can find and delete."
-        },
-        {
-          "title": "A question about sharing",
-          "body": "Describe where you plan to post the clip and who owns the picture and music. Check the [terms of use](/terms/) before publishing."
+          "title": "A privacy request",
+          "body": "If you believe your photo or audio reached this site and want it removed, describe what and when. The tool processes files on your device, so most requests are about clarifying how it works."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What the owner can’t recover or approve",
-      "body": "The form sends your message, not a copy of your editing session. The owner sees neither your head selection nor the recording.",
+      "id": "what-to-include",
+      "title": "What to include so we can act",
+      "body": "A few details make the difference.",
       "items": [
         {
-          "title": "Lost downloads",
-          "body": "Check your browser’s downloads and your device’s files. If the video isn’t there, you’ll need the original picture to make another copy."
+          "title": "The steps you took",
+          "body": "What you clicked, in order, up to the problem. A wrong result without the inputs cannot be reproduced."
         },
         {
-          "title": "Account changes",
-          "body": "The maker runs without accounts or paid subscriptions. There’s no password to reset, recurring charge to cancel or purchase to refund."
+          "title": "Your browser and device",
+          "body": "Browser support varies, and the export depends on it. Name the browser and whether you were on desktop or mobile."
         },
         {
-          "title": "Permission to use a track",
-          "body": "Only the rights holder can license someone else’s song, image or character to you. A working download doesn’t grant those rights."
+          "title": "What you expected",
+          "body": "Say the result you wanted, not only the one you got. That turns a complaint into a fixable report."
         }
       ]
     },
     {
-      "id": "when-to-expect-an-answer",
-      "title": "When to expect an answer",
-      "body": "Look for confirmation under the form after you send it. The owner usually replies within a few days. Reproducing a recording issue on a particular browser may take longer."
+      "id": "not-helped",
+      "title": "What we cannot help with",
+      "body": "Said plainly, once.",
+      "items": [
+        {
+          "title": "Rights questions about your music",
+          "body": "Whether a song you imported may be posted on another platform is between you and that platform and the rights holders."
+        },
+        {
+          "title": "Other sites' tools",
+          "body": "We can only answer for Headbop Maker. A problem with a different app goes to whoever made it."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Headbop Maker",
-    "url": "https://headbop-maker.net/contact/"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact Headbop Maker",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Headbop Maker",
+        "url": "https://headbop-maker.net/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://headbop-maker.net/contact/"
+        }
+      }
+    ]
   }
 }

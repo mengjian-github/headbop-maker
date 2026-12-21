@@ -1,0 +1,157 @@
+{
+  "title": "Four-Head Tutorial: How to Make a Headbop Animation",
+  "description": "Make a four-head headbop animation from one photo: frame each head region, pick a beat, set tempo and intensity, and export a vertical MP4. Free, in your browser.",
+  "h1": "Four-head tutorial: how to make a headbop animation",
+  "heroText": "A headbop animation makes the people in a photo nod to a beat. This tutorial shows the four-head layout: four copies of the same head, each nodding on its own beat point, so the whole group moves in rhythm. You do it here in your browser with a local photo, no sign-up, and download the finished MP4 free.",
+  "ctas": [
+    {
+      "label": "Open the editor",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse the templates",
+      "href": "/headbop-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-four-head",
+      "title": "What the four-head layout is",
+      "body": "One head nodding looks like a loop. Four heads nodding at different points in the same bar looks like a scene.",
+      "items": [
+        {
+          "title": "One head region per copy",
+          "body": "The editor animates the box you draw around a head. In the four-head layout you place four of those boxes, so four heads move while the background stays still."
+        },
+        {
+          "title": "Offset nod points",
+          "body": "Each head starts its nod on a different beat of the bar. The offsets are what make the motion read as a group, not as one duplicated loop."
+        },
+        {
+          "title": "One tempo for all",
+          "body": "All four heads follow the same tempo and the same intensity, so the group stays tight even when the nods are offset."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "The steps",
+      "body": "Six steps, all in the browser. Nothing is uploaded.",
+      "steps": [
+        {
+          "title": "1. Pick a photo with clear heads",
+          "body": "Use a local photo where each face is visible and roughly the same size. A group photo or a drawing with several characters works well. Sharp, front-facing heads animate most naturally."
+        },
+        {
+          "title": "2. Frame the first head region",
+          "body": "Drag a box around one head and resize it so it covers the hairline to the chin, with a little room to move. The box is what the nod bends, so a tight fit gives a cleaner result."
+        },
+        {
+          "title": "3. Add the other three heads",
+          "body": "Frame the remaining heads the same way until the four-head layout is set. Keep the boxes about the same size; a much larger box nods deeper and looks out of step."
+        },
+        {
+          "title": "4. Choose the beat",
+          "body": "Use the built-in beat, or import local audio and animate to your own song. The beat drives every head, so one choice sets the whole clip."
+        },
+        {
+          "title": "5. Set tempo and intensity",
+          "body": "Tempo decides how fast the nods come. Intensity decides how far each head moves. Start around the middle for both, preview, and adjust until the group reads in rhythm."
+        },
+        {
+          "title": "6. Export the video",
+          "body": "Download a 9:16 vertical MP4 or WebM with the audio included. The export has no watermark, and the file plays anywhere a normal video plays."
+        }
+      ]
+    },
+    {
+      "id": "timing-tips",
+      "title": "Getting the nod to look right",
+      "body": "Two habits separate a clip that looks alive from one that looks like a glitch.",
+      "items": [
+        {
+          "title": "Check the preview at full speed",
+          "body": "The preview plays at the real tempo. Watch it twice before you export: once for the rhythm, once for the edges of each head region."
+        },
+        {
+          "title": "Ease the intensity down for photos",
+          "body": "Real photos move most convincingly at a gentler intensity. Strong nods suit drawings and memes; portraits read better with a small, quick nod."
+        }
+      ]
+    },
+    {
+      "id": "manual-alternative",
+      "title": "Why the four-head preset beats doing it by hand",
+      "body": "On video-editing apps people build this effect by duplicating layers and keyframing each nod by hand, which takes most beginners an evening. Here you frame four head regions and pick a tempo, and the timing is applied for you.",
+      "items": [
+        {
+          "title": "No keyframes",
+          "body": "You never touch a timeline. The beat, tempo and intensity decide the motion, so changing the song means changing one number, not redoing four layers."
+        },
+        {
+          "title": "Same export every time",
+          "body": "Because the timing is generated, the four heads stay in sync no matter how often you re-export with new settings."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a photo of several different people?",
+      "answer": "Yes. Frame a head region for each person you want to move. The four-head preset gives you four boxes; the heads do not need to be the same person or the same size, though similar sizes read best."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The editor runs in the browser on desktop and mobile, and the drag handles work with a finger. Export happens on the device, so a recent phone browser is enough."
+    },
+    {
+      "question": "Is the download really free and watermark-free?",
+      "answer": "Yes. The export is a free download with no watermark and no sign-up. Nothing is uploaded, so there is no account or quota attached to your file."
+    },
+    {
+      "question": "Which file types can I import?",
+      "answer": "Common photo formats work, including JPG and PNG. If a file will not open, the tool tells you which format it needs so you can convert it and carry on."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Four-head tutorial: how to make a headbop animation",
+        "author": {
+          "@type": "Organization",
+          "name": "Headbop Maker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a photo of several different people?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?"
+          },
+          {
+            "@type": "Question",
+            "name": "Is the download really free and watermark-free?"
+          },
+          {
+            "@type": "Question",
+            "name": "Which file types can I import?"
+          }
+        ]
+      }
+    ]
+  }
+}

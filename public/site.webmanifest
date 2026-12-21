@@ -1,11 +1,11 @@
 {
   "name": "Headbop Maker",
   "short_name": "Headbop Maker",
-  "description": "Make a beat-synced head-bop video from a photo, pet photo, or drawing. Use your own audio or a built-in beat and save a vertical video without a watermark.",
+  "description": "Turn your photo, pet photo or drawing into a beat-synced head-bop video. Free, no sign-up, no watermark. Runs in your browser; download a 9:16 MP4 or WebM with sound.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#b8ef57",
-  "theme_color": "#b8ef57",
+  "background_color": "#1d2129",
+  "theme_color": "#1d2129",
   "icons": [
     {
       "src": "/favicon.svg",

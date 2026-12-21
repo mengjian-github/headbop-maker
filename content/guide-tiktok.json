@@ -1,0 +1,130 @@
+{
+  "title": "Headbop for TikTok: Vertical 9:16 Export Guide",
+  "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound, keep the file watermark-free, and upload it as-is. Steps for desktop and mobile.",
+  "h1": "Headbop for TikTok: the vertical 9:16 export guide",
+  "heroText": "TikTok plays vertical video, so a headbop clip made from a wide photo can end up letterboxed with dead space on both sides. This guide shows how to export the nod at 9:16 with sound and no watermark, straight from the browser, so the file you download is the file you upload.",
+  "ctas": [
+    {
+      "label": "Make a vertical clip",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the four-head tutorial",
+      "href": "/how-to-make-a-headbop-animation/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-916",
+      "title": "Why 9:16 first",
+      "body": "TikTok fills the phone screen, and the screen is taller than it is wide.",
+      "items": [
+        {
+          "title": "Full-screen plays longer",
+          "body": "A vertical video covers the whole frame, so nothing competes with the motion. A horizontal video shrinks into a band and the nod gets hard to see."
+        },
+        {
+          "title": "Sound matters as much as motion",
+          "body": "The headbop reads because heads move with the beat. Export with the audio included, or the clip loses the thing that makes it work."
+        }
+      ]
+    },
+    {
+      "id": "export-steps",
+      "title": "Exporting for TikTok, step by step",
+      "body": "Four steps from photo to upload-ready file.",
+      "steps": [
+        {
+          "title": "1. Frame the heads in the middle of the frame",
+          "body": "Keep each head region away from the very top and bottom of the photo. TikTok's interface covers the edges while the clip plays, and a head that nods under a caption looks broken."
+        },
+        {
+          "title": "2. Pick a beat that fits TikTok length",
+          "body": "Choose the built-in beat or local audio, and keep the clip to a few seconds. Short loops get replayed, and a replay is the same as a second view of your nod."
+        },
+        {
+          "title": "3. Export the 9:16 MP4",
+          "body": "Download the vertical MP4 with sound. The file has no watermark, so there is nothing to crop out later."
+        },
+        {
+          "title": "4. Upload without re-editing",
+          "body": "The export is already the right shape and format. Add your caption in TikTok and post; re-encoding the file in another app only risks the sync you tuned."
+        }
+      ]
+    },
+    {
+      "id": "sound-choice",
+      "title": "Choosing the sound",
+      "body": "The sound you export is the sound TikTok will hear.",
+      "items": [
+        {
+          "title": "Built-in beat",
+          "body": "The built-in beat is ready to post: it is already in the exported file, so your clip has its own original audio on TikTok."
+        },
+        {
+          "title": "Your own song",
+          "body": "Local audio you add is exported into the file too. If you plan to add a licensed track from TikTok's own library when you post, keep the exported beat at low volume so the two sounds do not clash."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What shape and format does TikTok want?",
+      "answer": "Vertical video, 9:16, in MP4. That is exactly what the export produces, with the audio inside the file, so you can upload the download directly."
+    },
+    {
+      "question": "How long should a headbop clip be?",
+      "answer": "A few seconds is plenty. The clip is a loop: short enough to replay quickly, long enough to show at least a couple of full bars of the beat."
+    },
+    {
+      "question": "Will there be a watermark on my video?",
+      "answer": "No. The exported MP4 or WebM is watermark-free, free, with no sign-up. What you see in the preview is what TikTok gets."
+    },
+    {
+      "question": "Does my browser support the export?",
+      "answer": "Recent versions of the common browsers do. If your browser cannot encode video, the tool says so before you spend time framing heads, and names one that will work."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Headbop for TikTok: the vertical 9:16 export guide",
+        "author": {
+          "@type": "Organization",
+          "name": "Headbop Maker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What shape and format does TikTok want?"
+          },
+          {
+            "@type": "Question",
+            "name": "How long should a headbop clip be?"
+          },
+          {
+            "@type": "Question",
+            "name": "Will there be a watermark on my video?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does my browser support the export?"
+          }
+        ]
+      }
+    ]
+  }
+}

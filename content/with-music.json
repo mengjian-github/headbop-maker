@@ -1,0 +1,122 @@
+{
+  "title": "Headbop Maker with Music: Tap Tempo & BPM Calculator",
+  "description": "Tap along with your song to measure its BPM, check it against a played beat, then hand the tempo straight to the headbop editor. Runs in your browser, no upload.",
+  "h1": "Headbop Maker with music: tap tempo and BPM calculator",
+  "heroText": "The headbop needs to nod at your song's speed, and a wrong guess in BPM shows instantly. This page measures the tempo for you: tap a key along with the music, hear the measured speed played back as a beat, and send it to the editor. It runs in your browser, and your audio file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Open the tap tempo",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse the templates",
+      "href": "/headbop-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-tap-tempo",
+      "title": "How tap tempo works",
+      "body": "You tap, the page averages your taps into a tempo.",
+      "steps": [
+        {
+          "title": "1. Play your song and tap along",
+          "body": "Play the track somewhere you can hear it, and tap the beat key on every main beat. Four to eight taps in a row are enough for a steady reading; the calculator averages them into one BPM number."
+        },
+        {
+          "title": "2. Check the measured beat",
+          "body": "The page plays a built-in beat at the tempo it measured. Listen against your song: if the two drift apart, tap again. Drift is the sign of an off measurement, and a second round of taps fixes it."
+        },
+        {
+          "title": "3. Send the tempo to the editor",
+          "body": "One move hands the measured tempo to the headbop editor, where your head region nods at your song's real speed. You can still fine-tune the intensity there."
+        }
+      ]
+    },
+    {
+      "id": "why-check",
+      "title": "Why check before you export",
+      "body": "A tempo that is close but wrong is the most common reason a headbop looks off.",
+      "items": [
+        {
+          "title": "Near misses are hard to see in a still preview",
+          "body": "A beat at 118 BPM against a 120 BPM song looks fine for one bar and falls behind by the second. The played check catches it in seconds."
+        },
+        {
+          "title": "The fix is cheap before export",
+          "body": "Re-tapping takes ten seconds. Re-encoding a finished video because the nod lags takes minutes and a re-upload."
+        }
+      ]
+    },
+    {
+      "id": "local-audio",
+      "title": "Using your own song in the editor",
+      "body": "Import the same local audio you tapped along to, and the clip animates to it directly.",
+      "items": [
+        {
+          "title": "Same file, same tempo",
+          "body": "Because you measured the tempo from the actual track, the nod and the music line up without manual nudging."
+        },
+        {
+          "title": "Everything stays on your device",
+          "body": "Both the tap tempo and the editor run in the browser. Your song and your photo are not uploaded anywhere."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is tap tempo?",
+      "answer": "With a steady hand, within one or two BPM over four to eight taps. That is close enough for a headbop: the played check tells you if it is right, and another round of taps tightens it."
+    },
+    {
+      "question": "Can I use the tempo without my own audio file?",
+      "answer": "Yes. Send the measured tempo to the editor and use the built-in beat at that speed, with no song import at all."
+    },
+    {
+      "question": "What if my song has an unclear beat?",
+      "answer": "Tap the strongest pulse you can hear, usually a snare or a bass hit. The calculator averages your taps, so consistent tapping matters more than picking the perfect drum."
+    },
+    {
+      "question": "Does tapping upload my music?",
+      "answer": "No. Tapping measures only the timing of your keystrokes. The audio file, if you use one, stays on your device the whole time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Headbop Maker with music: tap tempo and BPM calculator",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Headbop Maker",
+          "url": "https://headbop-maker.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is tap tempo?"
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the tempo without my own audio file?"
+          },
+          {
+            "@type": "Question",
+            "name": "What if my song has an unclear beat?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does tapping upload my music?"
+          }
+        ]
+      }
+    ]
+  }
+}
