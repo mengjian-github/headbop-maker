@@ -33,6 +33,10 @@
   --hb-focus: var(--accent);
   --hb-radius: 14px;
   --hb-radius-small: 10px;
+  /* Ink set on the charcoal stage band (#1D2129): the kit names the on-stage
+     colour --on-stage; these two are the names the stage rules use. */
+  --stage-text: var(--on-stage, #FFFFFF);
+  --stage-muted: #C6CCD6;
 }
 
 * { box-sizing: border-box; }
@@ -49,6 +53,8 @@ body {
 button, input, select, textarea { font: inherit; }
 button, a, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-underline-offset: .2em; }
+/* Links inside reading copy are underlined; nav, brand and buttons keep theirs off. */
+p a, li a, dd a, dt a, td a, th a, figcaption a, .hb-lead a, .hb-block a { text-decoration: underline; text-underline-offset: 3px; }
 a:hover { color: var(--hb-orange-dark); }
 button { cursor: pointer; }
 img, svg, video, canvas { max-width: 100%; }
@@ -159,7 +165,7 @@ img, svg, video, canvas { max-width: 100%; }
 
 /* The reading page: measured columns, tonal sections, no ornamental rules. */
 /* Sections sit on the same lines as the hero above them (kit grid). */
-.hb-home-sections { display: grid; grid-template-columns: var(--ss-lines); padding-top: 12px; }
+.hb-home-sections { --ss-measure: 4800px; display: grid; grid-template-columns: var(--ss-lines); padding-top: 12px; }
 .hb-home-sections > * { grid-column: content; min-inline-size: 0; }
 .hb-home .ss-section { display: grid; grid-template-columns: var(--ss-lines); padding-block: 64px; }
 .hb-home .ss-section > :not(.ss-container) { grid-column: content; }

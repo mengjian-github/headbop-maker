@@ -77,7 +77,7 @@ function Calculator({t}:{t:UiStrings}){
      if(audio.current===ctx){stop();setError('tapAudio')}
    }
  }
- return <div data-capability="tap-tempo-bpm" data-operation="tap-tempo-bpm" data-tool="tap-tempo-bpm" data-state={valid?'result':error?'error':'idle'} data-error={error||undefined}>
+ return <div data-capability="tap-tempo" data-operation="tap-tempo" data-tool="tap-tempo" data-state={valid?'result':error?'error':'idle'} data-error={error||undefined}>
  <ToolFrame id="tap-tempo" label={t.tapToolTitle} input={<div className="ss-stack">
    <button ref={pad} className="ss-action ss-secondary" style={{touchAction:'manipulation',fontSize:'var(--step-2)',paddingBlock:'var(--space-xl)'}} onClick={tap}>{t.tapPad}</button>
    <p>{t.tapPadHint}</p>
