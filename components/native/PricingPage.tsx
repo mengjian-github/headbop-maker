@@ -35,7 +35,7 @@ export default function PricingPage({ content, config }: { content: any; config:
               terms={content.hd.terms}
               featured
               features={content.hd.features.map((f: string) => <CopyText key={f}>{f}</CopyText>)}
-              action={<a href="/api/pay/checkout?plan=hd_export" data-shipsite-checkout data-product="hd_export" rel="nofollow"><CopyText>{t.offerButton}</CopyText></a>}
+              action={<a href="/api/pay/checkout?plan=hd-export" data-shipsite-checkout data-product="hd-export" rel="nofollow"><CopyText>{t.offerButton}</CopyText></a>}
             />
           </Plans>
           <p className="hb-copy ss-plan-note"><CopyText>{content.hd.note}</CopyText></p>

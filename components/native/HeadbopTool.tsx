@@ -142,7 +142,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">{t.templatesLink ?? "Browse templates"}</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
- {photo&&<fieldset ref={form} disabled={locked}>
+ <fieldset ref={form} disabled={locked}>
  <label>{t.layout}<select data-tool-input="head-boxes" value={options.heads} onChange={e=>change({heads:Number(e.target.value)})}><option value={1}>{t.headSingle}</option><option value={4}>{t.headFour}</option></select></label>
  <div className="pair">{number('tempo',30,300,'bpm')}{slider('power',0,'intensity')}
  {(options.tempo!==undefined&&options.tempo!==null&&options.tempo!==('' as unknown as number)&&(options.tempo<30||options.tempo>300))&&<p role="alert">{t.tapEditorRange}</p>}</div>
@@ -152,7 +152,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {local&&<>{number('original',30,300,'original')}{number('start',0,song?.data.duration||3600,'start',0.01)}{number('offset',0,song?.data.duration||3600,'offset',0.01)}<small>{t.timing}</small></>}
  {number('length',1,30,'length')}{lengthLimit&&<LimitCard offer={hdOffer} title={t.limitTitle} limit={{free:5,paid:30,unit:'seconds'}} freeLabel={t.limitFreeLabel} paidLabel={t.limitPaidLabel} workaround={t.limitWorkaround} id="hb-length-limit"/>}
  <label>{t.format}<select data-tool-input="format" value={options.format} onChange={e=>change({format:e.target.value})}><option value="webm">{t.webm}</option><option value="mp4">{t.mp4}</option><option value="auto">{t.auto}</option></select></label>
- </div></details></fieldset>}
+ </div></details></fieldset>
  {busy&&<div role="status">{elapsed>=length?t.checking:t.rendering}<progress max={length} value={elapsed} aria-label={t.makingVideo}/><small>{t.keepVisible}</small></div>}
  {loading&&<p role="status">{t.loading}</p>}
  {error&&<p role="alert">{t[error]}</p>}

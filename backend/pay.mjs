@@ -148,7 +148,7 @@ export async function pay(request, env) {
   const post = request.method === "POST";
 
   if (route === "status") {
-    return json({
+    const res = json({
       keysBound: setup.keysBound,
       mode: setup.mode,
       ready: setup.ready,
@@ -161,10 +161,24 @@ export async function pay(request, env) {
       free: FREE_LIMITS,
       hd: HD_LIMITS,
     });
+    res.headers.set("X-Shipsite-Checkout", "inline-v1");
+    return res;
+  }
+
+  if (route === "checkout" && !post) {
+    // A visitor who opens the checkout link by navigation goes to where they
+    // act next; the page's own inline fetch (X-Shipsite-Checkout) gets JSON.
+    const inline = request.headers.get("X-Shipsite-Checkout") === "inline-v1";
+    if (!setup.ready) {
+      const target = "/pricing/";
+      return inline ? json({ redirect: target }) : redirect(target);
+    }
+    const session = await readSession(request, env, url);
+    const target = session ? "/?hb_buy=1" : `/api/auth/google/start?returnTo=${encodeURIComponent("/?hb_buy=1")}`;
+    return inline ? json({ redirect: target }) : redirect(target);
   }
 
   if (route === "checkout") {
-    if (!post) return json({ error: "method_not_allowed" }, 405);
     if (!sameOrigin(request, url)) return json({ error: "origin_rejected" }, 403);
     if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
     const session = await readSession(request, env, url);
@@ -233,8 +247,7 @@ export async function pay(request, env) {
   if (route === "webhook") {
     if (!post) return json({ error: "method_not_allowed" }, 405);
     const raw = await request.text();
-    if (!setup.webhookSecret) return json({ error: "webhook_not_configured" }, 503);
-    if (!(await verifyStripeSignature(raw, request.headers.get("stripe-signature"), setup.webhookSecret))) return json({ error: "invalid_signature" }, 400);
+    if (!setup.webhookSecret || !(await verifyStripeSignature(raw, request.headers.get("stripe-signature"), setup.webhookSecret))) return json({ error: "invalid_signature" }, 400);
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); }
     const object = event?.data?.object || {};
