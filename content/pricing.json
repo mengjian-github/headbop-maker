@@ -1,0 +1,76 @@
+{
+  "title": "Headbop Maker Pricing: Free Local Export, HD Export $1.99",
+  "description": "Headbop Maker pricing: the free local export runs in your browser with no sign-up, and HD Export is a one-time $1.99 for 1080p, longer clips and every template. No subscription.",
+  "h1": "Headbop Maker pricing",
+  "heroText": "Make headbop videos free in your browser, and pay once — $1.99, no subscription — when you want the clip in HD.",
+  "plansTitle": "Two plans, one tool",
+  "faqTitle": "Questions about pricing",
+  "free": {
+    "name": "Free",
+    "price": "$0",
+    "terms": "Runs entirely in your browser.",
+    "features": [
+      "Beat-synced 9:16 export, rendered locally",
+      "No sign-up, no upload, no card",
+      "All ten templates with the built-in beat",
+      "480p, five seconds, small brand watermark"
+    ],
+    "cta": "Start free in the maker"
+  },
+  "hd": {
+    "name": "HD Export",
+    "price": "$1.99",
+    "period": "one-time",
+    "terms": "One-time payment. No subscription.",
+    "features": [
+      "1080p export, up to 30 seconds",
+      "No watermark on the finished clip",
+      "All ten templates and your own music",
+      "Re-download this clip any time"
+    ],
+    "note": "HD Export is a single one-time payment for the clip you have just made: it changes the export specification only. Your photo, your tempo and your file never leave your browser on either plan."
+  },
+  "sections": [
+    {
+      "id": "plan-value",
+      "title": "What the plans are worth",
+      "body": "The free tier is a real tool, not a teaser: pick a photo, draw the head box, and Headbop Maker renders a beat-synced 9:16 video entirely in your browser — nothing uploads, no sign-up, and the export downloads to your device. If you want the same clip in HD, HD Export is a one-time payment, not a subscription: the clip you just made comes out at 1080p, up to 30 seconds, with every template and your own music, and you can download it again any time.",
+      "items": [
+        {
+          "title": "Try it before you pay",
+          "body": "Open [the maker](/), use the sample drawing with the Four heads layout, and press export — you get the same finished clip on every visit, so you can verify exactly what the tool does before you decide anything."
+        },
+        {
+          "title": "What changes with HD Export",
+          "body": "Only the export: resolution, length limit, templates and music. Your photo, your tempo and your file never leave your browser on either plan."
+        }
+      ]
+    }
+  ],
+  "ctas": [
+    { "href": "/", "label": "Open Headbop Maker" },
+    { "href": "/headbop-templates/", "label": "Browse the ten templates" }
+  ],
+  "faq": [
+    {
+      "question": "What does the free tier cost?",
+      "answer": "Nothing. The free tier runs entirely in your browser, needs no account, and has no cost of any kind: no upload, no trial clock, no card."
+    },
+    {
+      "question": "Is HD Export a subscription?",
+      "answer": "No. HD Export is a single one-time payment of $1.99 with no recurring charge and no subscription to cancel."
+    },
+    {
+      "question": "Can I get a refund or cancel HD Export?",
+      "answer": "Because HD Export is a one-time purchase rather than a subscription, there is nothing to cancel — no recurring billing to stop. If a purchase went through but the export never worked for you, tell us at [the contact page](/contact/) with the clip you were exporting and we will look at it and put it right."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Both the free export and the HD Export purchase work without an account; sign-in on this site is optional."
+    },
+    {
+      "question": "Where are my files processed?",
+      "answer": "In your browser. Photos and audio are decoded, drawn and encoded locally; the paid HD Export changes the export specification only, not where your files are handled."
+    }
+  ]
+}

@@ -213,6 +213,33 @@
       "lastModified": "2026-12-21"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Headbop Maker Pricing: Free Local Export, HD Export $1.99",
+      "description": "What Headbop Maker costs: free local export in your browser, and a one-time $1.99 HD Export for 1080p, up to 30 seconds, no watermark. No subscription.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "routeArchetype": "pricing",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "indexPolicy": "index",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Headbop Maker",
@@ -337,6 +364,10 @@
     {
       "label": "Templates",
       "href": "/headbop-templates/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [
@@ -2184,6 +2215,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
         }
       ]
     },

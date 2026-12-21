@@ -16,7 +16,7 @@ function Calculator({t}:{t:UiStrings}){
  const [playing,setPlaying]=useState(false);
  const [error,setError]=useState('');
  const bpm=Number(value);
- const valid=Number.isInteger(bpm)&&bpm>=40&&bpm<=240;
+ const valid=Number.isInteger(bpm)&&bpm>=30&&bpm<=300;
  const word=(key:string)=>(t as Record<string,string>)[key]??key;
  function stop(){
    void audio.current?.close(); audio.current=null; setPlaying(false);
@@ -45,7 +45,7 @@ function Calculator({t}:{t:UiStrings}){
    const mean=gaps.reduce((sum,gap)=>sum+gap,0)/gaps.length;
    const next=Math.round(60000/mean);
    setValue(String(next));
-   setError(next>=40&&next<=240?'':'tapRange');
+   setError(next>=30&&next<=300?'':'tapRange');
  }
  useEffect(()=>{
    function key(e:KeyboardEvent){
@@ -77,7 +77,7 @@ function Calculator({t}:{t:UiStrings}){
      if(audio.current===ctx){stop();setError('tapAudio')}
    }
  }
- return <div data-capability="tap-tempo" data-operation="tap-tempo" data-tool="tap-tempo" data-state={valid?'result':error?'error':'idle'} data-error={error||undefined}>
+ return <div data-capability="tap-tempo" data-operation="tap-tempo" data-tool="tap-tempo" data-state={valid?'result':(value||error)?'error':'idle'} data-error={error||undefined}>
  <ToolFrame id="tap-tempo" label={t.tapToolTitle} input={<div className="ss-stack">
    <button ref={pad} className="ss-action ss-secondary" style={{touchAction:'manipulation',fontSize:'var(--step-2)',paddingBlock:'var(--space-xl)'}} onClick={tap}>{t.tapPad}</button>
    <p>{t.tapPadHint}</p>
@@ -88,7 +88,7 @@ function Calculator({t}:{t:UiStrings}){
  </div>} result={<div className="ss-stack">
    {valid&&<div data-tool-output="bpm" role="status" className="hb-tap-result">{bpm} BPM</div>}
    {Number.isInteger(bpm)&&bpm>0&&<p className="hb-tap-alt" data-tool-output="tempo-equivalents">{t.halfTime} {Math.round(bpm/2)} BPM · {t.doubleTime} {Math.round(bpm*2)} BPM</p>}
-   <label className="ss-stack">{t.manualBpm}<input className="ss-field-control" style={{fontSize:'var(--step-3)',fontWeight:700}} type="number" inputMode="numeric" data-tool-input="manualbpm" min={40} max={240} step={1} value={value} placeholder="—" onChange={e=>edit(e.target.value)} aria-invalid={!!value&&!valid}/></label>
+   <label className="ss-stack">{t.manualBpm}<input className="ss-field-control" style={{fontSize:'var(--step-3)',fontWeight:700}} type="number" inputMode="numeric" data-tool-input="manualbpm" min={30} max={300} step={1} value={value} placeholder="—" onChange={e=>edit(e.target.value)} aria-invalid={!!value&&!valid}/></label>
    {value&&!valid&&<p role="alert">{t.tapEditorRange}</p>}
    <div className="ss-cluster">{[0.5,2].map(scale=><button className="ss-action ss-secondary" key={scale} disabled={!Number.isInteger(bpm)||bpm<=0||Math.round(bpm*scale)<1||!Number.isFinite(bpm*scale)} onClick={()=>edit(String(Math.round(bpm*scale)))}>{scale===2?t.double:t.half}</button>)}
    <button className="ss-action ss-secondary" disabled={!valid} aria-pressed={playing} onClick={play}>{playing?t.stopBeat:t.playBeat}</button></div>
@@ -105,7 +105,7 @@ export default function Music({config,content}:{config:any;content:any}){
  <Section title="How to sync the nod to your song" data-draft>
  <ol className="ss-stack">
  <li><strong>Find a steady section.</strong> Count four beats out loud and tap through two bars. A pause over three seconds starts a new count.</li>
- <li><strong>Check the speed.</strong> Start Play beat on a strong beat. If the clicks drift ahead, lower the BPM by typing in Tempo. If they lag, raise it. Use Half if you tapped twice per beat or Double if you skipped every other beat.</li>
+ <li><strong>Check the speed.</strong> Start Play check beat on a strong beat. If the clicks drift ahead, lower the BPM by typing in Tempo. If they lag, raise it. Use Half if you tapped twice per beat or Double if you skipped every other beat.</li>
  <li><strong>Line up the first dip.</strong> Open the editor with your tempo, choose a photo and frame the head down to the neck. Add a local song you have permission to use. Under More options, set First beat (s) to the time of a clear downbeat in the file. Set Clip start (s) to that same time to skip the intro.</li>
  <li><strong>Play preview.</strong> If every dip is early by the same amount, move First beat later. If the gap grows, check Original tempo (BPM) against the track. Keep Tempo and Original tempo equal to preserve pitch.</li>
  </ol>

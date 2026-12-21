@@ -52,7 +52,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    const params=new URLSearchParams(location.search);
    const id=params.get('template');
    const bpm=Number(params.get('bpm'));
-   const validTempo=Number.isInteger(bpm)&&bpm>=40&&bpm<=240;
+   const validTempo=Number.isInteger(bpm)&&bpm>=30&&bpm<=300;
    const preset=bops.find(item=>item.id===id);
    if(id==='four'||preset){
      if(!preset) change({heads:4,...(validTempo?{tempo:bpm,original:bpm}:{})});
@@ -143,8 +143,9 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>
- <label>{t.layout}<select value={options.heads} onChange={e=>change({heads:Number(e.target.value)})}><option value={1}>{t.headSingle}</option><option value={4}>{t.headFour}</option></select></label>
- <div className="pair">{number('tempo',40,240,'bpm')}{slider('power',0,'intensity')}</div>
+ <label>{t.layout}<select data-tool-input="head-boxes" value={options.heads} onChange={e=>change({heads:Number(e.target.value)})}><option value={1}>{t.headSingle}</option><option value={4}>{t.headFour}</option></select></label>
+ <div className="pair">{number('tempo',30,300,'bpm')}{slider('power',0,'intensity')}
+ {(options.tempo!==undefined&&options.tempo!==null&&options.tempo!==('' as unknown as number)&&(options.tempo<30||options.tempo>300))&&<p role="alert">{t.tapEditorRange}</p>}</div>
  <details><summary>{t.options}</summary><div className="pair">
  {slider('x',0,'frameX')}{slider('y',0,'frameY')}{slider('w',8,'frameWidth')}{slider('h',8,'frameHeight')}
  <label>{t.source}<select data-tool-input="source" value={local?'local':'beat'} onChange={e=>{const next=e.target.value;change({source:next});if(next==='beat')setSong(null)}}><option value="beat">{t.builtInBeat}</option><option value="local">{t.local}</option></select></label>
