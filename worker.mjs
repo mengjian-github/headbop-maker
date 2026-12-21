@@ -22,6 +22,7 @@ import {auth} from "./backend/auth.mjs";
 // observable.
 import { handleContact } from "./backend/contact.ts";
 import { handleEvents } from "./backend/events.ts";
+import { pay } from "./backend/pay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -208,6 +209,7 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const pathname = new URL(request.url).pathname;
     if (pathname.startsWith("/api/auth/")) return auth(request,env);
+    if (pathname.startsWith("/api/pay/")) return pay(request,env);
     if (pathname === "/api/_site/contact" || pathname === "/api/_site/events") {
       const apiResponse = pathname.endsWith("/contact")
         ? await handleContact(request, env)

@@ -4,6 +4,8 @@ const ALLOWED = new Set([
   "page_view", "task_start", "task_complete", "task_error", "export", "task_result_shown",
   "paywall_shown", "cta_click", "price_view", "first_paid_use",
   "checkout_cancel_return", "checkout_failure_return",
+  // The owner's funnel for the one-time HD export: preview, intent to export, the quote shown, the buy click and the export's outcome.
+  "preview_play", "export_intent", "quote_shown", "buy_click", "export_success", "export_failure",
 ]);
 const PRIVATE_KEY = /^(?:sid|shipsite_sid|session_?id|attempt_?id|checkout_?(ref(erence)?|id|session)|ref|sfr|shipsite_ref|test_?run_?id)$/i;
 
@@ -39,13 +41,19 @@ export async function handleEvents(request, env) {
 
   // This site uses aggregate measurement only. Identifiers are never persisted,
   // even if an older or manually crafted client includes them.
-  const props = {};
+  const props: Record<string, string | number | boolean> = {};
   if (event.props && typeof event.props === "object" && !Array.isArray(event.props)) {
     for (const [key, value] of Object.entries(event.props).slice(0, 40)) {
       if (PRIVATE_KEY.test(key) || !/^[A-Za-z][A-Za-z0-9_]{0,49}$/.test(key)) continue;
-      if (["string", "number", "boolean"].includes(typeof value)) props[key] = typeof value === "string" ? value.slice(0, 300) : value;
+      const v: unknown = value;
+      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+        props[key] = typeof v === "string" ? v.slice(0, 300) : v;
+      }
     }
   }
+  // Test traffic never counts as a real signal: every row written outside production is marked, so the
+  // funnel readers exclude it (the preview is where the test payments and QA presses run).
+  if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = 1;
   try {
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?4, ?5)")
       .bind("evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16), name, path.split(/[?#]/)[0], JSON.stringify(props), new Date().toISOString()).run();
