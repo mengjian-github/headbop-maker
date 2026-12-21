@@ -1,4 +1,18 @@
 const lifetime=7*86400;
+
+/** The signed-in account for a request (its verified Google email), or null. */
+export async function readSession(request,env,url){
+ const sid=(request.headers.get('cookie')||'').split(/; */).find(s=>s.startsWith('shipsite_session='))?.slice(17)||'';
+ if(!sid||!env.DB)return null;
+ try{
+  const row=await env.DB.prepare('SELECT profile FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
+  if(!row)return null;
+  const profile=JSON.parse(row.profile);
+  const email=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
+  return email?{email,name:typeof profile.name==='string'?profile.name:'',picture:typeof profile.picture==='string'?profile.picture:''}:null;
+ }catch{return null}
+}
+
 export async function auth(request,env){
  const url=new URL(request.url), route=url.pathname.slice(10), query=url.searchParams;
  const ready=Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -20,7 +34,9 @@ export async function auth(request,env){
  }
  if(route==='me'){
   const row=sid&&await db.prepare('SELECT profile FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
-  return row?json({signedIn:true,user:JSON.parse(row.profile),plan:'free',subscription:false}):json({signedIn:false},401);
+  const user=row?JSON.parse(row.profile):null;
+  const paid=user&&env.DB?await db.prepare("SELECT COUNT(*) AS n FROM hb_grants WHERE user_email=? AND mode=? AND status='active'").bind(String(user.email||'').trim().toLowerCase(),env.SHIPSITE_ENVIRONMENT==='production'?'live':'test').first():null;
+  return row?json({signedIn:true,user,plan:Number(paid?.n??0)>0?'hd_export':'free',subscription:false}):json({signedIn:false},401);
  }
  if(route==='google/start'){
   if(!ready)return html?redirect('/?sign_in=google_auth_not_configured'):json({error:'google_auth_not_configured'},409);
