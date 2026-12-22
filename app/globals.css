@@ -681,3 +681,8 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
 .hb-contact-aside dt { font-size: 16px; font-weight: 700; }
 .hb-contact-aside dd { margin: 0; font-size: 16px; }
 @media (max-width: 900px) { .hb-contact .hb-doc-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* The home lead sits under the tool inside .hb-under-tool, whose ground is the
+   page's light #F3F5F8 — never the charcoal stage. Keep it the page's dark ink
+   (#27364A) here so it can never fall back to the stage's near-white. */
+.hb-home .hb-under-tool .hb-hero-intro, .hb-home .hb-under-tool .hb-hero-intro > span { color: #27364a !important; }

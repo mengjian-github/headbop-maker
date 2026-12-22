@@ -52,7 +52,7 @@
     {
       "id": "download-and-recovery",
       "title": "Download and recovery",
-      "body": "The finished clip exports as a vertical 9:16 video with audio, and it carries no watermark. The export happens on your device, so the file lands in your downloads folder like any other file.",
+      "body": "The finished clip exports as a vertical 9:16 video with audio. The export happens on your device, so the file lands in your downloads folder like any other file. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; HD Export unlocks 1080p, up to 30 seconds, no watermark and your own song.",
       "items": [
         {
           "title": "MP4 or WebM, with sound",
@@ -79,7 +79,7 @@
         },
         {
           "title": "Vibe Headbop",
-          "body": "Vibe Headbop's free local export carries a small watermark, and the watermark-free 1080p option costs credits ([vibeheadbop.com/pricing](https://vibeheadbop.com/pricing), read 10 Dec 2026)."
+          "body": "Vibe Headbop's free local export carries a small watermark, and the watermark-free 1080p option costs credits ([vibeheadbop.com/pricing](https://vibeheadbop.com/pricing), read 10 Dec 2026). Headbop Maker's basic export a day carries a small watermark too; the one-time HD Export lifts it for $1.99."
         },
         {
           "title": "headbopmake.com",
@@ -87,7 +87,7 @@
         },
         {
           "title": "What you get here",
-          "body": "Sound, no watermark and a vertical file in one free pass, with framing that forgives pets and drawings. The trade-off is honest too: no AI generates a new performance for you. You choose the photo and the beat; the tool animates what you framed."
+          "body": "Sound and a vertical file in one pass, with framing that forgives pets and drawings. The basic export a day is free; HD Export removes the watermark and lifts the file to 1080p and 30 seconds. The trade-off is honest too: no AI generates a new performance for you. You choose the photo and the beat; the tool animates what you framed."
         }
       ]
     },
@@ -100,7 +100,7 @@
   "faq": [
     {
       "question": "Is Headbop Maker really free?",
-      "answer": "Yes. The whole flow, from import to a finished download, is free with no account and no payment step. Nothing on the page asks for a card or a subscription, and the clip you download is yours to post."
+      "answer": "Yes. Preview runs unlimited with no account and no payment step, and the basic export a day is free: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. Nothing on the page asks for a card or a subscription. The one-time HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song."
     },
     {
       "question": "Which browsers can I use?",
@@ -116,7 +116,7 @@
     },
     {
       "question": "What file do I get at the end?",
-      "answer": "A vertical 9:16 video with sound, in MP4 or WebM, with no watermark added. It is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
+      "answer": "A vertical 9:16 video with sound, in MP4 or WebM. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; HD Export is 1080p, up to 30 seconds, no watermark and your own song. Either file is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
     },
     {
       "question": "Can I turn a meme picture into a headbop?",
@@ -176,7 +176,7 @@
             "name": "Is Headbop Maker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The whole flow, from import to a finished download, is free with no account and no payment step. Nothing on the page asks for a card or a subscription, and the clip you download is yours to post."
+              "text": "Yes. Preview runs unlimited with no account and no payment step, and the basic export a day is free: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. Nothing on the page asks for a card or a subscription. The one-time HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song."
             }
           },
           {
@@ -208,7 +208,7 @@
             "name": "What file do I get at the end?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A vertical 9:16 video with sound, in MP4 or WebM, with no watermark added. It is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
+              "text": "A vertical 9:16 video with sound, in MP4 or WebM. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; HD Export is 1080p, up to 30 seconds, no watermark and your own song. Either file is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
             }
           },
           {

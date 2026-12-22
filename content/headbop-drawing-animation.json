@@ -106,22 +106,22 @@
         },
         {
           "title": "Output: a vertical file with sound",
-          "body": "The finished clip exported as a 9:16 vertical MP4 with the audio included and no watermark, ready to play or post as-is. If your destination prefers WebM, the same clip exports in that format too — see the posting guide for where each one fits."
+          "body": "Export the finished clip as a 9:16 vertical MP4 with the audio included, ready to play or post as-is. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; the one-time $1.99 HD Export gives 1080p, up to 30 seconds, no watermark and your own song for this one video. If your destination prefers WebM, the same clip exports in that format too — see the posting guide for where each one fits."
         }
       ]
     },
     {
       "id": "export",
       "title": "Export the finished clip",
-      "body": "When the preview looks and sounds right, export the video. You get a vertical 9:16 file with sound and no watermark — the same file you previewed, saved to your device.",
+      "body": "When the preview looks and sounds right, export the video. You get a vertical 9:16 file with sound — the same file you previewed, saved to your device.",
       "items": [
         {
           "title": "MP4 or WebM, your choice",
           "body": "MP4 is the safe default and plays almost everywhere. WebM is available too. Export is video only — there is no vector export, so this is a clip you post or share, not an editable animation file."
         },
         {
-          "title": "No watermark, no account",
-          "body": "The download is free, carries no watermark, and is not tied to a sign-up or quota. Headbop Maker is an independent tool with no Google affiliation, and the export belongs entirely to you."
+          "title": "No account, no upload",
+          "body": "The download is free with no sign-up or quota: the basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat, and the one-time $1.99 HD Export gives 1080p, up to 30 seconds, no watermark and your own song for this one video. Headbop Maker is an independent tool with no Google affiliation, and the export belongs entirely to you."
         },
         {
           "title": "Check the file before you post",

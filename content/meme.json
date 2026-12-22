@@ -1,8 +1,8 @@
 {
-  "title": "Headbop Meme Maker: Free Export, No Watermark",
-  "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download a free MP4 with no watermark and no sign-up.",
-  "h1": "Headbop meme maker: free, no sign-up, no watermark",
-  "heroText": "The headbop meme works because a serious face nods earnestly to a beat. Here you make one from your own photo in the browser: frame the head region, pick a beat, and download the MP4 free. No account, no upload of your photo, no watermark stamped across the finished clip.",
+  "title": "Headbop Meme Maker: Free Daily Export, Watermark-Free HD Option",
+  "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download a free MP4 — no sign-up, and the $1.99 HD Export drops the watermark.",
+  "h1": "Headbop meme maker: free, no sign-up",
+  "heroText": "The headbop meme works because a serious face nods earnestly to a beat. Here you make one from your own photo in the browser: frame the head region, pick a beat, and download the MP4 free. No account, no upload of your photo — the basic export a day carries a small watermark, and the one-time $1.99 HD Export takes it off.",
   "ctas": [
     {
       "label": "Make my meme video",
@@ -54,7 +54,7 @@
         },
         {
           "title": "4. Export the MP4",
-          "body": "Download the 9:16 MP4 with sound. Free, watermark-free, ready to post anywhere vertical video goes."
+          "body": "Download the 9:16 MP4 with sound. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; the one-time $1.99 HD Export gives 1080p, up to 30 seconds, no watermark and your own song — ready to post anywhere vertical video goes."
         }
       ]
     },
@@ -77,7 +77,7 @@
   "faq": [
     {
       "question": "Is it really free with no sign-up?",
-      "answer": "Yes. You can make and download a meme video without an account, a payment or a watermark, and your photo stays on your device."
+      "answer": "Yes. You can make and download a meme video without an account or a payment step, and your photo stays on your device. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; the one-time $1.99 HD Export gives 1080p, up to 30 seconds, no watermark and your own song for this one video."
     },
     {
       "question": "Which photos make the funniest memes?",
@@ -97,7 +97,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Headbop meme maker: free, no sign-up, no watermark",
+        "name": "Headbop meme maker: free, no sign-up",
         "publisher": {
           "@type": "Organization",
           "name": "Headbop Maker",

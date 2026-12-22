@@ -1,8 +1,8 @@
 {
   "title": "Headbop for TikTok: Vertical 9:16 Export Guide",
-  "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound, keep the file watermark-free, and upload it as-is. Steps for desktop and mobile.",
+  "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound, keep the file clean, and upload it as-is. Steps for desktop and mobile.",
   "h1": "Headbop for TikTok: the vertical 9:16 export guide",
-  "heroText": "TikTok plays vertical video, so a headbop clip made from a wide photo can end up letterboxed with dead space on both sides. This guide shows how to export the nod at 9:16 with sound and no watermark, straight from the browser, so the file you download is the file you upload.",
+  "heroText": "TikTok plays vertical video, so a headbop clip made from a wide photo can end up letterboxed with dead space on both sides. This guide shows how to export the nod at 9:16 with sound straight from the browser, so the file you download is the file you upload: the basic export a day carries a small watermark, and the one-time $1.99 HD Export takes it off.",
   "ctas": [
     {
       "label": "Make a vertical clip",
@@ -46,7 +46,7 @@
         },
         {
           "title": "3. Export the 9:16 MP4",
-          "body": "Download the vertical MP4 with sound. The file has no watermark, so there is nothing to crop out later."
+          "body": "Download the vertical MP4 with sound. The basic export a day is 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat; HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song — so there is nothing to crop out later."
         },
         {
           "title": "4. Upload without re-editing",
@@ -81,7 +81,7 @@
     },
     {
       "question": "Will there be a watermark on my video?",
-      "answer": "No. The exported MP4 or WebM is watermark-free, free, with no sign-up. What you see in the preview is what TikTok gets."
+      "answer": "No. The basic export a day is free with no sign-up: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. HD Export at $1.99 unlocks 1080p, up to 30 seconds, no watermark and your own song for this one video. What you see in the preview is what TikTok gets."
     },
     {
       "question": "Does my browser support the export?",

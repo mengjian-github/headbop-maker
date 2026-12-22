@@ -1511,9 +1511,9 @@
       "Measure a song's tempo from the visitor's taps, let them check it against a played beat, and hand that tempo to the editor, in the browser with no upload."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
