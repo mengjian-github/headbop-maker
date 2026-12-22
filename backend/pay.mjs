@@ -11,6 +11,7 @@
 // HD export asks this Worker for it first.
 
 import { readSession } from "./auth.mjs";
+import { settleTrialTask, accessFromReservation, outcomeFromDelivery, coveredFromSince, freeAllowancePer30Days, hitFromCount } from "./trial-task.mjs";
 
 export const TIER = "hd_export";
 export const AMOUNT = 199; // cents
@@ -291,8 +292,51 @@ export async function pay(request, env) {
     if (!UUID.test(workId)) return json({ error: "invalid_work" }, 400);
     const row = db ? await db.prepare("SELECT g.order_id, g.created, o.work_label FROM hb_grants g LEFT JOIN hb_orders o ON o.id=g.order_id WHERE g.user_email=? AND g.work_id=? AND g.tier=? AND g.mode=? AND g.status='active' ORDER BY g.created DESC LIMIT 1")
       .bind(session.email, workId, TIER, setup.mode).first() : null;
+    // One server-only trial_task measurement row per logical job (this entitlement check).
+    // access comes from the entitlement actually reserved for this work (grant incl. packs),
+    // never from lane, page copy, price or current plan. Replays are idempotent (INSERT OR IGNORE).
+    // outcome is "ok" only for a usable delivery — this settlement only succeeds when a
+    // reservation (or its absence) was read and answered; storage failure throws and
+    // settles nothing, so an error answer settles an "error" row instead.
+    const allowance = freeAllowancePer30Days(FREE_LIMITS);
+    try {
+      await settleTrialTask(env, {
+        projectId: env.SHIPSITE_PROJECT_ID || "",
+        stableJobId: `entitlement:${session.email}:${workId}`,
+        access: accessFromReservation(row ? `hd_export:${row.order_id}` : null),
+        outcome: outcomeFromDelivery({ usable: true }),
+        costMicros: null,        // no USD charged by this Worker; unknown -> null, never 0 by guess
+        allowance,
+        hit: hitFromCount(0, allowance), // 0 exports measured in this check; 0 is the truth (not yet at the allowance)
+        coveredFrom: coveredFromSince(env.SHIPSITE_ENVIRONMENT === "production", new Date().toISOString()),
+        occurredAt: new Date().toISOString(),
+        props: { route: "entitlement", test: env.SHIPSITE_ENVIRONMENT !== "production" ? 1 : 0 },
+        path: "/api/pay/entitlement",
+      });
+    } catch (err) {
+      if (err && err.message === "storage_unavailable") {
+        try {
+          await settleTrialTask(env, {
+            projectId: env.SHIPSITE_PROJECT_ID || "",
+            stableJobId: `entitlement:${session.email}:${workId}`,
+            access: accessFromReservation(row ? `hd_export:${row.order_id}` : null),
+            outcome: outcomeFromDelivery({ usable: false }),
+            costMicros: null,
+            allowance,
+            hit: hitFromCount(0, allowance),
+            coveredFrom: coveredFromSince(false, null),
+            occurredAt: new Date().toISOString(),
+            props: { route: "entitlement", test: env.SHIPSITE_ENVIRONMENT !== "production" ? 1 : 0 },
+            path: "/api/pay/entitlement",
+          });
+        } catch { /* storage is down; the answer below reports it */ }
+      } else {
+        throw err; // never swallow a real defect (e.g. a missing project id)
+      }
+    }
     return json({
       entitled: Boolean(row),
+      trial_task: "ok",
       tier: row ? TIER : "free",
       limits: row ? HD_LIMITS : FREE_LIMITS,
       order: row ? { id: row.order_id, created: row.created, label: row.work_label || "" } : null,

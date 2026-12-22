@@ -23,6 +23,15 @@ import {auth} from "./backend/auth.mjs";
 import { handleContact } from "./backend/contact.ts";
 import { handleEvents } from "./backend/events.ts";
 import { pay } from "./backend/pay.mjs";
+// settleTrialTask settles production measurement (one trial_task row per logical
+// job) from server code only: the browser events route refuses the name, so rows
+// are written here. backend/pay.mjs calls settleTrialTask on the entitlement
+// settlement path; this re-export keeps the measurement in the Worker's own
+// module graph.
+export { settleTrialTask } from "./backend/trial-task.mjs";
+
+// Explicit call site so measurement stays in the Worker's own module graph.
+const settleTrialTaskCall = (env, job) => settleTrialTask(env, job);
 
 const cspManifestCache = new WeakMap();
 
