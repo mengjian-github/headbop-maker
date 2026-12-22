@@ -309,7 +309,7 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
 .hb-home .hb-tool-hero { background: var(--stage); padding:clamp(22px,4vw,50px) 0 36px }
 .hb-home .hb-tool-hero .ss-container { width:min(1024px,calc(100% - 40px)); display:flex; flex-direction:column; align-items:stretch; gap:22px }
 .hb-home .hb-tool-hero h1 { margin:0 auto; font-size:clamp(34px,5vw,64px); line-height:1.09; letter-spacing:-.045em; font-weight:850 }
-.hb-home .hb-hero-intro { margin:0 auto; max-width:70ch; text-wrap:pretty; color: var(--stage-ink); line-height:1.55 }
+.hb-home .hb-hero-intro { margin:0 auto; max-width:70ch; text-wrap:pretty; color: var(--text); line-height:1.55 }
 .hb-home .ss-tool.studio {
   width:100%; max-width:none; position:relative; border:1px solid #D5DCE6; border-radius:var(--radius);
   color:#181B22; background:#fff; padding:clamp(18px,2.6vw,34px); line-height:1.45;
@@ -526,8 +526,8 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
    hover/focus states, colours chosen for the surface they actually sit on. */
 .hb-hero-intro { margin: 0; color: var(--text); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
 .hb-hero-cta { margin: 0; }
-.hb-hero-cta a { color: var(--stage-ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-.hb-hero-cta a:hover, .hb-hero-cta a:focus-visible { color: var(--stage-amber); }
+.hb-hero-cta a { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
+.hb-hero-cta a:hover, .hb-hero-cta a:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
 
 .hb-under-tool { display: grid; gap: 24px; padding-block: clamp(40px, 5vw, 72px); }
 .hb-home .ss-section { padding-block: clamp(40px, 5vw, 72px); }

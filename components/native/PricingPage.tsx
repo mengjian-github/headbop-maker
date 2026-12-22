@@ -4,7 +4,20 @@
 // billing toggle. Every word comes from content/pricing.json, the contract's
 // own copy; PlanCard/Plans/Faq are the site's shared layout kit.
 import type { PageContent } from "../../lib/content";
-import { Faq, PlanCard, Plans, ssContainer, ssEyebrow, ssHead, ssHero, ssLead, ssSection } from "../Layout";
+import { Faq, PlanCard, Plans, Section } from "../Layout";
+
+/** The stage band the site's head pages open with (hb-stage), same as the home's first screen. */
+function StageHero({ title, lead }: { title: string; lead?: string }) {
+  return (
+    <section className="hb-stage">
+      <div className="ss-container hb-stage-inner">
+        <p className="ss-eyebrow">Pricing</p>
+        <h1 className="hb-stage-title">{title}</h1>
+        {lead ? <p className="hb-lead">{lead}</p> : null}
+      </div>
+    </section>
+  );
+}
 
 type Tier = {
   id: string;
@@ -19,24 +32,19 @@ type Tier = {
   popular?: boolean;
 };
 
-export function PricingPage({ content }: { content: PageContent }) {
+export default function PricingPage({ content }: { content: PageContent }) {
   const hero = (content as { hero?: { title?: string; lead?: string } }).hero ?? {};
   const tiers = ((content as { tiers?: Tier[] }).tiers ?? []).filter((tier) => typeof tier.price === "string");
   const comparison = (content as { comparison?: { title?: string; head?: string[]; rows?: string[][] } }).comparison;
-  const faqs = (content as { faqs?: { q: string; a: string }[] }).faqs ?? [];
+  const faqEntries = (content as { faqs?: { q: string; a: string }[] }).faqs ?? [];
+  const faqs = faqEntries.map((entry) => ({ question: entry.q, answer: entry.a }));
   const legal = (content as { legal?: { refundHref?: string; refundLabel?: string } }).legal ?? {};
 
   return (
     <>
-      <section className={`${ssHero} hb-stage`}>
-        <div className={`${ssContainer} ss-stage-inner`}>
-          <p className={ssEyebrow}>Pricing</p>
-          <h1 className={ssHead}>{hero.title ?? "Pricing"}</h1>
-          {hero.lead ? <p className={ssLead}>{hero.lead}</p> : null}
-        </div>
-      </section>
+      <StageHero title={hero.title ?? "Pricing"} lead={hero.lead} />
 
-      <section className={`${ssSection} ${ssContainer}`}>
+      <Section id="plans" title="Plans" className="hb-plans">
         <Plans>
             {tiers.map((tier) => {
               const paid = tier.id !== "free";
@@ -51,7 +59,7 @@ export function PricingPage({ content }: { content: PageContent }) {
                   features={tier.highlights}
                   featured={tier.popular === true}
                   action={
-                    paid && tier.checkout ? (
+                    paid ? (
                       <a
                         className="ss-btn ss-btn-primary ss-btn-lg"
                         href={`/api/pay/checkout?plan=${tierId}`}
@@ -68,11 +76,10 @@ export function PricingPage({ content }: { content: PageContent }) {
               );
             })}
           </Plans>
-      </section>
+      </Section>
 
       {comparison?.rows?.length ? (
-        <section className={`${ssSection} ${ssContainer}`}>
-          <div className={ssHead}>{comparison.title ?? "What each plan gives you"}</div>
+        <Section id="comparison" title={comparison.title ?? "What each plan gives you"}>
           <div className="ss-scroll">
             <table className="ss-table">
               <thead>
@@ -101,19 +108,21 @@ export function PricingPage({ content }: { content: PageContent }) {
               </tbody>
             </table>
           </div>
-        </section>
+        </Section>
       ) : null}
 
       {faqs.length ? (
-        <section className={`${ssSection} ${ssContainer}`}>
-          <Faq heading="Pricing questions" items={faqs} />
-        </section>
+        <Section id="faq" title="Pricing questions">
+          <Faq items={faqs} />
+        </Section>
       ) : null}
 
       {legal.refundHref ? (
-        <p className={`${ssLead} ${ssContainer}`} style={{ marginTop: 0 }}>
-          Refunds are covered by the <a href={legal.refundHref}>{legal.refundLabel ?? "refund policy"}</a> — 14 days, full refund of the $1.99.
-        </p>
+        <div className="ss-container">
+          <p className="ss-note" style={{ marginTop: 0 }}>
+            Refunds are covered by the <a href={legal.refundHref}>{legal.refundLabel ?? "refund policy"}</a> — 14 days, full refund of the $1.99.
+          </p>
+        </div>
       ) : null}
     </>
   );
