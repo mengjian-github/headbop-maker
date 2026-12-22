@@ -48,7 +48,10 @@ export default function PricingPage({ content }: { content: PageContent }) {
         <Plans>
             {tiers.map((tier) => {
               const paid = tier.id !== "free";
-              const tierId = paid ? tier.id : "free";
+              // The Worker validates the plan against its TIER ids, which use
+              // underscores (backend/pay.mjs: TIER = "hd_export"), so the paid
+              // tier id is derived from the content id in that same form.
+              const planId = tier.id.replace(/-/g, "_");
               return (
                 <PlanCard
                   key={tier.id}
@@ -62,9 +65,9 @@ export default function PricingPage({ content }: { content: PageContent }) {
                     paid ? (
                       <a
                         className="ss-btn ss-btn-primary ss-btn-lg"
-                        href={`/api/pay/checkout?plan=${tierId}`}
+                        href={`/api/pay/checkout?plan=${planId}`}
                         data-shipsite-checkout
-                        data-product={tierId}
+                        data-product={planId}
                       >
                         {tier.cta || "Get the plan"}
                       </a>
