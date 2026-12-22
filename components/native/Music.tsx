@@ -1,7 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {Closing,Section,ToolFrame} from '@/components/Layout';
-import ContentSections from './ContentSections';
 import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
 import {uiStringsFor,type UiStrings} from '@/lib/ui-strings';
 import {makeBeatBuffer} from '@/lib/headbop-engine';
@@ -80,7 +79,7 @@ function Calculator({t}:{t:UiStrings}){
  }
  return <div data-capability="tap-tempo-bpm" data-operation="tap-tempo-bpm" data-tool="tap-tempo-bpm" data-state={valid?'result':error?'error':'idle'} data-error={error||undefined}>
  <ToolFrame id="tool" label={t.tapToolTitle} input={<div className="ss-stack">
-   <button ref={pad} className="ss-action ss-secondary" style={{touchAction:'manipulation',fontSize:'var(--step-2)',paddingBlock:'var(--space-xl)'}} onClick={tap}>{t.tapPad}</button>
+   <button ref={pad} className="ss-action ss-primary" style={{touchAction:'manipulation',fontSize:'var(--step-2)',paddingBlock:'var(--space-xl)'}} onClick={tap}>{t.tapPad}</button>
    <div className="ss-repel"><span role="status">{count?count+(count===1?' '+t.tapOne:t.taps)+(value?' · '+value+' BPM':''):t.readyToTap}</span><button className="ss-action ss-secondary" onClick={()=>{edit('');setIntervals('');pad.current?.focus()}}>{t.reset}</button></div>
    <details className="ss-stack" data-tool-action="more-options" open={more} onToggle={e=>setMore(e.currentTarget.open)}>
      <summary className="ss-action ss-secondary">{t.moreOptions}</summary>
@@ -105,18 +104,11 @@ export default function Music({config,content}:{config:any;content:any}){
  const t=uiStringsFor(config.language);
  return <><SiteHeader config={config} currentPath="/headbop-maker-with-music/"/><main id="main" className="ss-main hb-doc">
  <Section level={1} title={content.h1}><Calculator t={t}/></Section>
- <ContentSections sections={content.sections}/>
- <Section id="tap-timing" title="How tap tempo works">
-   <p>{t.tapPadHint}</p>
-   <p>{t.tapCarryNote}</p>
- </Section>
- <Section id="sync-nod" title="How to sync the nod to your song" data-draft>
  <ol className="ss-stack">
  <li><strong>Find a steady section.</strong> Count four beats out loud and tap through two bars. A pause over three seconds starts a new count.</li>
  <li><strong>Check the speed.</strong> Start Play beat on a strong beat. If the clicks drift ahead, lower the BPM by typing in Tempo. If they lag, raise it. Use Half if you tapped twice per beat or Double if you skipped every other beat.</li>
  <li><strong>Line up the first dip.</strong> Open the editor with your tempo, choose a photo and frame the head down to the neck. Add a local song you have permission to use. Under More options, set First beat (s) to the time of a clear downbeat in the file. Set Clip start (s) to that same time to skip the intro.</li>
  <li><strong>Play preview.</strong> If every dip is early by the same amount, move First beat later. If the gap grows, check Original tempo (BPM) against the track. Keep Tempo and Original tempo equal to preserve pitch.</li>
  </ol>
- </Section>
  <Closing title={content.closingTitle} line={t.closingLine} action={<a href="#tool">{t.tapOne}</a>}/></main><SiteFooter config={config}/></>
 }

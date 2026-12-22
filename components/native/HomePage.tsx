@@ -81,10 +81,16 @@ export default function HomePage({ content, config }: { content: any; config: an
           <div className="ss-container hb-stage-inner">
             <h1 className="hb-stage-title" id="home-title">{content.h1}</h1>
             <HeadbopTool t={strings} title={content.h1} />
-            <p className="hb-hero-intro"><CopyText>{content.heroText}</CopyText></p>
-            {cta ? <p className="hb-hero-cta"><a href={cta.href}>{cta.label}</a></p> : null}
           </div>
         </section>
+
+        {/* The lead and the short link live under the editor, so the stage's first
+            screen holds the title and the tool alone. One block on the page's own
+            measure, so the right edge stays where the copy sections put it. */}
+        <div className="ss-container hb-under-tool">
+          <p className="hb-hero-intro"><CopyText>{content.heroText}</CopyText></p>
+          {cta ? <p className="hb-hero-cta"><a href={cta.href}>{cta.label}</a></p> : null}
+        </div>
 
         {rows.map((row, index) => (
           <div

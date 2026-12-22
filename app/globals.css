@@ -506,11 +506,14 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
 /* The kit's own Footer (the 404 page wears it) paints the dark stage, but the recipe's heading ink is the page's. */
 .ss-footer h2 { color: var(--stage-text, #FFFFFF); }
 
-/* Home, as the plan draws it: the dark stage carries the title, the editor and
-   the short answer under it; every section below keeps one content edge, with
-   its heading and lead in a left rail beside its answers. */
+/* Home, as the plan draws it: the dark stage carries the title and the editor;
+   the short answer sits directly under the tool, and every section below keeps
+   one content edge, with its heading and lead in a left rail beside its answers. */
 .hb-stage { padding: clamp(22px, 3.4vw, 44px) 0 clamp(28px, 3.6vw, 48px); background: var(--stage); color: var(--stage-text); }
 .hb-stage-inner { display: grid; gap: 22px; }
+/* One measure for the lead that follows the tool, matching the sections'
+   content edge (grid feature start + 7/12). */
+.hb-under-tool > .hb-hero-intro, .hb-under-tool > .hb-hero-cta { max-inline-size: var(--ss-measure); }
 .hb-stage h1 {
   margin: 0 auto; max-width: 26ch; color: var(--stage-text); font-family: var(--font-display);
   font-size: clamp(32px, 4.4vw, 56px); font-weight: 850; line-height: 1.08; letter-spacing: -.045em;

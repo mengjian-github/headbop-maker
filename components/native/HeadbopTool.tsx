@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {bops,type Bop} from '@/lib/bops';
-import {ToolFrame} from '@/components/Layout';
+import {ToolFrame,Section,Faq} from '@/components/Layout';
 import {clamp,recorderType,type HeadbopPhoto} from '@/lib/headbop-engine';
 import {defaults,perform,prepare,type Take,type Options} from '@/lib/headbop-session';
 import {track} from '@/lib/shipsite-events';
@@ -140,11 +140,11 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>
- <label>Layout<select value={options.heads} onChange={e=>change({heads:Number(e.target.value)})}><option value={1}>Single head</option><option value={4}>Four heads · small to large</option></select></label>
+ <label>{t.source}<select data-tool-input="source" value={options.source} onChange={e=>change({source:e.target.value})}><option value="beat">{t.builtInBeat}</option><option value="local">{t.local}</option></select></label>
  <div className="pair">{number('tempo',40,240,'bpm')}{slider('power',0,'intensity')}</div>
  <details><summary>{t.options}</summary><div className="pair">
+ <label>{t.layout}<select value={options.heads} onChange={e=>change({heads:Number(e.target.value)})}><option value={1}>{t.headSingle}</option><option value={4}>{t.headFour}</option></select></label>
  {slider('x',0,'frameX')}{slider('y',0,'frameY')}{slider('w',8,'frameWidth')}{slider('h',8,'frameHeight')}
- <label>{t.source}<select data-tool-input="source" value={options.source} onChange={e=>change({source:e.target.value})}><option value="beat">{t.builtInBeat}</option><option value="local">{t.local}</option></select></label>
  {local&&<>{number('original',30,300,'original')}{number('start',0,song?.data.duration||3600,'start',0.01)}{number('offset',0,song?.data.duration||3600,'offset',0.01)}<small>{t.timing}</small></>}
  {number('length',1,60,'length')}
  <label>{t.format}<select data-tool-input="format" value={options.format} onChange={e=>change({format:e.target.value})}><option value="webm">{t.webm}</option><option value="mp4">{t.mp4}</option><option value="auto">{t.auto}</option></select></label>
@@ -152,7 +152,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {busy&&<div role="status">{elapsed>=length?t.checking:t.rendering}<progress max={length} value={elapsed} aria-label={t.makingVideo}/><small>{t.keepVisible}</small></div>}
  {loading&&<p role="status">{t.loading}</p>}
  {error&&<p role="alert">{t[error]}</p>}
- {take&&<div data-tool-output="video" role="status" data-demo-run="export"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a><small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small></div>}
+ {take&&<div data-tool-output="video" role="status" data-demo-run="export"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a></div>}
  <div className="actions">
  {photo&&!busy&&!take&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
  {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
