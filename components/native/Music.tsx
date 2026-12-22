@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Section,ToolFrame} from '@/components/Layout';
+import {Closing,Section,ToolFrame} from '@/components/Layout';
 import ContentSections from './ContentSections';
 import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
 import {uiStringsFor,type UiStrings} from '@/lib/ui-strings';
@@ -14,6 +14,7 @@ function Calculator({t}:{t:UiStrings}){
  const [value,setValue]=useState('');
  const [intervals,setIntervals]=useState('');
  const [playing,setPlaying]=useState(false);
+ const [more,setMore]=useState(false);
  const [error,setError]=useState('');
  const bpm=Number(value);
  const valid=Number.isInteger(bpm)&&bpm>=40&&bpm<=240;
@@ -78,31 +79,38 @@ function Calculator({t}:{t:UiStrings}){
    }
  }
  return <div data-capability="tap-tempo-bpm" data-operation="tap-tempo-bpm" data-tool="tap-tempo-bpm" data-state={valid?'result':error?'error':'idle'} data-error={error||undefined}>
- <ToolFrame id="tap-tempo" label={t.tapToolTitle} input={<div className="ss-stack">
+ <ToolFrame id="tool" label={t.tapToolTitle} input={<div className="ss-stack">
    <button ref={pad} className="ss-action ss-secondary" style={{touchAction:'manipulation',fontSize:'var(--step-2)',paddingBlock:'var(--space-xl)'}} onClick={tap}>{t.tapPad}</button>
-   <p>{t.tapPadHint}</p>
-   <label className="ss-stack">{t.tapIntervals}<input className="ss-field-control" type="text" inputMode="decimal" data-tool-input="tapintervalsms" value={intervals} placeholder="500, 500, 500, 500" onChange={e=>measure(e.target.value)}/></label>
-   <small>{t.tapIntervalsHint}</small>
-   <button className="ss-action ss-secondary" data-tool-action="run" onClick={()=>measure(intervals)}>{t.calculateBpm}</button>
    <div className="ss-repel"><span role="status">{count?count+(count===1?' '+t.tapOne:t.taps)+(value?' · '+value+' BPM':''):t.readyToTap}</span><button className="ss-action ss-secondary" onClick={()=>{edit('');setIntervals('');pad.current?.focus()}}>{t.reset}</button></div>
- </div>} result={<div className="ss-stack">
+   <details className="ss-stack" data-tool-action="more-options" open={more} onToggle={e=>setMore(e.currentTarget.open)}>
+     <summary className="ss-action ss-secondary">{t.moreOptions}</summary>
+     <label className="ss-stack">{t.tapIntervals}<input className="ss-field-control" type="text" inputMode="decimal" data-tool-input="tapintervalsms" value={intervals} placeholder="500, 500, 500, 500" onChange={e=>measure(e.target.value)}/></label>
+     <small>{t.tapIntervalsHint}</small>
+     <button className="ss-action ss-secondary" data-tool-action="run" onClick={()=>measure(intervals)}>{t.calculateBpm}</button>
+     <label className="ss-stack">{t.manualBpm}<input className="ss-field-control" type="number" inputMode="numeric" data-tool-input="manualbpm" min={40} max={240} step={1} value={value} placeholder="—" onChange={e=>edit(e.target.value)} aria-invalid={!!value&&!valid}/></label>
+     {value&&!valid&&<p role="alert">{t.tapEditorRange}</p>}
+     <button className="ss-action ss-secondary" disabled={!Number.isInteger(bpm)||bpm<=0||Math.round(bpm*0.5)<1||!Number.isFinite(bpm*0.5)} onClick={()=>edit(String(Math.round(bpm*0.5)))}>{t.half}</button>
+     <button className="ss-action ss-secondary" disabled={!Number.isInteger(bpm)||bpm<=0||Math.round(bpm*2)<1||!Number.isFinite(bpm*2)} onClick={()=>edit(String(Math.round(bpm*2)))}>{t.double}</button>
+     <div className="ss-cluster"><button className="ss-action ss-secondary" disabled={!valid} aria-pressed={playing} onClick={play}>{playing?t.stopBeat:t.playBeat}</button>{valid&&<button className="ss-action ss-primary" onClick={()=>{stop();location.assign('/?bpm='+bpm)}}>{t.useBpmInEditor.replace('{bpm}',String(bpm))}</button>}</div>
+     {!valid&&<p className="ss-hint">{t.useTempoInEditor}</p>}
+     {error&&<p role="alert">{word(error)}</p>}
+   </details>
+</div>} result={<div className="ss-stack">
    {valid&&<div data-tool-output="bpm" role="status" className="hb-tap-result">{bpm} BPM</div>}
    {Number.isInteger(bpm)&&bpm>0&&<p className="hb-tap-alt" data-tool-output="tempo-equivalents">{t.halfTime} {Math.round(bpm/2)} BPM · {t.doubleTime} {Math.round(bpm*2)} BPM</p>}
-   <label className="ss-stack">{t.manualBpm}<input className="ss-field-control" style={{fontSize:'var(--step-3)',fontWeight:700}} type="number" inputMode="numeric" data-tool-input="manualbpm" min={40} max={240} step={1} value={value} placeholder="—" onChange={e=>edit(e.target.value)} aria-invalid={!!value&&!valid}/></label>
-   {value&&!valid&&<p role="alert">{t.tapEditorRange}</p>}
-   <div className="ss-cluster">{[0.5,2].map(scale=><button className="ss-action ss-secondary" key={scale} disabled={!Number.isInteger(bpm)||bpm<=0||Math.round(bpm*scale)<1||!Number.isFinite(bpm*scale)} onClick={()=>edit(String(Math.round(bpm*scale)))}>{scale===2?t.double:t.half}</button>)}
-   <button className="ss-action ss-secondary" disabled={!valid} aria-pressed={playing} onClick={play}>{playing?t.stopBeat:t.playBeat}</button></div>
-   {error&&<p role="alert">{word(error)}</p>}
-   <button className="ss-action ss-primary" disabled={!valid} onClick={()=>{if(valid){stop();location.assign('/?bpm='+bpm)}}}>{valid?t.useBpmInEditor.replace('{bpm}',String(bpm)):t.useTempoInEditor}</button>
-   <p>{t.tapCarryNote}</p>
  </div>}/></div>;
 }
 
 export default function Music({config,content}:{config:any;content:any}){
+ const t=uiStringsFor(config.language);
  return <><SiteHeader config={config} currentPath="/headbop-maker-with-music/"/><main id="main" className="ss-main hb-doc">
- <Section level={1} title={content.h1} lead={content.heroText}><Calculator t={uiStringsFor(config.language)}/></Section>
+ <Section level={1} title={content.h1}><Calculator t={t}/></Section>
  <ContentSections sections={content.sections}/>
- <Section title="How to sync the nod to your song" data-draft>
+ <Section id="tap-timing" title="How tap tempo works">
+   <p>{t.tapPadHint}</p>
+   <p>{t.tapCarryNote}</p>
+ </Section>
+ <Section id="sync-nod" title="How to sync the nod to your song" data-draft>
  <ol className="ss-stack">
  <li><strong>Find a steady section.</strong> Count four beats out loud and tap through two bars. A pause over three seconds starts a new count.</li>
  <li><strong>Check the speed.</strong> Start Play beat on a strong beat. If the clicks drift ahead, lower the BPM by typing in Tempo. If they lag, raise it. Use Half if you tapped twice per beat or Double if you skipped every other beat.</li>
@@ -110,8 +118,5 @@ export default function Music({config,content}:{config:any;content:any}){
  <li><strong>Play preview.</strong> If every dip is early by the same amount, move First beat later. If the gap grows, check Original tempo (BPM) against the track. Keep Tempo and Original tempo equal to preserve pitch.</li>
  </ol>
  </Section>
- <Section title="Example: 120 BPM after a short intro">
- <p>Five taps across two seconds give four intervals of 500 ms. Divide 60,000 by 500 to get 120 BPM. If the kick starts at 1.25 seconds, set both time fields to 1.25. Listen for the next two dips at 1.75 and 2.25 seconds in the song.</p>
- <div className="ss-cluster"><a href="/headbop-templates/">Browse animated templates</a><a href="/">Choose a photo in Headbop Maker</a></div>
- </Section></main><SiteFooter config={config}/></>
+ <Closing title={content.closingTitle} line={t.closingLine} action={<a href="#tool">{t.tapOne}</a>}/></main><SiteFooter config={config}/></>
 }
