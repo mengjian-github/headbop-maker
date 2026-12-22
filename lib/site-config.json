@@ -349,6 +349,62 @@
       "copyContractRef": "copy:485ad082747a55e1ac1b8ef02b815ec1a86518f659a2f4d27a1796b5e0ca5f76",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Headbop Maker Pricing: Free and $1.99 HD Export",
+      "description": "Headbop Maker pricing: the Free plan at $0 and HD Export, a one-time $1.99 payment for a 1080p watermark-free export of this video. No subscription, no credit balance.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "native",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "compare_plans",
+        "navigate_checkout"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Headbop Maker Refund Policy",
+      "description": "Headbop Maker refund policy: request a refund within 14 days of the one-time $1.99 HD Export payment and we return it in full.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "native",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
     }
   ],
   "nav": [
@@ -359,6 +415,10 @@
     {
       "label": "Drawing Animation",
       "href": "/headbop-drawing-animation/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [
@@ -1719,6 +1779,10 @@
         {
           "label": "Privacy",
           "href": "/privacy/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
         }
       ]
     }

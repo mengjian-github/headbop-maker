@@ -1,0 +1,58 @@
+{
+  "pageType": "doc",
+  "title": "Refunds — Headbop Maker",
+  "description": "Headbop Maker refund policy: how to request a refund for the $1.99 one-time HD Export, within 14 days of payment.",
+  "seoTitle": "Refund policy",
+  "primaryKeyword": "headbop maker refund policy",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "The short version",
+      "body": "If the HD Export did not deliver what you paid for, ask for a refund within 14 days of payment and we return the $1.99 in full. The free plan never needs a refund because it is never charged.",
+      "items": [
+        "One-time payment: HD Export costs $1.99 once for one video. Nothing renews and nothing is charged again.",
+        "Refund window: 14 days from the payment date.",
+        "How: email support with the email address used at checkout and your order reference.",
+        "Processing: approved refunds are returned to the original payment method, usually within 5 to 10 business days."
+      ]
+    },
+    {
+      "id": "eligible",
+      "title": "What is refundable",
+      "body": "A refund covers the $1.99 HD Export payment.",
+      "items": [
+        "The video file could not be produced after payment, and we could not fix it.",
+        "The payment was made by mistake or charged twice.",
+        "You changed your mind within 14 days of payment."
+      ]
+    },
+    {
+      "id": "not-eligible",
+      "title": "What is not refundable",
+      "items": [
+        "Payments older than 14 days.",
+        "The free plan — it is never charged, so there is nothing to refund.",
+        "Time spent after a successful export, when the file was delivered as described."
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How to request a refund",
+      "steps": [
+        { "title": "Email support", "text": "Use the contact form on this site, or reply to your receipt email." },
+        { "title": "Include your order reference", "text": "It is in the receipt from the payment provider, along with the email address used at checkout." },
+        { "title": "We confirm and refund", "text": "We reply within 2 business days and return the $1.99 to the original payment method." }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancellation",
+      "body": "There is nothing to cancel: HD Export is a one-time $1.99 payment with no subscription and no renewal, so no recurring charge can start. If you ever see an unexpected charge, contact us and we will sort it out."
+    },
+    {
+      "id": "contact",
+      "title": "Questions",
+      "body": "Anything unclear about a payment or a refund? Reach us on the contact page and include your order reference."
+    }
+  ]
+}

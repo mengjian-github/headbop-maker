@@ -1,0 +1,103 @@
+{
+  "pageType": "pricing",
+  "title": "Pricing — Free plan and one-time HD Export ($1.99) | Headbop Maker",
+  "description": "Headbop Maker pricing: Free at $0 and HD Export, a one-time $1.99 payment. Full spec, entitlements, comparison table, refund policy, and checkout terms.",
+  "seoTitle": "Pricing: Free and the one-time $1.99 HD Export",
+  "keyword": "pricing",
+  "primaryKeyword": "headbop maker pricing",
+  "sections": [],
+  "hero": {
+    "title": "Pricing",
+    "lead": "One free plan and one one-time payment. No monthly plan, no annual plan, no credit balance, no subscription — you pay $1.99 once for this one video."
+  },
+  "billing": {
+    "toggle": false
+  },
+  "tiers": [
+    {
+      "id": "free",
+      "name": "Free",
+      "eyebrow": "The local, anonymous plan",
+      "priceUsd": 0,
+      "price": "$0",
+      "priceNote": "No account, no card, no charge",
+      "summary": "Unlimited local preview and one basic export a day, straight from your browser.",
+      "highlights": [
+        "Unlimited preview: frame the head, set the tempo and the bounce, and play it back with the built-in beat or your own song — no sign-in, and your image never leaves your device.",
+        "One basic video a day: 480p, up to 5 seconds, with a small Headbop Maker watermark in the corner and the built-in beat on it.",
+        "Three starter presets, plus the tap-tempo tool.",
+        "The allowance resets every day, recorded locally in your browser."
+      ],
+      "checkout": false,
+      "popular": false,
+      "cta": null
+    },
+    {
+      "id": "hd-export",
+      "name": "HD Export",
+      "eyebrow": "A one-time payment for this video",
+      "priceUsd": 1.99,
+      "price": "$1.99",
+      "priceNote": "One-time payment · no renewal, no subscription",
+      "summary": "Your video in full 1080p, no watermark, up to 30 seconds, with your own song on it.",
+      "highlights": [
+        "1080p with no watermark, up to 30 seconds, with your own song on it.",
+        "All 10 presets unlocked for this video.",
+        "Download it again whenever you need while this project stays open.",
+        "Billed once for this one video; checkout does not create a subscription."
+      ],
+      "checkout": true,
+      "popular": true,
+      "cta": "Get the HD export — $1.99"
+    }
+  ],
+  "comparison": {
+    "title": "What each plan gives you",
+    "head": ["", "Free", "HD Export"],
+    "rows": [
+      ["Price", "$0", "$1.99 one-time"],
+      ["Preview", "Unlimited, in your browser", "Unlimited, in your browser"],
+      ["Daily basic export", "1 a day", "As many as you need for this video"],
+      ["Export height", "480p", "1080p"],
+      ["Length", "Up to 5 seconds", "Up to 30 seconds"],
+      ["Watermark", "Small Headbop Maker mark in the corner", "None"],
+      ["Sound", "Built-in beat only", "Your own song"],
+      ["Presets", "3 starters, plus tap-tempo", "All 10"],
+      ["Renewal", "—", "None. Pay once."]
+    ]
+  },
+  "cta": {
+    "title": "Keep it free, or take the HD export",
+    "body": "Preview and the daily basic export stay free with no account. When this video is ready to post, $1.99 unlocks 1080p, 30 seconds, no watermark and your own song for this project.",
+    "actions": [
+      { "label": "Try the editor", "href": "/", "kind": "secondary" },
+      { "label": "Get the HD export — $1.99", "href": "/#headbop-editor", "kind": "primary" }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Is there a subscription?",
+      "a": "No. The only paid plan is HD Export at $1.99 as a one-time payment. There is no monthly plan, no annual plan, no credit balance and nothing renews or charges you again."
+    },
+    {
+      "q": "What is the free plan?",
+      "a": "Free gives you unlimited preview in your browser with no sign-in, three starter presets and the tap-tempo tool, plus one basic export a day: 480p, up to 5 seconds, with a small watermark and the built-in beat. The allowance is stored in your browser and resets every day."
+    },
+    {
+      "q": "What does the $1.99 HD Export unlock?",
+      "a": "This video in full 1080p with no watermark, up to 30 seconds long, with your own song on it and all 10 presets unlocked. You can download it again whenever you need while this project stays open."
+    },
+    {
+      "q": "Do I need an account to start?",
+      "a": "No. Preview runs locally and stays anonymous — your photo never leaves your device. HD Export is bought at checkout and stays tied to this project."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. Email support within 14 days of payment with your order reference and we refund the $1.99 in full. The full policy is on the refunds page."
+    }
+  ],
+  "legal": {
+    "refundHref": "/refund/",
+    "refundLabel": "Refund policy"
+  }
+}
