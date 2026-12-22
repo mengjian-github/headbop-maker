@@ -100,7 +100,7 @@
   "faq": [
     {
       "question": "Is Headbop Maker really free?",
-      "answer": "Yes. Preview runs unlimited with no account and no payment step, and the basic export a day is free: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. Nothing on the page asks for a card or a subscription. The one-time HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song."
+      "answer": "Yes. Preview runs with no account and no payment step, and the basic export a day is free: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat — one export a day, and the allowance resets every day. Nothing on the page asks for a card or a subscription. The one-time HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song."
     },
     {
       "question": "Which browsers can I use?",
@@ -176,7 +176,7 @@
             "name": "Is Headbop Maker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Preview runs unlimited with no account and no payment step, and the basic export a day is free: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. Nothing on the page asks for a card or a subscription. The one-time HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song."
+              "text": "Yes. Preview runs with no account and no payment step, and the basic export a day is free: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat — one export a day, and the allowance resets every day. Nothing on the page asks for a card or a subscription. The one-time HD Export at $1.99 lifts it to 1080p, up to 30 seconds, no watermark and your own song."
             }
           },
           {

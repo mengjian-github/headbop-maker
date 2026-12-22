@@ -234,7 +234,10 @@ export async function pay(request, env) {
   if (route === "webhook") {
     if (!post) return json({ error: "method_not_allowed" }, 405);
     const raw = await request.text();
-    if (!setup.webhookSecret) return json({ error: "webhook_not_configured" }, 503);
+    // The signature check comes first, whatever the setup: a mismatch is a
+    // refusal (400), never a server failure, so the provider stops retrying
+    // an event that was signed with the wrong secret. With no secret on the
+    // Worker nothing can match, so every delivery is refused the same way.
     if (!(await verifyStripeSignature(raw, request.headers.get("stripe-signature"), setup.webhookSecret))) return json({ error: "invalid_signature" }, 400);
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); }
