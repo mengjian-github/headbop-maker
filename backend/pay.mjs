@@ -28,6 +28,40 @@ const ORDER = /^ord_[0-9a-f]{32}$/;
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }
+/**
+ * A browser that followed a link here (click, address bar) is never handed a raw
+ * JSON error: it gets a small page of the site's own in plain words, with the way
+ * back. A fetch call (the checkout button's own) stays on the JSON answer — this
+ * only fires on a real navigation request.
+ */
+function htmlPage(title, message, backHref = "/pricing/") {
+  const safe = String(backHref);
+  const esc = (text) => String(text)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const body = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>${esc(title)}</title>
+<style>body{margin:0;background:#1D2129;color:#ECEEF2;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:36rem;margin:0 auto;padding:3rem 1.25rem}h1{font-size:1.5rem;line-height:1.3;margin:0 0 .75rem}
+p{margin:0 0 1.25rem;color:#C7CCD4}a{display:inline-block;padding:.7rem 1.1rem;border-radius:8px;background:#C81E3C;color:#fff;
+font-weight:600;text-decoration:none}a:hover{background:#a8182f}</style></head>
+<body><main><h1>${esc(title)}</h1><p>${esc(message)}</p><a href="${esc(safe)}">${safe === "/pricing/" ? "Back to pricing" : "Back to the site"}</a></main></body></html>`;
+  return new Response(body, { status: 200, headers: {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Robots-Tag": "noindex, nofollow",
+    "X-Content-Type-Options": "nosniff",
+  } });
+}
+/** Is this a browser opening an address by hand or by a click, not the page's own fetch? */
+function browserNavigation(request) {
+  const mode = request.headers.get("sec-fetch-mode") || "";
+  const accept = request.headers.get("accept") || "";
+  return mode === "navigate" || (mode === "" && accept.includes("text/html"));
+}
+/** The one message the site gives a visitor who lands on a checkout address that is not open yet. */
+const CHECKOUT_CLOSED = "Checkout is not open yet: the payment keys are not bound and sales are paused, so no payment can be taken. The free plan keeps working — preview and your basic export stay as they are. When sales open, this buy button works straight away.";
 function redirect(location, status = 303) {
   return new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 }
@@ -61,7 +95,7 @@ export function paymentSetup(env) {
   const salesOpen = String(env.PUBLIC_SALES ?? "true").toLowerCase() !== "false";
   // Production sells only with a live key, the live price and a live webhook secret.
   const ready = salesOpen && keysBound && (production ? mode === "live" && Boolean(webhookSecret) : mode === "test");
-  return { production, key, price, product, webhookSecret, keysBound, mode, ready, project: env.SHIPSITE_PROJECT_ID || "" };
+  return { production, key, price, product, webhookSecret, keysBound, mode, ready, amount: AMOUNT, project: env.SHIPSITE_PROJECT_ID || "" };
 }
 
 async function stripe(setup, path, init = {}) {
@@ -147,12 +181,24 @@ export async function pay(request, env) {
   const setup = paymentSetup(env);
   const db = env.DB;
   const post = request.method === "POST";
+  // A visitor who opens a checkout address by clicking it gets a page of this
+  // site in plain words, never a raw JSON error (see htmlPage above). The
+  // page's own fetch calls carry neither Sec-Fetch-Mode: navigate nor an
+  // HTML Accept header, so they keep the JSON answer below.
+  const opened = browserNavigation(request);
 
   if (route === "status") {
+    // One tier today (TIER); plan_ready per tier is what the page's buy
+    // control reads to decide whether the checkout link may be offered —
+    // exactly the condition under which the checkout route below opens a
+    // session (keys bound, sales open, mode set, amount present).
+    const planReady = Boolean(setup.ready && setup.key && setup.amount);
     return json({
       keysBound: setup.keysBound,
       mode: setup.mode,
       ready: setup.ready,
+      plan_ready: planReady,
+      tiers: { [TIER]: { planReady: planReady } },
       project: setup.project,
       products: setup.product ? [setup.product] : [],
       tier: TIER,
@@ -165,9 +211,16 @@ export async function pay(request, env) {
   }
 
   if (route === "checkout") {
-    if (!post) return json({ error: "method_not_allowed" }, 405);
+    // A visitor who opens this address by clicking gets a page of this site in
+    // plain words, never a raw JSON error; the button's own fetch carries
+    // neither Sec-Fetch-Mode: navigate nor an HTML Accept, so it keeps JSON.
+    if (!post) return opened
+      ? htmlPage("Checkout is not open yet", CHECKOUT_CLOSED)
+      : json({ error: "method_not_allowed" }, 405);
     if (!sameOrigin(request, url)) return json({ error: "origin_rejected" }, 403);
-    if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
+    if (!setup.ready) return opened
+      ? htmlPage("Checkout is not open yet", CHECKOUT_CLOSED)
+      : json({ error: "payments_not_configured" }, 503);
     const session = await readSession(request, env, url);
     if (!session) {
       return json({ error: "sign_in_required", sign_in: `/api/auth/google/start?returnTo=${encodeURIComponent("/?hb_buy=1")}` }, 401);

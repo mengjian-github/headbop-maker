@@ -5,6 +5,7 @@
 // own copy; PlanCard/Plans/Faq are the site's shared layout kit.
 import type { PageContent } from "../../lib/content";
 import { Faq, PlanCard, Plans, Section } from "../Layout";
+import CheckoutLink from "./CheckoutLink";
 
 /** The stage band the site's head pages open with (hb-stage), same as the home's first screen. */
 function StageHero({ title, lead }: { title: string; lead?: string }) {
@@ -63,14 +64,9 @@ export default function PricingPage({ content }: { content: PageContent }) {
                   featured={tier.popular === true}
                   action={
                     paid ? (
-                      <a
-                        className="ss-btn ss-btn-primary ss-btn-lg"
-                        href={`/api/pay/checkout?plan=${planId}`}
-                        data-shipsite-checkout
-                        data-product={planId}
-                      >
+                      <CheckoutLink href={`/api/pay/checkout?plan=${planId}`} planId={planId}>
                         {tier.cta || "Get the plan"}
-                      </a>
+                      </CheckoutLink>
                     ) : null
                   }
                 >

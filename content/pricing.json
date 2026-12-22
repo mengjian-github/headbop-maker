@@ -22,9 +22,9 @@
       "priceUsd": 0,
       "price": "$0",
       "priceNote": "No account, no card, no charge",
-      "summary": "Unlimited local preview and one basic export a day, straight from your browser.",
+      "summary": "Preview as often as you like in your browser, plus one basic export a day, straight from your browser.",
       "highlights": [
-        "Unlimited preview: frame the head, set the tempo and the bounce, and play it back with the built-in beat or your own song — no sign-in, and your image never leaves your device.",
+        "Preview as often as you like: frame the head, set the tempo and the bounce, and play it back with the built-in beat or your own song — no sign-in, and your image never leaves your device.",
         "One basic video a day: 480p, up to 5 seconds, with a small Headbop Maker watermark in the corner and the built-in beat on it.",
         "Three starter presets, plus the tap-tempo tool.",
         "The allowance resets every day, recorded locally in your browser."
@@ -57,7 +57,7 @@
     "head": ["", "Free", "HD Export"],
     "rows": [
       ["Price", "$0", "$1.99 one-time"],
-      ["Preview", "Unlimited, in your browser", "Unlimited, in your browser"],
+      ["Preview", "As often as you like, in your browser", "As often as you like, in your browser"],
       ["Daily basic export", "1 a day", "As many as you need for this video"],
       ["Export height", "480p", "1080p"],
       ["Length", "Up to 5 seconds", "Up to 30 seconds"],
@@ -82,7 +82,7 @@
     },
     {
       "q": "What is the free plan?",
-      "a": "Free gives you unlimited preview in your browser with no sign-in, three starter presets and the tap-tempo tool, plus one basic export a day: 480p, up to 5 seconds, with a small watermark and the built-in beat. The allowance is stored in your browser and resets every day. Preview itself has no cap — the daily limit is on exports."
+      "a": "Free gives you as much preview as you like in your browser with no sign-in, three starter presets and the tap-tempo tool, plus one basic export a day: 480p, up to 5 seconds, with a small watermark and the built-in beat. The allowance is stored in your browser and resets every day. The daily limit is on exports — preview has none."
     },
     {
       "q": "What does the $1.99 HD Export unlock?",
