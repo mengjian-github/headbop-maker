@@ -2,7 +2,8 @@
   "title": "Headbop Maker with Music: Tap Tempo & BPM Calculator",
   "description": "Tap along with your song to measure its BPM, check it against a played beat, then hand the tempo straight to the headbop editor. Runs in your browser, no upload.",
   "h1": "Headbop Maker with music: tap tempo and BPM calculator",
-  "heroText": "The headbop needs to nod at your song's speed, and a wrong guess in BPM shows instantly. This page measures the tempo for you: tap a key along with the music, hear the measured speed played back as a beat, and send it to the editor. It runs in your browser, and your audio file never leaves your device.",
+  "heroText": "",
+  "closingTitle": "Tap the beat",
   "ctas": [
     {
       "label": "Open the tap tempo",
@@ -17,7 +18,7 @@
   ],
   "sections": [
     {
-      "id": "how-tap-tempo",
+      "id": "tap-timing",
       "title": "How tap tempo works",
       "body": "You tap, the page averages your taps into a tempo.",
       "steps": [
