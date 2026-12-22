@@ -1,0 +1,105 @@
+{
+  "title": "Google Headbop: Make a Head-Bop Animation Without Google AI Mode",
+  "description": "Google headbop requests explained: a copyable English prompt, what to do when you get a static image or code back, and a free browser editor that turns one photo into a 9:16 head-bop video. Not affiliated with Google.",
+  "h1": "Google Headbop, without Google AI Mode",
+  "heroText": "People ask an AI for a \"Google headbop\" and get back a still picture or a block of code. This page explains what those requests are actually asking for, hands you a prompt you can copy as-is, tells you what to do with the result you received, and gives you a browser editor that makes the animation from your own photo.",
+  "ctas": [
+    { "label": "Open the editor", "href": "/", "primary": true },
+    { "label": "See the full tutorial", "href": "/how-to-make-a-headbop-animation/" }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a Google headbop request is asking for",
+      "body": "A \"headbop\" is a character whose head nods on a beat while everything else stays still. The phrase circulates because a popular AI image tool redraws a character in a flat cartoon style, and people screen-record the result with a song over it. When someone writes \"google headbop\" or \"google ai headbop\", they are not asking for a Google product — they are asking for that look: one character, a clean flat style, and a head that moves on the rhythm.",
+      "items": [
+        { "title": "One character, head only", "body": "The motion belongs to the head. Shoulders, background and props hold still, so the nod reads as the whole joke." },
+        { "title": "A flat, clean style", "body": "Thick outlines, few gradients, one or two colours. That style is what makes the nod legible at phone size." },
+        { "title": "Motion on a beat", "body": "The head drops and lifts in time with the music. A nod at the wrong speed reads as a glitch instead of a dance." },
+        { "title": "A short vertical clip", "body": "The result is meant to be posted, so it is shot tall — 9:16 — and kept to a few seconds." }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "A copyable English prompt",
+      "body": "If you are generating the character itself, this prompt describes exactly the headbop brief above. Copy it as it stands and swap only the subject in the last line.",
+      "items": [
+        { "title": "The prompt", "body": "Flat vector-style cartoon character portrait, thick clean outlines, simple two-tone shading, plain solid background, head centred and fully visible with clear space around it, cheerful expression, eyes open, facing the camera. Character design sheet, front view, no text, no watermark, no logo, no extra limbs. Subject: a grey tabby cat wearing headphones." },
+        { "title": "Why it works", "body": "The centred head and the clear space around it give the editor a head it can frame without clipping. Naming the background as plain stops the style from bleeding into the motion. Removing text, watermarks and logos keeps the frame clean when it is cropped to 9:16." },
+        { "title": "What to change", "body": "Change only the subject on the last line — a person, a pet, an original drawing you already own. Keep every other sentence; those are what make the result usable rather than merely attractive." }
+      ]
+    },
+    {
+      "id": "static-image",
+      "title": "When you receive a static image",
+      "body": "An image model returns a picture, never a moving file. That is not a failure — the picture is the raw material. The animation is a separate step, and it needs a head it can track.",
+      "items": [
+        { "title": "Check the head is whole", "body": "The head must be fully inside the frame, uncut at the top, with a little space on each side. A cropped chin or a hat running off the edge gives the editor nothing reliable to move." },
+        { "title": "Check nothing overlaps it", "body": "Hands, microphones and other characters in front of the face confuse the framing. Regenerate with the subject alone if the face is blocked." },
+        { "title": "Check the style survived", "body": "Flat outlines and a plain background nod better than a photorealistic, busy one, because the head reads as one clean shape." },
+        { "title": "Then animate it", "body": "Take the image into the editor below, frame the head, set the tempo and export. The whole loop runs in your browser; the file never leaves your device." }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "When you receive code instead of a video",
+      "body": "A chat model may answer a motion request with SVG, CSS, HTML or a canvas snippet. That code draws a head that moves — but it is not a video, and it will not post to a feed. Read it as a description of the motion, not as the deliverable.",
+      "items": [
+        { "title": "It is not an export", "body": "SVG and CSS are for a web page. This editor exports video — see the formats section below — so a snippet you cannot upload is a sketch, not the finished clip." },
+        { "title": "What the snippet is good for", "body": "It is a precise way to describe timing: how far the head travels, how long each nod lasts, how it eases back. Take those numbers and set them as the tempo and intensity in the editor." },
+        { "title": "What to do with it", "body": "Do not try to render it to a video yourself. Open the editor, load your own photo or drawing, and dial the same motion in with the controls — that gives you a real file with sound." },
+        { "title": "If it will not open at all", "body": "A snippet with no subject image only moves an empty shape. The animation needs a picture underneath it. Supply your own image first, then apply the motion." }
+      ]
+    },
+    {
+      "id": "editor",
+      "title": "Make it in the browser instead",
+      "body": "Headbop Maker does the whole thing locally: you give it one photo, pet picture or drawing, frame the head, pick a tempo, and export a vertical clip with sound. No account, no upload, no watermark on the paid tier and a small one on the free one.",
+      "items": [
+        { "title": "1. Open the editor", "body": "Use the button above. It runs in this tab — nothing to install, and your image is processed on your own device." },
+        { "title": "2. Drop in your picture", "body": "One photo, a pet picture, or the character you generated from the prompt above. A sample drawing is there if you want to see the motion first." },
+        { "title": "3. Frame the head", "body": "Drag the amber box over the head and set the pivot. The four corner handles size it; the head must sit inside the box." },
+        { "title": "4. Set the beat and export", "body": "Pick a tempo and intensity, preview the nod, then export the vertical file. The result is what you download." }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "What this editor actually exports",
+      "body": "Stating this precisely matters more than sounding capable. Here is the real list, and the equally real list of what is not offered.",
+      "items": [
+        { "title": "MP4 or WebM, vertical 9:16, with sound", "body": "Those are the export formats. The clip carries the beat audio you chose, and it fits short-form feeds at their native tall size." },
+        { "title": "Free tier", "body": "Local, anonymous preview with no account. Basic export is 480p, five seconds, with a small brand watermark, once a day." },
+        { "title": "Paid one-time HD export", "body": "1080p, up to 30 seconds, no watermark, your own music, every template, re-downloadable. One payment, no subscription." },
+        { "title": "Not offered: vector or SVG export", "body": "This editor does not produce SVG or any other vector file, and it does not produce an animated GIF. It makes video." },
+        { "title": "Not affiliated with Google", "body": "This is an independent site. It is not made by, endorsed by, or connected to Google, and it does not use Google AI Mode." }
+      ]
+    },
+    {
+      "id": "honesty",
+      "title": "How this page stays honest",
+      "body": "Everything above describes what this editor does today: the export formats, the free and paid tiers, and the local-only handling of your image. No vector export is claimed because none exists, and no Google relationship is claimed because there is none. This page is reviewed when the editor changes; the last-updated date below tells you how current it is."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this made by Google?",
+      "answer": "No. Headbop Maker is an independent site with no affiliation to Google, and it does not use Google AI Mode. \"Google headbop\" is the phrase people search with, not a product name."
+    },
+    {
+      "question": "Can I export a vector or SVG file?",
+      "answer": "No. The editor exports video only — MP4 or WebM, vertical 9:16, with sound. There is no SVG, vector or animated-GIF export."
+    },
+    {
+      "question": "Do I need an account or a paid plan?",
+      "answer": "No. The editor runs locally and anonymously, and preview and the basic export are free. A one-time HD export purchase exists for 1080p files without the watermark; there is no subscription."
+    },
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. The image is processed in your browser. Only an order record and a verified email exist on the server if you buy the HD export, and the file itself never uploads."
+    },
+    {
+      "question": "How is this different from the tutorial?",
+      "answer": "The tutorial is a full walkthrough of making a headbop from one photo, including the four-head layout and beat alignment. This page starts from the search phrase and the result you were handed — a prompt, a static image, or a block of code — and points you at the editor."
+    }
+  ]
+}
