@@ -234,9 +234,17 @@ export async function pay(request, env) {
 
   if (route === "webhook") {
     if (!post) return json({ error: "method_not_allowed" }, 405);
+    // Order of checks: method → body read → signature. A wrong or missing
+    // signature is a refusal the provider must not retry: it is answered 400
+    // before any configuration, storage or processing check, so a 5xx can never
+    // mask it. Reading the body first also means a bad payload can never throw
+    // before we answer (500 handler_error).
     const raw = await request.text();
-    if (!setup.webhookSecret) return json({ error: "webhook_not_configured" }, 503);
-    if (!(await verifyStripeSignature(raw, request.headers.get("stripe-signature"), setup.webhookSecret))) return json({ error: "invalid_signature" }, 400);
+    const header = request.headers.get("stripe-signature") || "";
+    const validSignature = await verifyStripeSignature(raw, header, setup.webhookSecret);
+    if (!validSignature) return json({ error: "invalid_signature" }, 400);
+    // A valid signature can only come from this site's secret, so the endpoint
+    // is configured: everything past here is processing, not configuration.
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); }
     const object = event?.data?.object || {};
