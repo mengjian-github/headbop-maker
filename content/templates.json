@@ -198,72 +198,72 @@
     },
     {
       "id": "preset-chooser",
-      "title": "10 款预设怎么选：先看这张对照表",
-      "body": "站内全部 10 款 headbop presets 都在下面这张对照表里：节奏决定点头的快慢，强度决定幅度，头数决定一张图里放几个头框。先按画面对着「最适合」一列挑，再点「打开」直接带着这组参数进编辑器。",
+      "title": "How to choose among the 10 presets: start with this comparison table",
+      "body": "All 10 headbop presets on the site are in the table below: tempo sets how fast the nod goes, intensity sets how far it travels, and heads sets how many head regions fit in one image. Pick against the \"Best for\" column first, then hit \"Open\" to carry that parameter set straight into the editor.",
       "table": {
-        "caption": "10 款 headbop animation templates 对照表：节奏、强度、头数与最适合的画面",
-        "columns": ["预设", "头数", "节奏", "强度", "最适合", "打开"],
+        "caption": "All 10 headbop animation templates: tempo, intensity, heads and the shots they fit best",
+        "columns": ["Preset", "Heads", "Tempo", "Intensity", "Best for", "Open"],
         "rows": [
-          { "cells": ["Headphone cat", "1", "120 BPM", "65%", "快节奏流行乐里的单人 reaction", "[打开](/?template=cat-1)"] },
-          { "cells": ["Headphone cat", "4", "120 BPM", "65%", "群像快闪、四人合唱画面", "[打开](/?template=cat-4)"] },
-          { "cells": ["Robot", "1", "100 BPM", "50%", "电子乐、机械感的中速点头", "[打开](/?template=robot-1)"] },
-          { "cells": ["Robot", "4", "100 BPM", "50%", "整齐划一的中速群像", "[打开](/?template=robot-4)"] },
-          { "cells": ["Owl", "1", "80 BPM", "35%", "lofi 慢摇、闭眼听歌的小幅摆动", "[打开](/?template=owl-1)"] },
-          { "cells": ["Owl", "4", "80 BPM", "35%", "安静的四人同框、宠物合照", "[打开](/?template=owl-4)"] },
-          { "cells": ["Fox", "1", "140 BPM", "70%", "梗图爆点、鼓点重拍的大幅甩头", "[打开](/?template=fox-1)"] },
-          { "cells": ["Fox", "4", "140 BPM", "70%", "全场蹦跳的演唱会、派对画面", "[打开](/?template=fox-4)"] },
-          { "cells": ["Panda", "1", "90 BPM", "45%", "普通真人照的通用起点", "[打开](/?template=panda-1)"] },
-          { "cells": ["Panda", "4", "90 BPM", "45%", "家人朋友合照的通用起点", "[打开](/?template=panda-4)"] }
+          { "cells": ["Headphone cat", "1", "120 BPM", "65%", "A solo reaction to fast pop music", "[Open](/?template=cat-1)"] },
+          { "cells": ["Headphone cat", "4", "120 BPM", "65%", "Group quick-cuts and four-part choir shots", "[Open](/?template=cat-4)"] },
+          { "cells": ["Robot", "1", "100 BPM", "50%", "Electronic music and a mechanical mid-speed nod", "[Open](/?template=robot-1)"] },
+          { "cells": ["Robot", "4", "100 BPM", "50%", "A tidy mid-speed group shot in unison", "[Open](/?template=robot-4)"] },
+          { "cells": ["Owl", "1", "80 BPM", "35%", "Lofi slow sway and a small closed-eyes bob", "[Open](/?template=owl-1)"] },
+          { "cells": ["Owl", "4", "80 BPM", "35%", "A quiet four-person frame or a pet group photo", "[Open](/?template=owl-4)"] },
+          { "cells": ["Fox", "1", "140 BPM", "70%", "Meme drops and heavy-drumbeat head whips", "[Open](/?template=fox-1)"] },
+          { "cells": ["Fox", "4", "140 BPM", "70%", "Concert and party frames with everyone jumping", "[Open](/?template=fox-4)"] },
+          { "cells": ["Panda", "1", "90 BPM", "45%", "A general starting point for ordinary photos of people", "[Open](/?template=panda-1)"] },
+          { "cells": ["Panda", "4", "90 BPM", "45%", "A general starting point for family and friend group photos", "[Open](/?template=panda-4)"] }
         ],
         "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "same-image-three",
-      "title": "同一张图换三种预设：动作幅度与适用画面",
-      "body": "同一张单人照分别套上慢、中、快三款 headbop presets，区别只在动作幅度和情绪，头框位置不用重调。",
+      "title": "One photo, three presets: motion range and the shots each fits",
+      "body": "The same solo photo under a slow, mid and fast headbop preset differs only in motion range and mood; the head regions never need re-framing.",
       "table": {
-        "caption": "同一张图换三种预设：幅度与适用画面",
-        "columns": ["预设", "节奏 × 强度", "动作幅度", "适用画面"],
+        "caption": "One photo, three presets: motion range and the shots each fits",
+        "columns": ["Preset", "Tempo × Intensity", "Motion range", "Best for"],
         "rows": [
-          { "cells": ["Owl · 单头", "80 BPM × 35%", "小幅轻摆，像跟着节拍轻轻晃", "lofi、晚安向、安静情绪"] },
-          { "cells": ["Panda · 单头", "90 BPM × 45%", "中等点头，节奏清楚但不夸张", "日常自拍、聊天气氛、通用 reaction"] },
-          { "cells": ["Fox · 单头", "140 BPM × 70%", "大幅甩头，头顶和下巴都进画面运动", "梗图爆点、鼓点掉落、副歌高潮"] }
+          { "cells": ["Owl · single head", "80 BPM × 35%", "A small light sway, like drifting with the beat", "Lofi, wind-down posts and quiet moods"] },
+          { "cells": ["Panda · single head", "90 BPM × 45%", "A clear but unexaggerated mid-speed nod", "Everyday selfies, chat clips and general reactions"] },
+          { "cells": ["Fox · single head", "140 BPM × 70%", "A big head whip that puts the crown and chin into the motion", "Meme drops, drum-beat fall-offs and chorus climaxes"] }
         ],
         "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "photo-type-first",
-      "title": "宠物照片、真人照和梗图分别先试哪款",
-      "body": "照片类型决定第一选择，先试对预设能少改两轮参数。",
+      "title": "Which preset to try first: pets, people photos and memes",
+      "body": "The kind of photo decides the first pick; starting on the right preset saves two rounds of retuning.",
       "items": [
-        { "title": "宠物照片先试 Owl · 四头（80 BPM / 35%）", "body": "动物头部在画面里位置更靠上、轮廓更圆，小幅低强度点头最自然；多只宠物用四个头框错开点头点。先试 [Owl · 四头](/?template=owl-4)。" },
-        { "title": "真人照先试 Panda · 单头（90 BPM / 45%）", "body": "真人经不起大幅度甩头，中速中等强度最像「人真的在点头」。单人照从 [Panda · 单头](/?template=panda-1) 开始，合照换 Panda · 四头。" },
-        { "title": "梗图先试 Fox · 单头（140 BPM / 70%）", "body": "手绘画风扛得住大动作，夸张幅度才出效果。从 [Fox · 单头](/?template=fox-1) 开始，画面里有多张脸就换 Fox · 四头。" }
+        { "title": "Pet photos: try Owl · four heads first (80 BPM / 35%)", "body": "Animal heads sit higher and rounder in the frame, so a small, low-intensity nod is the most natural; for several pets, four head regions stagger the nod points. Start with [Owl · four heads](/?template=owl-4)." },
+        { "title": "Photos of people: try Panda · single head first (90 BPM / 45%)", "body": "Real faces do not survive a big head whip; mid-tempo, mid intensity looks most like a person actually nodding. Start a solo photo from [Panda · single head](/?template=panda-1), and move to Panda · four heads for a group." },
+        { "title": "Memes: try Fox · single head first (140 BPM / 70%)", "body": "Drawn art carries big motion, and only an exaggerated range sells the joke. Start from [Fox · single head](/?template=fox-1); if the frame holds several faces, switch to Fox · four heads." }
       ]
     },
     {
       "id": "tune-or-switch",
-      "title": "只改强度还是换预设：两个可复现调整例子",
-      "body": "进编辑器后只会遇到两个问题：节奏对但幅度不对，或整套感觉不对。两种情况各给一个可复现的改法。",
+      "title": "Tune the intensity, or switch presets: two repeatable fixes",
+      "body": "Inside the editor you meet only two problems: the tempo is right but the motion is wrong, or the whole feel is wrong. Here is a repeatable fix for each.",
       "steps": [
-        { "title": "例一：节奏对了、动作太夸张 → 只改强度", "body": "用 Fox · 单头做真人照时，140 BPM 的节奏是对的，但 70% 强度让真人看起来像在抽动。把强度从 70% 降到 40%，其他不动，动作立刻收敛成正常点头。" },
-        { "title": "例二：改强度救不回来 → 直接换预设", "body": "想要 lofi 慢摇却从 120 BPM 的预设开始，无论怎么把强度降到 30%，点头还是太密。这时不要硬调，换到 Owl · 单头（80 BPM / 35%），一步到位。" }
+        { "title": "Case 1: tempo right, motion too big → change the intensity only", "body": "Running Fox · single head on a photo of a person, the 140 BPM tempo is right but 70% intensity makes the face twitch. Drop the intensity from 70% to 40%, touch nothing else, and the motion settles into a normal nod." },
+        { "title": "Case 2: intensity cannot save it → switch presets", "body": "If you want a lofi sway but started from a 120 BPM preset, no amount of pulling the intensity down to 30% makes the nod sparse enough. Stop tuning and switch to Owl · single head (80 BPM / 35%); that lands it in one move." }
       ]
     },
     {
       "id": "preview-fix",
-      "title": "选好后预览：抖动、裁切和卡点不对怎么改",
-      "body": "选定预设进入编辑器后，预览里最常见的三个毛病各有对应的修法，改完再导出。",
+      "title": "Preview after choosing: fixing jitter, cropping and off-beat timing",
+      "body": "Once you have picked a preset and opened the editor, the three most common preview problems each have a fix; make them, then export.",
       "items": [
-        { "title": "画面抖动", "body": "通常是头框画得太大，把肩膀和背景一起带进了运动区。缩小头框，让它只包住头和一点脖子，再预览。" },
-        { "title": "裁切不对", "body": "导出固定为 9:16 竖屏，画面两侧被切掉时，把头框往画面中上部挪，或换更高更窄的取景，让头保持在 9:16 安全区内。" },
-        { "title": "卡点不准", "body": "点头和音乐重拍错位时，先用页面上的节拍工具量出歌曲真实 BPM，再把预设节奏改成同一个数。换自己上传的音乐也一样：先量速，再对拍。" }
+        { "title": "The frame jitters", "body": "Usually the head region was drawn too large and dragged the shoulders and background into the motion. Shrink it so it covers only the head and a sliver of neck, then preview again." },
+        { "title": "The crop is wrong", "body": "Exports are fixed at 9:16 portrait. If the sides are being cut off, move the head regions toward the upper-middle of the frame or choose a taller, narrower framing so every head stays inside the 9:16 safe area." },
+        { "title": "The nod is off the beat", "body": "When the nod misses the music's downbeats, measure the song's real BPM with the tap-tempo tool on this page, then set the preset's tempo to that number. The same applies to your own uploaded music: measure first, then match the beat." }
       ],
       "links": [
-        { "label": "带着选好的预设进编辑器", "href": "/", "primary": true },
-        { "label": "量歌曲 BPM", "href": "/headbop-maker-with-music/", "primary": false }
+        { "label": "Open the editor with your chosen preset", "href": "/", "primary": true },
+        { "label": "Measure your song's BPM", "href": "/headbop-maker-with-music/", "primary": false }
       ]
     }
   ],
@@ -278,7 +278,7 @@
     },
     {
       "question": "Do templates cost anything?",
-      "answer": "No. Every template is free, like the rest of the tool: no sign-up, no watermark on the export."
+      "answer": "No. Every template is free, like the rest of the tool: no sign-up. The basic export is one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark; the HD export — 1080p, up to 30 seconds, no watermark — is a one-time $1.99 for that video."
     },
     {
       "question": "Can I save my own tuned version as a template?",

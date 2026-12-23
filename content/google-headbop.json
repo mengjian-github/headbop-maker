@@ -54,7 +54,7 @@
     {
       "id": "editor",
       "title": "Make it in the browser instead",
-      "body": "Headbop Maker does the whole thing locally: you give it one photo, pet picture or drawing, frame the head, pick a tempo, and export a vertical clip with sound. No account, no upload, no watermark on the paid tier and a small one on the free one.",
+      "body": "Headbop Maker does the whole thing locally: you give it one photo, pet picture or drawing, frame the head, pick a tempo, and export a vertical clip with sound. No account, no upload: the free basic export is 480p with a small watermark, and the one-time $1.99 HD export is watermark-free 1080p.",
       "items": [
         { "title": "1. Open the editor", "body": "Use the button above. It runs in this tab — nothing to install, and your image is processed on your own device." },
         { "title": "2. Drop in your picture", "body": "One photo, a pet picture, or the character you generated from the prompt above. A sample drawing is there if you want to see the motion first." },

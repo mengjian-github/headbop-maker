@@ -1,6 +1,6 @@
 {
   "title": "Headbop Maker — Head-Bop Video from Your Own Photo",
-  "description": "Turn your photo, pet photo or drawing into a beat-synced head-bop video. Free, no sign-up, no watermark. Runs in your browser; download a 9:16 MP4 or WebM with sound.",
+  "description": "Turn your photo, pet photo or drawing into a beat-synced head-bop video. Free to try in your browser, no sign-up; the basic export is 480p with a small watermark, and a one-time $1.99 HD export is 1080p with no watermark.",
   "brandName": "Headbop Maker",
   "domain": "headbop-maker.net",
   "language": "en",
@@ -102,7 +102,7 @@
       "path": "/headbop-for-tiktok/",
       "contentKey": "guide-tiktok",
       "title": "Headbop for TikTok: Vertical 9:16 Export Guide",
-      "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound, keep the file watermark-free, and upload it as-is. Steps for desktop and mobile.",
+      "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound — the free basic clip or the watermark-free $1.99 HD export — and upload it as-is. Steps for desktop and mobile.",
       "index": true,
       "canonical": "/headbop-for-tiktok/",
       "navLabel": "TikTok guide",
@@ -185,8 +185,8 @@
     {
       "path": "/headbop-meme-maker/",
       "contentKey": "meme",
-      "title": "Headbop Meme Maker: Free Export, No Watermark",
-      "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download a free MP4 with no watermark and no sign-up.",
+      "title": "Headbop Meme Maker: Free to Try, HD Export $1.99",
+      "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download the MP4 — a free basic clip a day, or the one-time $1.99 HD export with no watermark.",
       "index": true,
       "canonical": "/headbop-meme-maker/",
       "navLabel": "Meme maker",
@@ -471,7 +471,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "One photo. One head-bob. Zero upload.",
-      "lede": "Turn a selfie, pet photo, or drawing into a beat-synced vertical video right in your browser — free, no sign-in, no watermark."
+      "lede": "Turn a selfie, pet photo, or drawing into a beat-synced vertical video right in your browser — free to try, no sign-in."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -1124,7 +1124,7 @@
     {
       "id": "headbop-editor",
       "title": "Headbop Maker Editor",
-      "jtbd": "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser.",
+      "jtbd": "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a 9:16 MP4 or WebM with sound in the browser (basic export free, HD export paid).",
       "inputs": [
         {
           "id": "photo",
@@ -1229,7 +1229,7 @@
         }
       ],
       "output": {
-        "label": "Watermark-free 9:16 headbop video (MP4 or WebM with sound)",
+        "label": "9:16 headbop video (MP4 or WebM with sound)",
         "description": "A playable vertical 9:16 video rendered in the browser from the framed head region and chosen tempo/intensity, ready to preview with Play/Pause and download."
       },
       "acceptance": [
@@ -1447,13 +1447,13 @@
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a watermark-free 9:16 MP4 or WebM with sound in the browser.",
+      "Animate the adjustable head region of a local photo or drawing to a built-in beat or local audio at the chosen tempo and intensity, preview it, and download a 9:16 MP4 or WebM with sound in the browser (basic export free, HD export paid).",
       "Measure a song's tempo from the visitor's taps, let them check it against a played beat, and hand that tempo to the editor, in the browser with no upload."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false

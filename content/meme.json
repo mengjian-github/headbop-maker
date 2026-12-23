@@ -1,8 +1,8 @@
 {
-  "title": "Headbop Meme Maker: Free Export, No Watermark",
-  "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download a free MP4 with no watermark and no sign-up.",
-  "h1": "Headbop meme maker: free, no sign-up, no watermark",
-  "heroText": "The headbop meme works because a serious face nods earnestly to a beat. Here you make one from your own photo in the browser: frame the head region, pick a beat, and download the MP4 free. No account, no upload of your photo, no watermark stamped across the finished clip.",
+  "title": "Headbop Meme Maker: Free to Try, HD Export $1.99",
+  "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download the MP4 — a free basic clip a day, or the one-time $1.99 HD export with no watermark.",
+  "h1": "Headbop meme maker: free to try, HD export $1.99",
+  "heroText": "The headbop meme works because a serious face nods earnestly to a beat. Here you make one from your own photo in the browser: frame the head region, pick a beat, and download the MP4. No account, no upload of your photo: the free basic clip is 480p with a small watermark, and the one-time $1.99 HD export is 1080p with none.",
   "ctas": [
     {
       "label": "Make my meme video",
@@ -54,7 +54,7 @@
         },
         {
           "title": "4. Export the MP4",
-          "body": "Download the 9:16 MP4 with sound. Free, watermark-free, ready to post anywhere vertical video goes."
+          "body": "Download the 9:16 MP4 with sound. The basic export is free (480p, small watermark); the one-time $1.99 HD export is 1080p, watermark-free, ready to post anywhere vertical video goes."
         }
       ]
     },
@@ -97,7 +97,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Headbop meme maker: free, no sign-up, no watermark",
+        "name": "Headbop meme maker: free to try, HD export $1.99",
         "publisher": {
           "@type": "Organization",
           "name": "Headbop Maker",
