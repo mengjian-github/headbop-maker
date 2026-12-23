@@ -6,12 +6,20 @@ import { Section, inline } from "@/components/Layout";
  * Pages map over content.<key>.sections in the array's own order.
  */
 type CopyBlock = { title?: string; body?: string; text?: string } | string;
+export type CopyTable = {
+  caption?: string;
+  columns: string[];
+  rows: { cells: string[] }[];
+};
+export type CopyLink = { label: string; href: string; primary?: boolean };
 export type CopySection = {
   id: string;
   title?: string;
   body?: string;
   steps?: CopyBlock[];
   items?: CopyBlock[];
+  table?: CopyTable;
+  links?: CopyLink[];
 };
 
 function Block({ block, index, numbered }: { block: CopyBlock; index: number; numbered: boolean }) {
@@ -53,7 +61,27 @@ export function Blocks({ section, variant }: { section: CopySection; variant?: "
 export function ContentSection({ section, band }: { section: CopySection; band?: boolean }) {
   return (
     <Section id={section.id} title={section.title} lead={section.body} band={band}>
+      {section.table ? (
+        <table>
+          {section.table.caption ? <caption>{inline(section.table.caption)}</caption> : null}
+          <thead>
+            <tr>{section.table.columns.map((column) => <th key={column} scope="col">{inline(column)}</th>)}</tr>
+          </thead>
+          <tbody>
+            {section.table.rows.map((row, r) => (
+              <tr key={r}>{row.cells.map((cell, c) => <td key={c}>{inline(cell)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
       <Blocks section={section} />
+      {section.links?.length ? (
+        <p className="ss-cluster">
+          {section.links.map((link) => (
+            <a key={link.href + link.label} className={link.primary ? "ss-action" : undefined} href={link.href}>{inline(link.label)}</a>
+          ))}
+        </p>
+      ) : null}
     </Section>
   );
 }
