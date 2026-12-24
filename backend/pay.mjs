@@ -48,6 +48,17 @@ function sameOrigin(request, url) {
   const origin = request.headers.get("Origin");
   return !origin || origin === url.origin;
 }
+/** Constant-time string comparison (signature and probe field checks). */
+function constantTimeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const encoder = new TextEncoder();
+  const left = encoder.encode(a);
+  const right = encoder.encode(b);
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i++) diff |= left[i] ^ right[i];
+  return diff === 0;
+}
 
 /** The key, price and webhook secret this environment charges with. */
 export function paymentSetup(env) {
@@ -105,6 +116,13 @@ async function recordEvent(env, name, path, props) {
  * buyer's return and the signed webhook, so a duplicate callback grants nothing.
  */
 export async function verifyAndGrant(env, setup, order, sessionId) {
+  // The real site only ever entitles on a live key: whatever else matches, a
+  // test-mode session never grants on production, and a production Worker that
+  // is not on a live key grants nothing at all.
+  if (setup.production && setup.mode !== "live") return { granted: false, reason: "not_live" };
+  // A refunded or cancelled order is closed: a late or replayed paid event for
+  // it (out-of-order delivery) must never open the right to export again.
+  if (order.status !== "pending" && order.status !== "paid") return { granted: false, reason: "order_closed" };
   const got = await stripe(setup, `/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=line_items.data.price`);
   if (!got.ok) return { granted: false, reason: "unverifiable" };
   const session = got.data || {};
@@ -164,13 +182,68 @@ export async function pay(request, env) {
     });
   }
 
+  if (route === "relay") {
+    if (!post) return json({ error: "method_not_allowed" }, 405);
+    // The relay answers only a signed liveness probe. The signing secret is
+    // provisioned separately as the OWNER_RELAY_SECRET Worker secret: without
+    // it this endpoint fails closed and answers 403 — never a 5xx — so a
+    // misconfigured Worker cannot be mistaken for a transient provider fault.
+    const secret = typeof env.OWNER_RELAY_SECRET === "string" ? env.OWNER_RELAY_SECRET : "";
+    if (!secret) return json({ error: "relay_not_configured" }, 403);
+    // Freshness and the HMAC-SHA256 signature over "<seconds>.<raw UTF-8 body>"
+    // are checked first, before any field of the body is read.
+    const raw = await request.text();
+    const header = request.headers.get("stripe-signature") || "";
+    const validSignature = await verifyStripeSignature(raw, header, secret);
+    if (!validSignature) return json({ error: "invalid_signature" }, 400);
+    let probe;
+    try { probe = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); }
+    // Only this signed probe may carry type/project/host without a transaction
+    // id or data. The fields are compared against the configured project and
+    // the configured origin's hostname — never values inferred from the probe —
+    // so a forged or cross-site probe is refused with 403.
+    const isProbe =
+      probe?.type === "shipsite.relay.probe" &&
+      typeof probe?.id !== "string" &&
+      probe?.data === undefined;
+    if (!isProbe) return json({ error: "unsupported_event" }, 400);
+    const configuredProject = env.SHIPSITE_PROJECT_ID || "";
+    const configuredHost = (() => {
+      try { return new URL(env.NEXT_PUBLIC_SITE_URL || "").hostname; } catch { return ""; }
+    })();
+    const projectMatches = constantTimeEqual(String(probe.project ?? ""), configuredProject);
+    const hostMatches = constantTimeEqual(String(probe.host ?? ""), configuredHost);
+    if (!configuredProject || !configuredHost || !projectMatches || !hostMatches) {
+      return json({ error: "relay_refused" }, 403);
+    }
+    // A verified probe answers 204 with the configured hostname and performs no
+    // business writes: no orders, no grants, no events.
+    return new Response(null, {
+      status: 204,
+      headers: { "X-Shipsite-Relay-Host": configuredHost, "Cache-Control": "no-store" },
+    });
+  }
+
   if (route === "checkout") {
     if (!post && request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
     if (!sameOrigin(request, url)) return json({ error: "origin_rejected" }, 403);
+    // The contract sells exactly one plan, the one-time hd_export. A request for
+    // any other plan, or for a period the contract does not sell, is refused
+    // here — before a session, an order or a provider call exists — so an
+    // alternate tier id can never be turned into a checkout.
+    let body = null;
+    if (post) {
+      const raw = await request.text();
+      if (raw) { try { body = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); } }
+    }
+    const pick = (k) => (body ? (typeof body[k] === "string" ? body[k] : "") : (query.get(k) || ""));
+    const plan = pick("plan") || TIER;
+    if (plan !== TIER) return json({ error: "unknown_plan" }, 400);
+    const period = (pick("period") || pick("interval")).toLowerCase();
+    if (period && !["one_time", "once", "payment"].includes(period)) return json({ error: "wrong_period" }, 400);
     if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
     const session = await readSession(request, env, url);
     if (!session) {
-      const plan = query.get("plan") || TIER;
       const workId = query.get("work_id") || "";
       const returnTo = `/?hb_buy=1&plan=${encodeURIComponent(plan)}${workId ? `&work_id=${encodeURIComponent(workId)}` : ""}`;
       const signIn = `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`;
@@ -182,9 +255,6 @@ export async function pay(request, env) {
       return json({ error: "sign_in_required", sign_in: signIn }, 401);
     }
     if (!db) return json({ error: "storage_unavailable" }, 503);
-    let body = null;
-    if (post) { try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); } }
-    const pick = (k) => body ? (typeof body[k] === "string" ? body[k] : "") : (query.get(k) || "");
     const workId = pick("work_id");
     if (!UUID.test(workId)) return json({ error: "invalid_work" }, 400);
     const label = pick("work_label").replace(/[^\x20-\x7e]/g, "").slice(0, 120);
@@ -225,7 +295,14 @@ export async function pay(request, env) {
     const order = db ? await db.prepare("SELECT * FROM hb_orders WHERE id=?").bind(orderId).first() : null;
     // The order belongs to the signed-in buyer, and the session id is the one saved for it.
     if (!order || order.user_email !== session.email || !sessionId || order.session_id !== sessionId) return redirect(`/?hb_pay=failed&order=${orderId}`);
+    // The return never grants on its own: it re-runs the same durable, idempotent
+    // verification the signed webhook uses, and only that can write a grant.
     const result = await verifyAndGrant(env, setup, order, sessionId);
+    // A settlement the worker cannot make (storage or a provider outage) must be
+    // retried, not reported as paid: the buyer lands on a retryable pending state
+    // instead of a success the verification never completed.
+    const unverifiable = result.reason === "storage_unavailable" || result.reason === "unverifiable";
+    if (unverifiable) return redirect(`/?hb_pay=pending&order=${orderId}`);
     if (result.granted || result.reason === "already") return redirect(`/?hb_paid=${orderId}`);
     if (result.reason === "pending") return redirect(`/?hb_pay=pending&order=${orderId}`);
     return redirect(`/?hb_pay=failed&order=${orderId}`);
@@ -259,18 +336,32 @@ export async function pay(request, env) {
     const object = event?.data?.object || {};
     const orderId = typeof object.metadata?.order_id === "string" ? object.metadata.order_id : "";
     const otherProject = object.metadata?.shipsite_project_id && object.metadata.shipsite_project_id !== setup.project;
-    if (otherProject || !db || !ORDER.test(orderId)) return json({ received: true, ignored: "not_this_site" });
+    // An alternate tier id is never proof of payment for this product: an event
+    // stamped with a different tier is acknowledged and does nothing.
+    const otherTier = object.metadata?.shipsite_tier_id && object.metadata.shipsite_tier_id !== TIER;
+    if (otherProject || otherTier || !db || !ORDER.test(orderId)) {
+      return json({ ignored: otherProject ? "not_this_site" : otherTier ? "wrong_tier" : "no_order_id" });
+    }
     const order = await db.prepare("SELECT * FROM hb_orders WHERE id=?").bind(orderId).first();
-    if (!order) return json({ received: true, ignored: "unknown_order" });
+    if (!order) return json({ ignored: "unknown_order" });
 
     if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
       if (!order.session_id) {
         await db.prepare("UPDATE hb_orders SET session_id=? WHERE id=? AND session_id IS NULL").bind(object.id, order.id).run();
         order.session_id = object.id;
       }
-      if (order.session_id !== object.id) return json({ received: true, ignored: "order_conflict" });
+      if (order.session_id !== object.id) return json({ ignored: "order_conflict" });
       const result = await verifyAndGrant(env, setup, order, object.id);
-      return json({ received: true, granted: result.granted, reason: result.reason });
+      // A transient failure (the provider or storage could not be read) is
+      // answered 5xx so the provider retries it. A mismatch or a closed order
+      // is permanent: it is acknowledged with no side effect, and never with
+      // {received:true}, which is reserved for a committed grant or its
+      // verified duplicate.
+      if (result.reason === "unverifiable" || result.reason === "storage_unavailable") {
+        return json({ error: "verification_unavailable" }, 503);
+      }
+      if (!result.granted && result.reason !== "already") return json({ ignored: result.reason });
+      return json({ received: true });
     }
 
     if (event.type === "charge.refunded") {
@@ -278,7 +369,7 @@ export async function pay(request, env) {
       const refundId = typeof refund?.id === "string" ? refund.id : `${object.id}:${object.amount_refunded}`;
       const amount = Number.isFinite(object.amount_refunded) ? object.amount_refunded : order.amount;
       const inserted = await db.prepare("INSERT OR IGNORE INTO hb_refunds (id, order_id, amount, created) VALUES (?,?,?,?)").bind(refundId, order.id, amount, Date.now()).run();
-      if (Number(inserted.meta?.changes || 0) !== 1) return json({ received: true, ignored: "duplicate_refund" });
+      if (Number(inserted.meta?.changes || 0) !== 1) return json({ received: true });
       await recordEvent(env, "refund", "/", { tier: TIER, amount_usd: amount / 100, currency: order.currency, provider: "stripe", order_id: await digest(order.id), mode: setup.mode });
       if (amount >= order.amount) {
         // A refunded order no longer carries the right to export in HD.
@@ -287,16 +378,17 @@ export async function pay(request, env) {
           db.prepare("UPDATE hb_grants SET status='revoked' WHERE order_id=? AND status='active'").bind(order.id),
         ]);
       }
-      return json({ received: true, refunded: true });
+      return json({ received: true });
     }
 
     if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {
       if (order.session_id === object.id && order.status === "pending") {
         await db.prepare("UPDATE hb_orders SET status='canceled', updated=? WHERE id=? AND status='pending'").bind(Date.now(), order.id).run();
+        return json({ received: true });
       }
-      return json({ received: true });
+      return json({ ignored: "not_applicable" });
     }
-    return json({ received: true, ignored: "unhandled" });
+    return json({ ignored: "unhandled" });
   }
 
   if (route === "entitlement") {
