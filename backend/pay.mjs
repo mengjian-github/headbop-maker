@@ -165,19 +165,29 @@ export async function pay(request, env) {
   }
 
   if (route === "checkout") {
-    if (!post) return json({ error: "method_not_allowed" }, 405);
+    if (!post && request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
     if (!sameOrigin(request, url)) return json({ error: "origin_rejected" }, 403);
     if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
     const session = await readSession(request, env, url);
     if (!session) {
-      return json({ error: "sign_in_required", sign_in: `/api/auth/google/start?returnTo=${encodeURIComponent("/?hb_buy=1")}` }, 401);
+      const plan = query.get("plan") || TIER;
+      const workId = query.get("work_id") || "";
+      const returnTo = `/?hb_buy=1&plan=${encodeURIComponent(plan)}${workId ? `&work_id=${encodeURIComponent(workId)}` : ""}`;
+      const signIn = `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`;
+      const accept = request.headers.get("Accept") || "";
+      const navigate = (request.headers.get("Sec-Fetch-Mode") || "").toLowerCase() === "navigate";
+      // A browser navigation gets a page flow (sign in, then back to checkout
+      // for this same plan and work); the page's own fetch calls keep the JSON.
+      if (navigate || accept.includes("text/html")) return redirect(signIn, 302);
+      return json({ error: "sign_in_required", sign_in: signIn }, 401);
     }
     if (!db) return json({ error: "storage_unavailable" }, 503);
-    let body;
-    try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); }
-    const workId = typeof body?.work_id === "string" ? body.work_id : "";
+    let body = null;
+    if (post) { try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); } }
+    const pick = (k) => body ? (typeof body[k] === "string" ? body[k] : "") : (query.get(k) || "");
+    const workId = pick("work_id");
     if (!UUID.test(workId)) return json({ error: "invalid_work" }, 400);
-    const label = typeof body?.work_label === "string" ? body.work_label.replace(/[^\x20-\x7e]/g, "").slice(0, 120) : "";
+    const label = pick("work_label").replace(/[^\x20-\x7e]/g, "").slice(0, 120);
     const orderId = "ord_" + crypto.randomUUID().replaceAll("-", "");
     const now = Date.now();
     await db.prepare("INSERT INTO hb_orders (id, user_email, work_id, work_label, provider, mode, amount, currency, status, created, updated) VALUES (?,?,?,?,?,?,?,?,'pending',?,?)")
@@ -233,9 +243,17 @@ export async function pay(request, env) {
 
   if (route === "webhook") {
     if (!post) return json({ error: "method_not_allowed" }, 405);
+    // Order of checks: method → body read → signature. A wrong or missing
+    // signature is a refusal the provider must not retry: it is answered 400
+    // before any configuration, storage or processing check, so a 5xx can never
+    // mask it. Reading the body first also means a bad payload can never throw
+    // before we answer (500 handler_error).
     const raw = await request.text();
-    if (!setup.webhookSecret) return json({ error: "webhook_not_configured" }, 503);
-    if (!(await verifyStripeSignature(raw, request.headers.get("stripe-signature"), setup.webhookSecret))) return json({ error: "invalid_signature" }, 400);
+    const header = request.headers.get("stripe-signature") || "";
+    const validSignature = await verifyStripeSignature(raw, header, setup.webhookSecret);
+    if (!validSignature) return json({ error: "invalid_signature" }, 400);
+    // A valid signature can only come from this site's secret, so the endpoint
+    // is configured: everything past here is processing, not configuration.
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); }
     const object = event?.data?.object || {};

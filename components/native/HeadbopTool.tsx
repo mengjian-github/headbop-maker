@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {Fragment,useEffect,useRef,useState} from 'react';
 import {bops,type Bop} from '@/lib/bops';
 import {ToolFrame} from '@/components/Layout';
 import {clamp,recorderType,type HeadbopPhoto} from '@/lib/headbop-engine';
@@ -16,6 +16,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const [template,setTemplate]=useState<Bop>();
  const [modified,setModified]=useState(false);
  const trackedResult=useRef(false);
+ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
  useEffect(()=>{
    if(!take||trackedResult.current)return;
    trackedResult.current=true;
@@ -136,7 +137,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {photo&&<strong>{photo.name}</strong>}
  {template&&<a className="link" href={`/headbop-templates/#${template.id}`}>Change template</a>}
  <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
- {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
+ {!photo&&<><small className="hb-drop-hint--short">{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>
@@ -158,5 +159,9 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
  {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined)}}>{t.startOver}</button>}
  </div>
+ {!busy&&!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
+ <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow">Get the HD export — $1.99</a>
+ <small className="hb-tool-note">One-time payment, no subscription; the 480p/5 s watermarked daily export is free. <a href="/terms/#refunds">Refunds: see the terms</a>.</small>
+ </div>}
  </div></div></ToolFrame></div>
 }

@@ -195,6 +195,76 @@
           "body": "Pets in sync tunes for animal heads, which sit differently in the frame than human ones."
         }
       ]
+    },
+    {
+      "id": "preset-chooser",
+      "title": "How to choose among the 10 presets: start with this comparison table",
+      "body": "All 10 headbop presets on the site are in the table below: tempo sets how fast the nod goes, intensity sets how far it travels, and heads sets how many head regions fit in one image. Pick against the \"Best for\" column first, then hit \"Open\" to carry that parameter set straight into the editor.",
+      "table": {
+        "caption": "All 10 headbop animation templates: tempo, intensity, heads and the shots they fit best",
+        "columns": ["Preset", "Heads", "Tempo", "Intensity", "Best for", "Open"],
+        "rows": [
+          { "cells": ["Headphone cat", "1", "120 BPM", "65%", "A solo reaction to fast pop music", "[Open](/?template=cat-1)"] },
+          { "cells": ["Headphone cat", "4", "120 BPM", "65%", "Group quick-cuts and four-part choir shots", "[Open](/?template=cat-4)"] },
+          { "cells": ["Robot", "1", "100 BPM", "50%", "Electronic music and a mechanical mid-speed nod", "[Open](/?template=robot-1)"] },
+          { "cells": ["Robot", "4", "100 BPM", "50%", "A tidy mid-speed group shot in unison", "[Open](/?template=robot-4)"] },
+          { "cells": ["Owl", "1", "80 BPM", "35%", "Lofi slow sway and a small closed-eyes bob", "[Open](/?template=owl-1)"] },
+          { "cells": ["Owl", "4", "80 BPM", "35%", "A quiet four-person frame or a pet group photo", "[Open](/?template=owl-4)"] },
+          { "cells": ["Fox", "1", "140 BPM", "70%", "Meme drops and heavy-drumbeat head whips", "[Open](/?template=fox-1)"] },
+          { "cells": ["Fox", "4", "140 BPM", "70%", "Concert and party frames with everyone jumping", "[Open](/?template=fox-4)"] },
+          { "cells": ["Panda", "1", "90 BPM", "45%", "A general starting point for ordinary photos of people", "[Open](/?template=panda-1)"] },
+          { "cells": ["Panda", "4", "90 BPM", "45%", "A general starting point for family and friend group photos", "[Open](/?template=panda-4)"] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "same-image-three",
+      "title": "One photo, three presets: motion range and the shots each fits",
+      "body": "The same solo photo under a slow, mid and fast headbop preset differs only in motion range and mood; the head regions never need re-framing.",
+      "table": {
+        "caption": "One photo, three presets: motion range and the shots each fits",
+        "columns": ["Preset", "Tempo × Intensity", "Motion range", "Best for"],
+        "rows": [
+          { "cells": ["Owl · single head", "80 BPM × 35%", "A small light sway, like drifting with the beat", "Lofi, wind-down posts and quiet moods"] },
+          { "cells": ["Panda · single head", "90 BPM × 45%", "A clear but unexaggerated mid-speed nod", "Everyday selfies, chat clips and general reactions"] },
+          { "cells": ["Fox · single head", "140 BPM × 70%", "A big head whip that puts the crown and chin into the motion", "Meme drops, drum-beat fall-offs and chorus climaxes"] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "photo-type-first",
+      "title": "Which preset to try first: pets, people photos and memes",
+      "body": "The kind of photo decides the first pick; starting on the right preset saves two rounds of retuning.",
+      "items": [
+        { "title": "Pet photos: try Owl · four heads first (80 BPM / 35%)", "body": "Animal heads sit higher and rounder in the frame, so a small, low-intensity nod is the most natural; for several pets, four head regions stagger the nod points. Start with [Owl · four heads](/?template=owl-4)." },
+        { "title": "Photos of people: try Panda · single head first (90 BPM / 45%)", "body": "Real faces do not survive a big head whip; mid-tempo, mid intensity looks most like a person actually nodding. Start a solo photo from [Panda · single head](/?template=panda-1), and move to Panda · four heads for a group." },
+        { "title": "Memes: try Fox · single head first (140 BPM / 70%)", "body": "Drawn art carries big motion, and only an exaggerated range sells the joke. Start from [Fox · single head](/?template=fox-1); if the frame holds several faces, switch to Fox · four heads." }
+      ]
+    },
+    {
+      "id": "tune-or-switch",
+      "title": "Tune the intensity, or switch presets: two repeatable fixes",
+      "body": "Inside the editor you meet only two problems: the tempo is right but the motion is wrong, or the whole feel is wrong. Here is a repeatable fix for each.",
+      "steps": [
+        { "title": "Case 1: tempo right, motion too big → change the intensity only", "body": "Running Fox · single head on a photo of a person, the 140 BPM tempo is right but 70% intensity makes the face twitch. Drop the intensity from 70% to 40%, touch nothing else, and the motion settles into a normal nod." },
+        { "title": "Case 2: intensity cannot save it → switch presets", "body": "If you want a lofi sway but started from a 120 BPM preset, no amount of pulling the intensity down to 30% makes the nod sparse enough. Stop tuning and switch to Owl · single head (80 BPM / 35%); that lands it in one move." }
+      ]
+    },
+    {
+      "id": "preview-fix",
+      "title": "Preview after choosing: fixing jitter, cropping and off-beat timing",
+      "body": "Once you have picked a preset and opened the editor, the three most common preview problems each have a fix; make them, then export.",
+      "items": [
+        { "title": "The frame jitters", "body": "Usually the head region was drawn too large and dragged the shoulders and background into the motion. Shrink it so it covers only the head and a sliver of neck, then preview again." },
+        { "title": "The crop is wrong", "body": "Exports are fixed at 9:16 portrait. If the sides are being cut off, move the head regions toward the upper-middle of the frame or choose a taller, narrower framing so every head stays inside the 9:16 safe area." },
+        { "title": "The nod is off the beat", "body": "When the nod misses the music's downbeats, measure the song's real BPM with the tap-tempo tool on this page, then set the preset's tempo to that number. The same applies to your own uploaded music: measure first, then match the beat." }
+      ],
+      "links": [
+        { "label": "Open the editor with your chosen preset", "href": "/", "primary": true },
+        { "label": "Measure your song's BPM", "href": "/headbop-maker-with-music/", "primary": false }
+      ]
     }
   ],
   "faq": [
@@ -208,7 +278,7 @@
     },
     {
       "question": "Do templates cost anything?",
-      "answer": "No. Every template is free, like the rest of the tool: no sign-up, no watermark on the export."
+      "answer": "No. Every template is free, like the rest of the tool: no sign-up. The basic export is one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark; the HD export — 1080p, up to 30 seconds, no watermark — is a one-time $1.99 for that video."
     },
     {
       "question": "Can I save my own tuned version as a template?",

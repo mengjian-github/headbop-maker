@@ -1,8 +1,8 @@
 {
-  "title": "Pet Headbop Maker – Free Dog & Cat Headbop Video, No Watermark | Headbop Maker",
-  "description": "Turn a dog or cat photo into a head bop video. Frame the head by hand, pick a beat preset, and export a watermark-free pet headbop video – free, no account.",
+  "title": "Pet Headbop Maker – Free Dog & Cat Headbop Video, HD Export $1.99 | Headbop Maker",
+  "description": "Turn a dog or cat photo into a head bop video. Frame the head by hand, pick a beat preset, and export a pet headbop video – a free basic 480p clip a day, or a one-time $1.99 HD export with no watermark.",
   "h1": "Make a Pet Headbop Video from One Photo",
-  "heroText": "The editor is right here. Frame your dog's or cat's head, pick a beat, and take home a watermark-free headbop for pets – nothing to sign up for.",
+  "heroText": "The editor is right here. Frame your dog's or cat's head, pick a beat, and take home a headbop for pets – nothing to sign up for.",
   "ctas": [
     {
       "label": "Browse beat presets",
@@ -13,7 +13,7 @@
     {
       "id": "editor",
       "title": "The pet headbop maker is on this page",
-      "body": "Below is the same Headbop Maker editor as on the home page, starting empty. It is built for a pet photo: frame the head by hand with the drag handles, so no face detection is involved and any clear photo of your dog or cat works. Start with /headbop-templates/, frame the head, and you are already making a dog headbop or a cat headbop. No account, no upload, no watermark on the result."
+      "body": "Below is the same Headbop Maker editor as on the home page, starting empty. It is built for a pet photo: frame the head by hand with the drag handles, so no face detection is involved and any clear photo of your dog or cat works. Start with /headbop-templates/, frame the head, and you are already making a dog headbop or a cat headbop. No account, no upload, and your pet's photo never leaves your device."
     },
     {
       "id": "long-ears-and-whiskers",
@@ -28,7 +28,7 @@
     {
       "id": "pet-photo-to-beat",
       "title": "From a pet photo to the beat: presets and export",
-      "body": "Each beat preset is a fixed tempo (BPM) and dip-depth value, and the nod phase is computed from one audio clock – so the same pet photo with the same preset produces the same headbop for pets every time, and what you hear in the preview is what the export plays back. Export gives you a watermark-free vertical video with sound, rendered locally on your device: no account, no payment, no watermark. The file is MP4 or WebM depending on your browser's support and is named to match its real container. The animated presets at /headbop-templates/ are a fast starting point, and if you want your own track behind the nod, the with-music guide at /headbop-maker-with-music/ walks through it."
+      "body": "Each beat preset is a fixed tempo (BPM) and dip-depth value, and the nod phase is computed from one audio clock – so the same pet photo with the same preset produces the same headbop for pets every time, and what you hear in the preview is what the export plays back. Export gives you a vertical video with sound, rendered locally on your device: the basic export is free and anonymous (one 480p clip a day, up to 5 seconds, small Headbop Maker watermark), and the HD export is a one-time $1.99 (1080p, up to 30 seconds, no watermark). The file is MP4 or WebM depending on your browser's support and is named to match its real container. The animated presets at /headbop-templates/ are a fast starting point, and if you want your own track behind the nod, the with-music guide at /headbop-maker-with-music/ walks through it."
     }
   ],
   "faq": [
@@ -54,7 +54,7 @@
     },
     {
       "question": "Why does my browser save a WebM instead of an MP4?",
-      "answer": "The export uses whichever container your browser can encode. Some browsers record WebM natively, so the file is named WebM to match its real container – it still plays with sound, with no watermark."
+      "answer": "The export uses whichever container your browser can encode. Some browsers record WebM natively, so the file is named WebM to match its real container – it still plays with sound."
     },
     {
       "question": "The nod lands off the beat – what do I adjust?",

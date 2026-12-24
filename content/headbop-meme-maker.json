@@ -1,8 +1,8 @@
 {
-  "title": "Headbop Meme Maker – Free Export, No Watermark | Headbop Maker",
-  "description": "Turn a photo of yourself or your pet into a head bop meme video. Frame the head, pick a beat preset, and export a watermark-free video – free, no account.",
+  "title": "Headbop Meme Maker – Free to Try, HD Export $1.99 | Headbop Maker",
+  "description": "Turn a photo of yourself or your pet into a head bop meme video. Frame the head, pick a beat preset, and export a video – a free basic 480p clip a day, or a one-time $1.99 HD export with no watermark.",
   "h1": "Make a Headbop Meme Video from One Photo",
-  "heroText": "The editor is right here. Frame a head, pick a beat, and take home a watermark-free meme headbop video – nothing to sign up for.",
+  "heroText": "The editor is right here. Frame a head, pick a beat, and take home a meme headbop video – nothing to sign up for.",
   "ctas": [
     {
       "label": "Browse beat presets",
@@ -13,7 +13,7 @@
     {
       "id": "editor",
       "title": "The meme maker is on this page",
-      "body": "Below is the same Headbop Maker editor as on the home page, starting empty. The animated presets from /headbop-templates/ work as meme starting points: load one, frame a head, and you are already making a head bop meme. No account, no upload, no watermark on the result."
+      "body": "Below is the same Headbop Maker editor as on the home page, starting empty. The animated presets from /headbop-templates/ work as meme starting points: load one, frame a head, and you are already making a head bop meme. No account, no upload, and your photo never leaves your device."
     },
     {
       "id": "learn-with-the-sample",
@@ -43,7 +43,7 @@
     {
       "id": "export",
       "title": "Export a clean, ready-to-post file",
-      "body": "Export gives you a watermark-free vertical video with sound, rendered locally on your device. No account, no payment. The file is MP4 or WebM depending on your browser's support, and it is named to match its real container so you always know what you saved."
+      "body": "Export gives you a vertical video with sound, rendered locally on your device. The basic export is free, no account: one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark. The HD export is a one-time $1.99: 1080p, up to 30 seconds, no watermark. The file is MP4 or WebM depending on your browser's support, and it is named to match its real container so you always know what you saved."
     },
     {
       "id": "where-to-post",

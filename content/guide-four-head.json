@@ -62,7 +62,7 @@
         },
         {
           "title": "6. Export the video",
-          "body": "Download a 9:16 vertical MP4 or WebM with the audio included. The export has no watermark, and the file plays anywhere a normal video plays."
+          "body": "Download a 9:16 vertical MP4 or WebM with the audio included. The basic export is 480p with a small watermark; the one-time $1.99 HD export is 1080p with no watermark. Either file plays anywhere a normal video plays."
         }
       ]
     },
@@ -107,8 +107,8 @@
       "answer": "Yes. The editor runs in the browser on desktop and mobile, and the drag handles work with a finger. Export happens on the device, so a recent phone browser is enough."
     },
     {
-      "question": "Is the download really free and watermark-free?",
-      "answer": "Yes. The export is a free download with no watermark and no sign-up. Nothing is uploaded, so there is no account or quota attached to your file."
+      "question": "Is the download free?",
+      "answer": "The basic export is free and needs no sign-up: one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. The HD export — 1080p, up to 30 seconds, no watermark, your own song — is a one-time $1.99 for that video. Nothing is uploaded, so your file never leaves your device."
     },
     {
       "question": "Which file types can I import?",
@@ -144,7 +144,7 @@
           },
           {
             "@type": "Question",
-            "name": "Is the download really free and watermark-free?"
+            "name": "Is the download free?"
           },
           {
             "@type": "Question",
