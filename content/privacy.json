@@ -19,7 +19,7 @@
     {
       "id": "what-we-collect",
       "title": "What the site collects",
-      "body": "The site has no accounts and no sign-in, so it holds no profile of you. It does keep ordinary, short-lived technical records of page visits, like any website does, and it uses them only to keep the site working."
+      "body": "The editor needs no account, so the free tools work without signing in. If you choose to sign in with Google, the site keeps the email address, name and profile picture that Google returns with your verified sign-in, in a session record that expires after 7 days, so an HD export purchase stays attached to you; signing out deletes that record. The site also keeps ordinary, short-lived technical records of page visits, like any website does, and it uses them only to keep the site working."
     },
     {
       "id": "sharing",

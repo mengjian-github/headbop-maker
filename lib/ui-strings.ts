@@ -90,7 +90,7 @@ const primary = {
   cancel: "Cancel",
   checking: "Checking video playback",
   needsAudio: "Choose a song or switch to the built-in beat.",
-  guide: "Drag the guide over the head. It stays out of the video.",
+  guide: "Drag the guide over the head, or tap where the head is. It stays out of the video.",
   timing: "Match the original BPM to your track. Changing tempo alters speed and pitch. Short tracks loop.",
   bounds: "Choose a time within your song.",
   limits: "Check the range of each highlighted setting.",
