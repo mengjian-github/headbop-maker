@@ -17,14 +17,16 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  function place(clientX:number,clientY:number){const box=stage.current?.getBoundingClientRect();if(!box?.width||!box.height)return;change({x:Math.round(clamp((clientX-box.left)*100/box.width,0,100)),y:Math.round(clamp((clientY-box.top)*100/box.height,0,100))})}
  const tapped=(e:React.PointerEvent,p:{x:number;y:number}|null)=>!!p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<6;
  const [template,setTemplate]=useState<Bop>(); const [modified,setModified]=useState(false);
+ // A sample (the built-in drawing or a template preset) is not the visitor's own work: its result is marked as a sample and never counted as a customer result.
+ const [isSample,setIsSample]=useState(false);
  const trackedResult=useRef(false);
  const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
  useEffect(()=>{
-   if(!take||trackedResult.current)return;
+   if(!take||trackedResult.current||isSample)return;
    trackedResult.current=true;
    const seconds=Math.round(take.duration*10)/10;
    track('task_result_shown',{format:take.format||'webm',duration_seconds:seconds>0?String(seconds):''});
- },[take]);
+ },[take,isSample]);
  useEffect(()=>{
    if(!template||!modified)return;
    function warn(event:BeforeUnloadEvent){event.preventDefault();event.returnValue=true}
@@ -96,6 +98,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
     const img=new Image();const url=sample?preset?.url??'/drawing.svg':URL.createObjectURL(pictures[0]);
     try{img.src=url;await img.decode();if(!img.naturalWidth)throw Error();
      if(preset)setTemplate(preset);
+     setIsSample(sample);
      setPhoto({source:img,name:sample?preset?.name??t.sample:pictures[0].name,width:img.naturalWidth,height:img.naturalHeight});
      change(preset?.options??{x:50,y:38,w:59,h:42});
     }catch{setError(sample?'sampleError':'invalidImage');return}finally{if(!sample)URL.revokeObjectURL(url)}
@@ -161,7 +164,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {photo&&<strong>{photo.name}</strong>}
  {template&&<a className="link" href={`/headbop-templates/#${template.id}`}>Change template</a>}
  <button type="button" className="choose" disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
- {!photo&&<><small className="hb-drop-hint--short">{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
+ {!photo&&<><small className="hb-drop-hint--short">{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} data-shipsite-sample="true" onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>
@@ -177,11 +180,11 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {busy&&<div role="status">{elapsed>=length?t.checking:t.rendering}<progress max={length} value={elapsed} aria-label={t.makingVideo}/><small>{t.keepVisible}</small></div>}
  {loading&&<p role="status">{t.loading}</p>}
  {error&&<p role="alert">{t[error]}</p>}
- {take&&<div data-tool-output="video" role="status" data-demo-run="export"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a><small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small></div>}
+ {take&&<div data-tool-output="video" role="status" data-demo-run="export" data-shipsite-sample={isSample?'true':undefined}><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a><small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small></div>}
  <div className="actions">
  {photo&&!busy&&!take&&<button className="secondary" data-tool-action="preview" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
  {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
- {busy?<button className="link" data-tool-action="cancel" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined)}}>{t.startOver}</button>}
+ {busy?<button className="link" data-tool-action="cancel" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined);setIsSample(false)}}>{t.startOver}</button>}
  </div>
  {!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
  <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow" onClick={()=>track('cta_click',{label:'buy',source:'paywall',plan:'hd_export'})}>Get the HD export — $1.99</a>
