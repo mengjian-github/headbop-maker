@@ -145,6 +145,60 @@
       ]
     },
     {
+      "id": "photograph",
+      "title": "Photograph or scan the drawing so it survives the animation",
+      "body": "The editor animates the pixels you give it, so a soft or slanted photo becomes a soft, slanted video. Before uploading, spend one minute on capture quality and the rest of the process goes smoothly.",
+      "items": [
+        {
+          "title": "Light it flat and evenly",
+          "body": "Photograph near a window or under an even ceiling light, with no lamp casting a shadow across the paper. A shadow that falls across the neck line darkens exactly the rows of pixels the region cut moves, and the nod then shows a dark band sweeping through the head."
+        },
+        {
+          "title": "Shoot straight down",
+          "body": "Hold the camera parallel to the paper, not at an angle. A tilted photograph turns your round head into an ellipse, and an elliptical head region either clips the jaw or drags shoulder pixels into the nod. Most phone cameras show a level indicator; square it up."
+        },
+        {
+          "title": "Crop to the character",
+          "body": "Trim away the desk, the ruler and the margin before uploading. The smaller the canvas, the larger the head sits inside the 9:16 frame, and the easier it is to frame the head in the middle of the crop with clear space above and below the nod."
+        },
+        {
+          "title": "Boost the contrast, not the sharpening",
+          "body": "If the pencil lines are faint, raise contrast slightly so the outline reads on a phone screen. Avoid sharpening filters: they halo every stroke, and halos smear noticeably once the head starts moving. Pencil first, then trace the final lines in pen if you want crisp edges."
+        },
+        {
+          "title": "Scanner or tracing app beats any photo",
+          "body": "A flatbed scan or a tracing app that captures straightened, evenly lit artwork removes every capture problem at once. If you already draw digitally, export a PNG with a transparent or plain background — the editor accepts both, and a plain background keeps the region cut simple."
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Deciding the settings: a short checklist",
+      "body": "Four settings decide whether a drawn character nods convincingly. Run down this list in order after each preview, and change one thing at a time so you always know which change caused which result.",
+      "items": [
+        {
+          "title": "Is the region box honest?",
+          "body": "Zoom into the preview frame and check what the head region actually contains. If it cuts through the chin or the hair, the nod splits the drawing along that edge. Grow the box until the whole head moves as one piece, and no further — every bit of shoulder or background inside the box gets dragged into the motion."
+        },
+        {
+          "title": "Does the pivot sit on a joint?",
+          "body": "A nod looks mechanical when the pivot floats in open space. On a drawing, place it where two lines meet: head and neck, or head and collar. If the character has no visible neck, the base of the head shape — the widest point of the jaw — is the closest honest stand-in."
+        },
+        {
+          "title": "Is the intensity readable at a glance?",
+          "body": "Play the preview at arm's length, the way a feed viewer will see it. If you cannot tell the head is moving, raise the intensity one step. If the head looks like it is detaching or the lines smear, ease it back down. On ink sketches, medium intensity usually keeps the lines legible; heavy intensity suits bold marker drawings with thick outlines."
+        },
+        {
+          "title": "Does the nod land with the sound?",
+          "body": "Watch the moment of contact, not the whole loop. The head should be at the furthest point of its nod exactly when the beat hits. If it arrives a fraction late, nudge the first beat earlier rather than raising the tempo — changing tempo moves every nod, while the offset moves only where the pattern starts."
+        },
+        {
+          "title": "When to adjust and when to redraw",
+          "body": "If the nod still looks wrong after these checks, the drawing is usually the cause, not the settings: a head drawn at an angle nods poorly from any pivot, and a character whose head blends into the body without a boundary will smear wherever you cut the region. Straighten the head or strengthen the neck line, re-photograph, and start again from the framing step — the whole pass takes under two minutes."
+        }
+      ]
+    },
+    {
       "id": "honesty",
       "title": "How this page stays honest",
       "body": "Everything described above was verified on the live editor before it was written here, and the worked example comes from a real session with a hand-drawn sample — the previews and the exported file were produced by the tool itself, not staged. Browser-support and format statements reflect documented browser capabilities and cited sources rather than assumptions. This page is reviewed when the editor changes; the last-updated date below tells you how current it is."

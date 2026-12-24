@@ -333,62 +333,16 @@ export async function pay(request, env) {
     // is configured: everything past here is processing, not configuration.
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); }
-    const object = event?.data?.object || {};
-    const orderId = typeof object.metadata?.order_id === "string" ? object.metadata.order_id : "";
-    const otherProject = object.metadata?.shipsite_project_id && object.metadata.shipsite_project_id !== setup.project;
-    // An alternate tier id is never proof of payment for this product: an event
-    // stamped with a different tier is acknowledged and does nothing.
-    const otherTier = object.metadata?.shipsite_tier_id && object.metadata.shipsite_tier_id !== TIER;
-    if (otherProject || otherTier || !db || !ORDER.test(orderId)) {
-      return json({ ignored: otherProject ? "not_this_site" : otherTier ? "wrong_tier" : "no_order_id" });
+    // The event is verified; fulfillment is the shared function below, which
+    // the owner relay mount also calls. A transient failure answers 5xx so the
+    // provider retries it.
+    let outcome = false;
+    try { outcome = await fulfillStripeEvent(event, env); } catch (error) {
+      console.error("webhook_fulfill_failed", String(error));
+      outcome = false;
     }
-    const order = await db.prepare("SELECT * FROM hb_orders WHERE id=?").bind(orderId).first();
-    if (!order) return json({ ignored: "unknown_order" });
-
-    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-      if (!order.session_id) {
-        await db.prepare("UPDATE hb_orders SET session_id=? WHERE id=? AND session_id IS NULL").bind(object.id, order.id).run();
-        order.session_id = object.id;
-      }
-      if (order.session_id !== object.id) return json({ ignored: "order_conflict" });
-      const result = await verifyAndGrant(env, setup, order, object.id);
-      // A transient failure (the provider or storage could not be read) is
-      // answered 5xx so the provider retries it. A mismatch or a closed order
-      // is permanent: it is acknowledged with no side effect, and never with
-      // {received:true}, which is reserved for a committed grant or its
-      // verified duplicate.
-      if (result.reason === "unverifiable" || result.reason === "storage_unavailable") {
-        return json({ error: "verification_unavailable" }, 503);
-      }
-      if (!result.granted && result.reason !== "already") return json({ ignored: result.reason });
-      return json({ received: true });
-    }
-
-    if (event.type === "charge.refunded") {
-      const refund = object.refunds?.data?.[0];
-      const refundId = typeof refund?.id === "string" ? refund.id : `${object.id}:${object.amount_refunded}`;
-      const amount = Number.isFinite(object.amount_refunded) ? object.amount_refunded : order.amount;
-      const inserted = await db.prepare("INSERT OR IGNORE INTO hb_refunds (id, order_id, amount, created) VALUES (?,?,?,?)").bind(refundId, order.id, amount, Date.now()).run();
-      if (Number(inserted.meta?.changes || 0) !== 1) return json({ received: true });
-      await recordEvent(env, "refund", "/", { tier: TIER, amount_usd: amount / 100, currency: order.currency, provider: "stripe", order_id: await digest(order.id), mode: setup.mode });
-      if (amount >= order.amount) {
-        // A refunded order no longer carries the right to export in HD.
-        await db.batch([
-          db.prepare("UPDATE hb_orders SET status='refunded', updated=? WHERE id=?").bind(Date.now(), order.id),
-          db.prepare("UPDATE hb_grants SET status='revoked' WHERE order_id=? AND status='active'").bind(order.id),
-        ]);
-      }
-      return json({ received: true });
-    }
-
-    if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {
-      if (order.session_id === object.id && order.status === "pending") {
-        await db.prepare("UPDATE hb_orders SET status='canceled', updated=? WHERE id=? AND status='pending'").bind(Date.now(), order.id).run();
-        return json({ received: true });
-      }
-      return json({ ignored: "not_applicable" });
-    }
-    return json({ ignored: "unhandled" });
+    if (!outcome) return json({ error: "verification_unavailable" }, 503);
+    return json(outcome);
   }
 
   if (route === "entitlement") {
@@ -498,4 +452,91 @@ export async function pay(request, env) {
   }
 
   return json({ error: "not_found" }, 404);
+}
+
+// Shared, already-verified fulfillment: the direct /api/pay/webhook route calls
+// it after verifying STRIPE_WEBHOOK_SECRET, and the platform relay mount calls
+// it after verifying OWNER_RELAY_SECRET. It receives an ALREADY VERIFIED Stripe
+// event and does no signature or relay-secret check of its own. It dedupes by
+// Stripe event id (shared with the relay's own receipt table) and by order
+// effect (verifyAndGrant's atomic grant, hb_refunds' INSERT OR IGNORE), so a
+// retry on either route never grants twice. It returns {received:true} only
+// after the DB writes commit, and false on a transient failure (5xx to the
+// provider / relay) so the event is retried. Permanent mismatches are
+// acknowledged with {received:true, ignored:...} and no side effect.
+export async function fulfillStripeEvent(event, env) {
+  const db = env.DB;
+  if (!db) return false;
+  // Event-id dedupe shared across webhook and relay. The table is owned by the
+  // relay module; the webhook route ensures it exists so both routes see the
+  // same receipts.
+  await db.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_relay_events (event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, processed_at_ms INTEGER NOT NULL)",
+  ).run();
+  try {
+    const seen = await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id=?").bind(event?.id || "").first();
+    if (seen) return { received: true, duplicate: true };
+  } catch {
+    return false;
+  }
+
+  const setup = paymentSetup(env);
+  const object = event?.data?.object || {};
+  const orderId = typeof object.metadata?.order_id === "string" ? object.metadata.order_id : "";
+  // An event stamped with another site's project, another tier, or no usable
+  // order id is acknowledged and does nothing.
+  const otherProject = object.metadata?.shipsite_project_id && object.metadata.shipsite_project_id !== setup.project;
+  const otherTier = object.metadata?.shipsite_tier_id !== undefined && object.metadata.shipsite_tier_id !== TIER;
+  if (otherProject || otherTier || !ORDER.test(orderId)) {
+    return { received: true, ignored: otherProject ? "not_this_site" : otherTier ? "wrong_tier" : "no_order_id" };
+  }
+  const order = await db.prepare("SELECT * FROM hb_orders WHERE id=?").bind(orderId).first();
+  if (!order) return { received: true, ignored: "unknown_order" };
+
+  const receipt = () => db.prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id,event_type,processed_at_ms) VALUES (?,?,?)")
+    .bind(event.id, String(event.type || "").slice(0, 120), Date.now()).run();
+
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+    if (!order.session_id) {
+      await db.prepare("UPDATE hb_orders SET session_id=? WHERE id=? AND session_id IS NULL").bind(object.id, order.id).run();
+      order.session_id = object.id;
+    }
+    if (order.session_id !== object.id) return { received: true, ignored: "order_conflict" };
+    const result = await verifyAndGrant(env, setup, order, object.id);
+    // A transient failure (the provider or storage could not be read) is a
+    // false so both routes answer 5xx and the provider retries it.
+    if (result.reason === "unverifiable" || result.reason === "storage_unavailable") return false;
+    if (!result.granted && result.reason !== "already") return { received: true, ignored: result.reason };
+    try { await receipt(); } catch { return false; }
+    return { received: true };
+  }
+
+  if (event.type === "charge.refunded") {
+    const refund = object.refunds?.data?.[0];
+    const refundId = typeof refund?.id === "string" ? refund.id : `${object.id}:${object.amount_refunded}`;
+    const amount = Number.isFinite(object.amount_refunded) ? object.amount_refunded : order.amount;
+    const inserted = await db.prepare("INSERT OR IGNORE INTO hb_refunds (id, order_id, amount, created) VALUES (?,?,?,?)")
+      .bind(refundId, order.id, amount, Date.now()).run();
+    if (Number(inserted.meta?.changes || 0) !== 1) return { received: true, duplicate: true };
+    await recordEvent(env, "refund", "/", { tier: TIER, amount_usd: amount / 100, currency: order.currency, provider: "stripe", order_id: await digest(order.id), mode: setup.mode });
+    if (amount >= order.amount) {
+      // A fully refunded order no longer carries the right to export in HD.
+      await db.batch([
+        db.prepare("UPDATE hb_orders SET status='refunded', updated=? WHERE id=?").bind(Date.now(), order.id),
+        db.prepare("UPDATE hb_grants SET status='revoked' WHERE order_id=? AND status='active'").bind(order.id),
+      ]);
+    }
+    try { await receipt(); } catch { return false; }
+    return { received: true };
+  }
+
+  if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {
+    if (order.session_id === object.id && order.status === "pending") {
+      await db.prepare("UPDATE hb_orders SET status='canceled', updated=? WHERE id=? AND status='pending'").bind(Date.now(), order.id).run();
+      try { await receipt(); } catch { return false; }
+      return { received: true };
+    }
+    return { received: true, ignored: "not_applicable" };
+  }
+  return { received: true, ignored: "unhandled" };
 }

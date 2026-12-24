@@ -22,7 +22,9 @@ import {auth} from "./backend/auth.mjs";
 // observable.
 import { handleContact } from "./backend/contact.ts";
 import { handleEvents } from "./backend/events.ts";
-import { pay } from "./backend/pay.mjs";
+import { pay, fulfillStripeEvent } from "./backend/pay.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // settleTrialTask settles production measurement (one trial_task row per logical
 // job) from server code only: the browser events route refuses the name, so rows
 // are written here. backend/pay.mjs calls settleTrialTask on the entitlement
@@ -216,6 +218,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform mounts run first: Google sign-in (config, start, callback) and
+    // the owner relay webhook (/api/pay/relay). /api/auth/me, /api/auth/logout
+    // and /api/pay/webhook fall through to the site's own handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const pathname = new URL(request.url).pathname;
     if (pathname.startsWith("/api/auth/")) return auth(request,env);
     if (pathname.startsWith("/api/pay/")) return pay(request,env);
