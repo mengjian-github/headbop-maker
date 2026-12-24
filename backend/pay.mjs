@@ -166,10 +166,15 @@ export async function pay(request, env) {
 
   if (route === "checkout") {
     if (!post && request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+    // A browser opening this address by clicking is a page navigation: it gets
+    // a page, not raw JSON — sign-in first, then back to this exact URL.
+    const accept = (request.headers.get("Accept") || "").toLowerCase();
+    const pageGet = !post && accept.includes("text/html");
     if (!sameOrigin(request, url)) return json({ error: "origin_rejected" }, 403);
     if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
     const session = await readSession(request, env, url);
     if (!session) {
+      if (pageGet) return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(url.pathname + url.search)}`);
       return json({ error: "sign_in_required", sign_in: `/api/auth/google/start?returnTo=${encodeURIComponent("/?hb_buy=1")}` }, 401);
     }
     if (!db) return json({ error: "storage_unavailable" }, 503);
@@ -204,6 +209,10 @@ export async function pay(request, env) {
     }
     await db.prepare("UPDATE hb_orders SET session_id=?, updated=? WHERE id=?").bind(sessionId, Date.now(), orderId).run();
     await recordEvent(env, "checkout_started", "/", { tier: TIER, amount_usd: AMOUNT / 100, currency: CURRENCY, provider: "stripe", order_id: await digest(orderId), mode: setup.mode });
+    // A browser navigation goes straight to Stripe's hosted checkout; the
+    // page's own fetch (or an inline checkout caller) keeps the JSON answer.
+    const inline = (request.headers.get("X-Shipsite-Checkout") || "").toLowerCase() === "inline-v1";
+    if (pageGet && !inline) return redirect(created.data.url);
     return json({ url: created.data.url, order_id: orderId });
   }
 

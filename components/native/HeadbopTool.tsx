@@ -163,7 +163,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  <strong>HD Export — $1.99</strong>
  <ul><li>Full 1080p with no watermark, up to 30 seconds, with your own song on it</li><li>Every preset unlocked for this video, and download it again while the project stays open</li></ul>
  <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow">Get the HD export — $1.99</a>
- <small>One-time payment for this video, no subscription. The free path stays available: an unlimited local preview and a basic 480p video a day, up to 5 seconds, with a small watermark and the built-in beat, no sign-in. Add a photo and tap Export to see it appear. Refunds and cancellations: <a href="/terms/#refunds">see the terms</a>.</small>
+ <small>One-time payment for this video, no subscription. The free path stays available: free local previews and a basic 480p video a day, up to 5 seconds, with a small watermark and the built-in beat, no sign-in. Add a photo and tap Export to see it appear. Refunds and cancellations: <a href="/terms/#refunds">see the terms</a>.</small>
  </div>}
  </div></div></ToolFrame></div>
 }
