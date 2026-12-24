@@ -19,7 +19,7 @@ export default function TermsPage({content,config}:{content:any;config:any}) {
    </div>
    {content.sections.map((s:any,i:number)=><Section key={s.id} id={s.id} title={s.title} className={i===1?"hb-tone":"hb-article"}>
     <div className="hb-copy">
-     <p><CopyText>{s.body}</CopyText></p>
+     {s.body ? <p><CopyText>{s.body}</CopyText></p> : null}
      {s.items && <dl>{s.items.map((item:any)=><div key={item.title}><dt>{item.title}</dt><dd><CopyText>{item.body}</CopyText></dd></div>)}</dl>}
     </div>
    </Section>)}
