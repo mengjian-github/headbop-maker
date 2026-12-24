@@ -384,5 +384,26 @@ export async function pay(request, env) {
     return json({ orders: rows.results || [] });
   }
 
+  // Always answers, even to a signed-out visitor with no session and no DB row:
+  // the free plan and its limits are stated, never the 404 page (QA: /api/pay/plan).
+  if (route === "plan") {
+    const session = await readSession(request, env, url);
+    let entitled = false;
+    if (session && db) {
+      const row = await db.prepare("SELECT id FROM hb_grants WHERE user_email=? AND mode=? AND status='active' LIMIT 1")
+        .bind(session.email, setup.mode).first();
+      entitled = Boolean(row);
+    }
+    return json({
+      paid: entitled,
+      signed_in: Boolean(session),
+      plan: entitled ? TIER : "free",
+      limits: entitled ? HD_LIMITS : FREE_LIMITS,
+      // Exports are client-side and anonymous; there is no per-user counter to
+      // report, so the page reads its own usage and the Worker reports its own.
+      used: 0,
+    });
+  }
+
   return json({ error: "not_found" }, 404);
 }
