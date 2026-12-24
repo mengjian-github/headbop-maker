@@ -33,7 +33,25 @@
     {
       "id": "refunds",
       "title": "Payments, refunds and cancellations",
-      "body": "The HD export is a one-time purchase of $1.99 for a single video. It is not a subscription: nothing renews automatically and there is nothing to cancel. Because the video is delivered and downloadable immediately after payment, we do not refund a completed purchase once the HD file has been downloaded; if a payment fails, you were charged more than once for the same video, or an HD export you paid for never produced a usable file, [write to us through the contact page](/contact/) within 30 days of the purchase and we will make it right or refund you."
+      "body": "",
+      "items": [
+        {
+          "title": "One-time purchase",
+          "body": "The HD export is a one-time purchase of $1.99 for a single video."
+        },
+        {
+          "title": "Not a subscription",
+          "body": "It is not a subscription: nothing renews automatically and there is nothing to cancel."
+        },
+        {
+          "title": "Refunds",
+          "body": "Because the video is delivered and downloadable immediately after payment, we do not refund a completed purchase once the HD file has been downloaded."
+        },
+        {
+          "title": "If something goes wrong",
+          "body": "If a payment fails, you were charged more than once for the same video, or an HD export you paid for never produced a usable file, [write to us through the contact page](/contact/) within 30 days of the purchase and we will make it right or refund you."
+        }
+      ]
 
     },
     {
