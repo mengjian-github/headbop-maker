@@ -170,7 +170,16 @@ export async function pay(request, env) {
     if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
     const session = await readSession(request, env, url);
     if (!session) {
-      return json({ error: "sign_in_required", sign_in: `/api/auth/google/start?returnTo=${encodeURIComponent("/?hb_buy=1")}` }, 401);
+      const plan = query.get("plan") || TIER;
+      const workId = query.get("work_id") || "";
+      const returnTo = `/?hb_buy=1&plan=${encodeURIComponent(plan)}${workId ? `&work_id=${encodeURIComponent(workId)}` : ""}`;
+      const signIn = `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`;
+      const accept = request.headers.get("Accept") || "";
+      const navigate = (request.headers.get("Sec-Fetch-Mode") || "").toLowerCase() === "navigate";
+      // A browser navigation gets a page flow (sign in, then back to checkout
+      // for this same plan and work); the page's own fetch calls keep the JSON.
+      if (navigate || accept.includes("text/html")) return redirect(signIn, 302);
+      return json({ error: "sign_in_required", sign_in: signIn }, 401);
     }
     if (!db) return json({ error: "storage_unavailable" }, 503);
     let body = null;
