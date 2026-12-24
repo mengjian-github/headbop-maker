@@ -8,7 +8,7 @@
     {
       "id": "what-we-store",
       "title": "What Headbop Maker stores",
-      "body": "Headbop Maker sets no advertising cookies and sends nothing to trackers. The editor keeps a few small settings on your own device, in your browser's local storage: choices like the last tempo and intensity you used, so the tool feels the same when you come back. Your photos, your local audio and every beat-synced video you export never touch a server, so there is nothing about them to store or track."
+      "body": "Headbop Maker sets no advertising cookies and sends nothing to trackers. The editor keeps a few small settings on your own device, in your browser's local storage: choices like the last tempo and intensity you used, so the tool feels the same when you come back. Your photos, your local audio and every beat-synced video you export never touch a server, so there is nothing about them to store or track. If you sign in with Google, the site also sets one session cookie so you stay signed in; it is removed when you sign out or after 7 days."
     },
     {
       "id": "third-parties",

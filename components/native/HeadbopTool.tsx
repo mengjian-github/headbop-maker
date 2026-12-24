@@ -12,7 +12,10 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const [options,setOptions]=useState(defaults),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[drag,setDrag]=useState(false);
  const [take,setTake]=useState<Take>(),[error,setError]=useState(''),[elapsed,setElapsed]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),picker=useRef<HTMLInputElement>(null),audioPicker=useRef<HTMLInputElement>(null),ctx=useRef<AudioContext|null>(null),run=useRef<AbortController|null>(null),form=useRef<HTMLFieldSetElement>(null);
- const moving=useRef<{x:number;y:number;opts:Options;corner:string}|null>(null);
+ const moving=useRef<{x:number;y:number;opts:Options;corner:string}|null>(null),stage=useRef<HTMLDivElement>(null),tap=useRef<{x:number;y:number}|null>(null);
+ // A tap (pointer down and up on the same spot) moves the guide's centre there, so touch visitors who tap instead of drag get an answer.
+ function place(clientX:number,clientY:number){const box=stage.current?.getBoundingClientRect();if(!box?.width||!box.height)return;change({x:Math.round(clamp((clientX-box.left)*100/box.width,0,100)),y:Math.round(clamp((clientY-box.top)*100/box.height,0,100))})}
+ const tapped=(e:React.PointerEvent,p:{x:number;y:number}|null)=>!!p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<6;
  const [template,setTemplate]=useState<Bop>(); const [modified,setModified]=useState(false);
  const trackedResult=useRef(false);
  const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
@@ -135,11 +138,13 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  <ToolFrame id="headbop-editor" label={title} className="studio">
  <div className={'workspace '+(photo?'loaded':'empty')} onDragOver={e=>{e.preventDefault();if(!locked)setDrag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDrag(false)}} onDrop={e=>{e.preventDefault();setDrag(false);void load(Array.from(e.dataTransfer.files))}} data-drag={drag}>
  {photo&&<div className="picture">
- <div className="stage">
+ <div className="stage" ref={stage} onPointerDown={e=>{tap.current=(e.target as HTMLElement).closest('.guide')?null:{x:e.clientX,y:e.clientY}}} onPointerCancel={()=>{tap.current=null}} onPointerUp={e=>{const p=tap.current;tap.current=null;if(tapped(e,p))place(e.clientX,e.clientY)}}>
  {take?<video aria-label={t.resultLabel} controls playsInline preload="auto" src={take.url}/>:<canvas ref={canvas} aria-label={t.previewLabel} width="720" height="1280"/>}
  {!take&&!playing&&!busy&&<div className="guide" aria-hidden="true" style={{left:`${x-w/2}%`,top:`${y-h/2}%`,width:`${w}%`,height:`${h}%`}}
  onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);moving.current={x:e.clientX,y:e.clientY,opts:options,corner:(e.target as HTMLElement).dataset.corner||''}}}
+ onPointerCancel={()=>{moving.current=null}}
  onLostPointerCapture={()=>{moving.current=null}}
+ onPointerUp={e=>{const m=moving.current;if(m&&!m.corner&&tapped(e,m))place(e.clientX,e.clientY)}}
  onPointerMove={e=>{const m=moving.current;if(!m)return;const box=e.currentTarget.parentElement!.getBoundingClientRect();const dx=(e.clientX-m.x)*100/box.width,dy=(e.clientY-m.y)*100/box.height,o=m.opts;
  const round=(n:number,min=0)=>Math.round(clamp(n,min));
  if(!m.corner)change({x:round(o.x+dx),y:round(o.y+dy)});
