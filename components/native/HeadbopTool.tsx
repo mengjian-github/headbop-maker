@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {Fragment,useEffect,useRef,useState} from 'react';
 import {bops,type Bop} from '@/lib/bops';
 import {ToolFrame} from '@/components/Layout';
 import {clamp,recorderType,type HeadbopPhoto} from '@/lib/headbop-engine';
@@ -137,7 +137,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {photo&&<strong>{photo.name}</strong>}
  {template&&<a className="link" href={`/headbop-templates/#${template.id}`}>Change template</a>}
  <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
- {!photo&&<><small>{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
+ {!photo&&<><small className="hb-drop-hint--short">{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
  {photo&&<fieldset ref={form} disabled={locked}>
@@ -160,10 +160,8 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined)}}>{t.startOver}</button>}
  </div>
  {!busy&&!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
- <strong>HD Export — $1.99</strong>
- <ul><li>Full 1080p with no watermark, up to 30 seconds, with your own song on it</li><li>Every preset unlocked for this video, and download it again while the project stays open</li></ul>
  <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow">Get the HD export — $1.99</a>
- <small>One-time payment for this video, no subscription. The free path stays available: previews that run locally in your browser and a basic 480p video a day, up to 5 seconds, with a small watermark and the built-in beat, no sign-in. Add a photo and tap Export to see it appear. Refunds and cancellations: <a href="/terms/#refunds">see the terms</a>.</small>
+ <small className="hb-tool-note">One-time payment, no subscription; the 480p/5 s watermarked daily export is free. <a href="/terms/#refunds">Refunds: see the terms</a>.</small>
  </div>}
  </div></div></ToolFrame></div>
 }

@@ -12,6 +12,22 @@ import { Blocks, type CopySection } from "./ContentSections";
  * beside its answers. Sections render in the order content.home.sections lists
  * them, the questions come after them, and the last section closes on the editor.
  */
+/** One beat of the editor's loop, drawn in code — the section's own result, no stock art. */
+function FlowStep({ n, label, art }: { n: number; label: string; art: "import" | "frame" | "preview" | "export" }) {
+  return (
+    <li className="hb-flow-step">
+      <span className="hb-flow-art" data-art={art} aria-hidden="true">
+        <i className="hb-flow-card"><b /></i>
+        {art === "frame" ? <span className="hb-flow-box" /> : null}
+        {art === "preview" ? <span className="hb-flow-wave"><i /><i /><i /><i /><i /></span> : null}
+        {art === "export" ? <span className="hb-flow-clip" /> : null}
+      </span>
+      <span className="hb-flow-n">{n}</span>
+      <span className="hb-flow-label">{label}</span>
+    </li>
+  );
+}
+
 const SPANS: Record<string, number> = {
   "framing-and-beat": 5,
   "download-and-recovery": 7,
@@ -36,6 +52,30 @@ function rowsOf(sections: CopySection[]) {
   return rows;
 }
 
+/** The editor's loop: import → frame → preview → export, under the steps that explain it. */
+function FlowFigure() {
+  return (
+    <figure className="hb-flow">
+      <img
+        className="hb-flow-img"
+        src="/headbop-flow.svg"
+        alt=""
+        width={720}
+        height={160}
+        loading="lazy"
+        decoding="async"
+      />
+      <ol className="hb-flow-steps">
+        <FlowStep n={1} label="Drop a photo" art="import" />
+        <FlowStep n={2} label="Frame the head" art="frame" />
+        <FlowStep n={3} label="Preview the nod" art="preview" />
+        <FlowStep n={4} label="Export with sound" art="export" />
+      </ol>
+      <figcaption>The editor's loop, exactly as the steps below run it.</figcaption>
+    </figure>
+  );
+}
+
 function HomeSection({
   section,
   span,
@@ -48,6 +88,7 @@ function HomeSection({
   closingLabel: string;
 }) {
   const headingId = `${section.id}-title`;
+  const flow = section.id === "editor" && !closing;
   if (closing) {
     return (
       <section id={section.id} className="hb-col hb-closing" aria-labelledby={headingId}>
@@ -62,6 +103,7 @@ function HomeSection({
       <h2 id={headingId}>{section.title}</h2>
       {section.body ? <p className="hb-lead">{inline(section.body)}</p> : null}
       <Blocks section={section} variant={span === 5 ? "cards" : "rows"} />
+      {flow ? <FlowFigure /> : null}
     </section>
   );
 }

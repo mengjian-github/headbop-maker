@@ -2,7 +2,7 @@
   "title": "Headbop Maker – Free Head Bop Videos from One Photo",
   "description": "Turn one photo into a beat-synced head-bob video. Frame the head, pick your tempo, and download a vertical MP4 with sound. Free, no sign-up, nothing uploaded.",
   "h1": "Headbop Maker",
-  "heroText": "Frame the head, and this free headbop maker nods it to a beat you choose. Everything runs in your browser: your image never leaves your device, no sign-up is needed, and the finished clip downloads as a vertical MP4 with sound.",
+  "heroText": "Frame the head, and this free headbop maker nods it to a beat you choose — in your browser, no sign-up.",
   "ctas": [
     {
       "label": "See the four-head tutorial",
@@ -87,7 +87,7 @@
         },
         {
           "title": "What you get here",
-          "body": "Sound, a vertical file and a one-time $1.99 watermark-free 1080p HD export, with framing that forgives pets and drawings. The trade-off is honest too: no AI generates a new performance for you. You choose the photo and the beat; the tool animates what you framed."
+            "body": "Sound, a vertical file and a watermark-free 1080p HD export, with framing that forgives pets and drawings. The trade-off is honest too: no AI generates a new performance for you. You choose the photo and the beat; the tool animates what you framed."
         }
       ]
     },
