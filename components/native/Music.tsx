@@ -106,7 +106,7 @@ export default function Music({config,content}:{config:any;content:any}){
  return <><SiteHeader config={config} currentPath="/headbop-maker-with-music/"/><main id="main" className="ss-main hb-doc">
  <Section level={1} title={content.h1}><Calculator t={t}/></Section>
  <ContentSections sections={content.sections}/>
- <Section id="tap-timing" title="How tap tempo works">
+ <Section id="how-tap-tempo" title="How tap tempo works">
    <p>{t.tapPadHint}</p>
    <p>{t.tapCarryNote}</p>
  </Section>

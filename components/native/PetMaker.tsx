@@ -3,6 +3,7 @@ import { Cards, Closing, Faq, Section } from '@/components/Layout';
 import { SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { uiStringsFor } from '@/lib/ui-strings';
 import HeadbopTool from './HeadbopTool';
+import { Blocks } from './ContentSections';
 import CopyText from './CopyText';
 
 const internalPaths = ['/headbop-templates/', '/headbop-maker-with-music/', '/how-to-make-a-headbop-animation/'];
@@ -48,6 +49,7 @@ export default function PetMaker({ content, config }: { content: any; config: an
           </Section>;
           return <Section key={section.id} id={section.id} title={section.title}>
             <p className="hb-section-lead">{renderCopy(section.body)}</p>
+            <Blocks section={section} variant={section.steps?.length ? 'rows' : 'cards'} />
           </Section>;
         })}
         <Section id="faq" title={strings.faq}><Faq items={content.faq} /></Section>
