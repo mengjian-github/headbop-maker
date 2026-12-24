@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a8f47d86-d6b-headbop-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a8f47d86-d6b"
 
 [env.preview]
 name = "headbop-maker-net-preview"
@@ -63,7 +64,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-a8f47d86-d6b-headbop-maker.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://headbop-maker.net"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a8f47d86-d6b"
 PUBLIC_SALES = "true"
