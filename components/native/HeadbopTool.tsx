@@ -13,8 +13,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const [take,setTake]=useState<Take>(),[error,setError]=useState(''),[elapsed,setElapsed]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),picker=useRef<HTMLInputElement>(null),audioPicker=useRef<HTMLInputElement>(null),ctx=useRef<AudioContext|null>(null),run=useRef<AbortController|null>(null),form=useRef<HTMLFieldSetElement>(null);
  const moving=useRef<{x:number;y:number;opts:Options;corner:string}|null>(null);
- const [template,setTemplate]=useState<Bop>();
- const [modified,setModified]=useState(false);
+ const [template,setTemplate]=useState<Bop>(); const [modified,setModified]=useState(false);
  const trackedResult=useRef(false);
  const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
  useEffect(()=>{
@@ -56,10 +55,30 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    if(id==='four'||preset){
      if(!preset) change({heads:4,...(validTempo?{tempo:bpm,original:bpm}:{})});
      void load([],true,preset);
-     history.replaceState(history.state,'','/');
+     const clean=location.pathname;
+     history.replaceState(history.state,'',clean);
    }else if(validTempo){
      change({tempo:bpm,original:bpm});
    }
+ },[]);
+ const resumed=useRef(false);
+ useEffect(()=>{
+   if(resumed.current)return;
+   const q=new URLSearchParams(location.search);
+   if(q.get('hb_buy')!=='1')return;
+   const plan=q.get('plan')||'';
+   if(!plan)return;
+   resumed.current=true;
+   q.delete('hb_buy');q.delete('plan');
+   const tail=q.toString();
+   history.replaceState(history.state,'',location.pathname+(tail?'?'+tail:''));
+   track('cta_click',{label:'buy',source:'sign-in-return',plan});
+   setTimeout(()=>{
+     fetch('/api/pay/status',{credentials:'same-origin',headers:{accept:'application/json'}})
+       .then(r=>r.ok?r.json():null)
+       .then(s=>{if(s&&s.ready)window.location.href='/api/pay/checkout?plan='+encodeURIComponent(plan);})
+       .catch(()=>{});
+   },120);
  },[]);
  function context(){return ctx.current??(ctx.current=new AudioContext())}
  async function load(files:File[],sample=false,preset?:Bop){
@@ -136,7 +155,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {!photo&&<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 35v6q0 5 5 5h26q5 0 5-5v-6M28 35V9M15 22 28 9l13 13"/></svg>}
  {photo&&<strong>{photo.name}</strong>}
  {template&&<a className="link" href={`/headbop-templates/#${template.id}`}>Change template</a>}
- <button type="button" className={photo?'link':'choose ss-primary'} disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
+ <button type="button" className="choose" disabled={locked} onClick={()=>picker.current?.click()}>{photo?t.changePhoto:t.choosePhoto}</button>
  {!photo&&<><small className="hb-drop-hint--short">{t.dropHint}</small><button className="link" style={{minHeight:44,textDecoration:"underline"}} disabled={locked} onClick={()=>load([],true)}>{t.trySample}</button><a href="/headbop-templates/">Templates →</a></>}
  </div>
  {(photo||song)&&<div className="files"><strong>{local?song?.name??t.local:t.builtInBeat}</strong><button className="link" disabled={locked} onClick={()=>audioPicker.current?.click()}>{song?t.changeSong:t.addSong}</button>{song&&<button className="link" disabled={locked} onClick={()=>{setSong(null);change({source:'beat'})}}>{t.removeSong}</button>}</div>}
@@ -155,12 +174,12 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {error&&<p role="alert">{t[error]}</p>}
  {take&&<div data-tool-output="video" role="status" data-demo-run="export"><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a><small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small></div>}
  <div className="actions">
- {photo&&!busy&&!take&&<button className="secondary" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
+ {photo&&!busy&&!take&&<button className="secondary" data-tool-action="preview" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
  {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
- {busy?<button className="link" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined)}}>{t.startOver}</button>}
+ {busy?<button className="link" data-tool-action="cancel" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined)}}>{t.startOver}</button>}
  </div>
- {!busy&&!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
- <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow">Get the HD export — $1.99</a>
+ {!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
+ <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow" onClick={()=>track('cta_click',{label:'buy',source:'paywall',plan:'hd_export'})}>Get the HD export — $1.99</a>
  <small className="hb-tool-note">One-time payment, no subscription; the 480p/5 s watermarked daily export is free. <a href="/terms/#refunds">Refunds: see the terms</a>.</small>
  </div>}
  </div></div></ToolFrame></div>
