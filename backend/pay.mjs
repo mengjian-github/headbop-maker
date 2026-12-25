@@ -67,11 +67,16 @@ export function paymentSetup(env) {
   const price = (production ? env.STRIPE_PRICE_HD_EXPORT : env.STRIPE_TEST_PRICE_HD_EXPORT) || "";
   const product = (production ? env.STRIPE_PRODUCT_HD_EXPORT : env.STRIPE_TEST_PRODUCT_HD_EXPORT) || "";
   const webhookSecret = (production ? env.STRIPE_WEBHOOK_SECRET : env.STRIPE_TEST_WEBHOOK_SECRET) || "";
+  // The owner's shared Stripe relay delivers live events signed with OWNER_RELAY_SECRET
+  // to /api/pay/relay; it stands in for a direct webhook secret when there is no direct one.
+  const relaySecret = typeof env.OWNER_RELAY_SECRET === "string" ? env.OWNER_RELAY_SECRET : "";
+  const deliverySecret = webhookSecret || relaySecret;
   const mode = !key ? "setup" : /^sk_live_|^rk_live_/.test(key) ? "live" : "test";
   const keysBound = Boolean(key && price);
   const salesOpen = String(env.PUBLIC_SALES ?? "true").toLowerCase() !== "false";
-  // Production sells only with a live key, the live price and a live webhook secret.
-  const ready = salesOpen && keysBound && (production ? mode === "live" && Boolean(webhookSecret) : mode === "test");
+  // Production sells only with a live key, the live price and a live signed-event
+  // delivery secret (direct webhook or the owner's shared relay).
+  const ready = salesOpen && keysBound && (production ? mode === "live" && Boolean(deliverySecret) : mode === "test");
   return { production, key, price, product, webhookSecret, keysBound, mode, ready, project: env.SHIPSITE_PROJECT_ID || "" };
 }
 
