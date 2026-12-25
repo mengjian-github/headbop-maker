@@ -163,9 +163,20 @@ img, svg, video, canvas { max-width: 100%; }
 .hb-home-sections > * { grid-column: content; min-inline-size: 0; }
 .hb-home .ss-section { display: grid; grid-template-columns: var(--ss-lines); padding-block: 64px; }
 .hb-home .ss-section > :not(.ss-container) { grid-column: content; }
+
+/* Shared rules from the layout kit's frame.css are read-only (rewritten each build),
+   so they are restated here for this site's pages. */
+.ss-lines { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+.ss-head { font-size: clamp(1.4rem, 1.8vw, 1.8rem); font-weight: var(--weight-strong); line-height: 1.15; letter-spacing: -0.02em; margin: 0; grid-column: 1 / -1; }
+.ss-body p + p { margin-top: var(--space-2); }
+.ss-body li + li { margin-top: var(--space-2); }
+
+/* Reading measure: body copy keeps a line between about 45 and 90 characters. */
+.hb-prose p, .ss-body p, .hb-block p, .ss-lead p { max-width: 80ch; }
+.hb-row--split p, .hb-cell p { max-width: 80ch; }
 /* The muted ink on the stage ground (#181B22 / #4A5568 on #1D2129 reads 1.07:1).
    Only text set on a stage band takes these; ground itself stays #1D2129. */
-.hb-home .ss-section > .ss-container { grid-column: feature; }
+.hb-home .ss-section > .ss-container { grid-column: content; }
 .hb-home .ss-closing { padding-block: 64px; }
 .hb-home .ss-section:nth-child(even) { background: var(--hb-mint-light); }
 .hb-section-lead { max-width: 74ch; margin-top: 0; color: var(--soft); font-size: 17px; line-height: 1.7; text-wrap: pretty; }
@@ -215,6 +226,19 @@ img, svg, video, canvas { max-width: 100%; }
 .hb-footer-note a { color: #FFFFFF; }
 
 @media (max-width: 720px) {
+  /* Sample rows are the site's own examples, labelled as such, so they never read
+     as the visitor's result; the visitor's controls stay in the editor above. */
+  .hb-home .hb-section-samples { padding: 20px; border-radius: var(--radius); background: var(--hb-mint-light); }
+  .hb-home .hb-section-samples::before {
+    content: "Example output — generated on this site, no account";
+    display: block;
+    margin-bottom: 10px;
+    color: var(--soft);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
   .hb-header, .hb-header-inner { min-height: 62px; }
   .hb-header-inner { position: relative; width: calc(100% - 28px); gap: 12px; justify-content: space-between; }
   .hb-brand { font-size: 18px; }
@@ -554,7 +578,9 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
   }
   .hb-home .ss-section > .ss-container > .ss-head { grid-column: 1; }
   .hb-home .ss-section > .ss-container > :not(.ss-head) { grid-column: 2; }
-  .hb-home .ss-faq > .ss-container, .hb-home .ss-closing > .ss-container { display: block; }
+  .hb-home .ss-faq > .ss-container { display: block; }
+.hb-home .ss-faq .ss-container > .ss-head { margin-block: 0 20px; }
+.hb-home .ss-closing > .ss-container { display: block; }
 }
 @media (max-width: 720px) {
   .hb-stage-inner { gap: 16px; }
