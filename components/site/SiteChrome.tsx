@@ -27,7 +27,7 @@ function Visitor(){
      window.removeEventListener('focus',update);
    };
  },[]);
- return <AccountArea className="hb-visitor" labels={{signIn:"Sign in with Google",comingSoon:"Google sign-in unavailable"}}/>;
+ return <AccountArea className="hb-visitor" labels={{signIn:"Sign in with Google",comingSoon:"Sign-in unavailable"}}/>;
 }
 function LoginStatus(){
  const [issue,setIssue]=useState('');
