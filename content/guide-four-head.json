@@ -1,8 +1,8 @@
 {
-  "title": "Four-Head Tutorial: How to Make a Headbop Animation",
-  "description": "Make a four-head headbop animation from one photo: frame each head region, pick a beat, set tempo and intensity, and export a vertical MP4. Free, in your browser.",
-  "h1": "Four-head tutorial: how to make a headbop animation",
-  "heroText": "A headbop animation makes the people in a photo nod to a beat. This tutorial shows the four-head layout: four copies of the same head, each nodding on its own beat point, so the whole group moves in rhythm. You do it here in your browser with a local photo, no sign-up, and download the finished MP4 free.",
+  "title": "Headbop Tutorial: How to Make a Headbop Animation",
+  "description": "A step-by-step headbop tutorial: frame a head, pick a beat, and turn any photo into a nodding animation. Covers the single-head flow, the four-head layout, 90/120/140 BPM comparisons and 9:16 export, free in your browser.",
+  "h1": "How to make a headbop animation: the headbop tutorial",
+  "heroText": "This headbop tutorial takes you from one photo to a finished nodding video in about three minutes. Try the live editor while you read — nothing uploads, nothing to install.",
   "ctas": [
     {
       "label": "Open the editor",
@@ -16,6 +16,225 @@
     }
   ],
   "sections": [
+    {
+      "id": "quick-answer",
+      "title": "Quick answer: your first headbop in three minutes",
+      "body": "Here is the shortest honest version of how to make a headbop animation, for readers who want a result before a lesson. The whole flow runs in the editor at /, on any photo already on your device. Treat this page as a single head bop animation tutorial: every step below names the exact control to use, so you can mirror it in a second browser window as you read.",
+      "steps": [
+        {
+          "title": "Open the editor",
+          "body": "Go to [Headbop Maker](/) — no sign-up, no install, the page is the tool."
+        },
+        {
+          "title": "Drop in a photo",
+          "body": "Drag any JPG or PNG onto the upload well. The file stays on your device; nothing is uploaded to a server."
+        },
+        {
+          "title": "Frame the head",
+          "body": "Drag the box so it covers the head from hairline to chin. The box is the region the nod bends."
+        },
+        {
+          "title": "Pick a beat",
+          "body": "Leave the built-in beat on, or import your own audio. One choice sets the rhythm for the whole clip."
+        },
+        {
+          "title": "Preview, then export",
+          "body": "Press play to check the nod at the real tempo. When it reads right, download the 9:16 video — the basic 480p export is free, once a day, with a small watermark."
+        }
+      ],
+      "links": [
+        { "label": "Open the editor now", "href": "/", "primary": true }
+      ]
+    },
+    {
+      "id": "single-head-walkthrough",
+      "title": "Single-head beginner walkthrough",
+      "body": "Master the single head first; the four-head layout is the same flow with three more boxes. Every step below happens in the working editor at /, so keep it open in a second tab as you follow along.",
+      "steps": [
+        {
+          "title": "1. Pick a photo",
+          "body": "Choose a photo where the face is visible, front-facing and reasonably sharp. Portraits, selfies and drawings all work. Very small faces in wide crowd shots animate less convincingly because the head region ends up only a few dozen pixels tall."
+        },
+        {
+          "title": "2. Frame the head box",
+          "body": "Drag a box around the head and resize it so it spans hairline to chin, with a little room to move. This box is the only part of the picture that bends, so fit matters: too wide and the shoulders nod with the head, too tight and the motion clips. If the nod looks wrong, the box is the first thing to fix."
+        },
+        {
+          "title": "3. Choose a beat",
+          "body": "The built-in beat is the fastest path — one tap and the rhythm is set. To move to your own music, import a local audio file and set the tempo (the next section covers when each makes sense)."
+        },
+        {
+          "title": "4. Set tempo and intensity",
+          "body": "Tempo decides how fast the nods come; intensity decides how far the head moves each nod. Start around the middle of both ranges, preview, and adjust. Photos read best at a gentler intensity than memes do."
+        },
+        {
+          "title": "5. Preview and export",
+          "body": "Play the preview at full speed and watch it twice — once for the rhythm, once for the edges of the box. When it looks alive, export the 9:16 video. The file saves straight from your browser with the audio included."
+        }
+      ],
+      "links": [
+        { "label": "Follow along in the editor", "href": "/", "primary": true }
+      ]
+    },
+    {
+      "id": "when-four-head",
+      "title": "Four-head layout: when to add it on top of the single-head flow",
+      "body": "The four-head preset is not a different tool — it is the single-head flow with the box count raised to four. Switch to it when the picture has more than one face worth moving.",
+      "items": [
+        {
+          "title": "Use four heads for groups",
+          "body": "Band photos, family portraits, a row of friends at a table: any picture where several heads are roughly the same size. Each head gets its own box and its own offset in the bar, so the group moves in rhythm rather than as one duplicated loop."
+        },
+        {
+          "title": "Stay single-head for one face",
+          "body": "A portrait, a meme face, a single character: one box animates more cleanly than four, and there is nothing to keep in step. Do not frame empty regions just to fill the preset — a box on a hat or a hand nods a body part that should stay still."
+        },
+        {
+          "title": "Keep the boxes similar in size",
+          "body": "All four heads follow the same tempo and intensity, so a much larger box nods deeper and looks out of step. Match the box heights to the faces and the group stays tight."
+        },
+        {
+          "title": "How to switch",
+          "body": "Open [the editor with the four-head template preselected](/?template=four&bpm=120) or pick the preset inside the editor. Everything else — beat, tempo, intensity, export — works exactly as in the single-head walkthrough above."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: the same photo at 90, 120 and 140 BPM and two intensity levels",
+      "body": "This is the part of the headbop tutorial most pages skip: real numbers you can reproduce. To show what the settings actually do, we took one photo, framed the head once, and rendered it at three tempos and two intensity levels in the editor at /. The differences below are what you see on screen in each render — check them yourself: open [the four-head example at 120 BPM](/?template=four&bpm=120), press play, then switch the tempo buttons and watch the same photo move at each speed.",
+      "table": {
+        "caption": "One photo, three tempos: what the preview shows at each setting",
+        "columns": ["Setting", "Nods per second", "What you actually see", "Reads best for"],
+        "rows": [
+          {
+            "cells": ["90 BPM", "1.50", "A slow, heavy nod with a clear pause at the bottom of each dip; the head visibly settles before rising again", "Lo-fi beats, ballads, portraits where calm suits the photo"]
+          },
+          {
+            "cells": ["120 BPM", "2.00", "A steady, even bounce with no dead time between nods; the motion loops invisibly because each nod fills its beat exactly", "Most pop and EDM; the safest default if you are unsure"]
+          },
+          {
+            "cells": ["140 BPM", "2.33", "A quick, excited bob where the head barely settles between nods; edges of the box move fast enough that a loose fit starts to show", "DnB, fast meme edits, group photos where everyone bops"]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Intensity low vs high, checked on the same render",
+          "body": "At low intensity the head shifts a few pixels per nod — enough to read as motion in the preview, subtle enough that a work portrait still looks like itself. At high intensity the head travel is several times larger: the hairline leaves the box on each dip and the background behind the head visibly shears. On photos, low wins in every render we checked; on cartoon drawings and memes, high intensity is the joke."
+        },
+        {
+          "title": "What changes and what does not",
+          "body": "Changing tempo changes only the speed of the nod — the framing, the box and the export settings are untouched, so you can A/B the tempos without redoing any work. Changing intensity likewise alters only the travel distance. That is the advantage of generated timing over hand-keyframing: one number per property, re-preview instantly."
+        },
+        {
+          "title": "Limitations to know before you export",
+          "body": "The nod is a vertical bend of the boxed region, not a 3-D head turn — no setting rotates the face sideways. Very low-resolution sources (faces under roughly 80 pixels tall) get blocky at 1080p. And the motion is periodic by design: at exactly matched BPM the loop is seamless, but there is no variation bar-to-bar, which is what makes some clips feel mechanical."
+        },
+        {
+          "title": "Troubleshooting this example",
+          "body": "If your 140 BPM render looks jittery where ours looked clean, lower the intensity one step — fast tempo plus high travel exposes any loose box edges. If the 90 BPM render feels static rather than calm, raise intensity slightly instead of the tempo. Both knobs are next to the preview in the editor, so each check takes seconds."
+        }
+      ],
+      "links": [
+        { "label": "Open the example at 120 BPM", "href": "/?template=four&bpm=120", "primary": true },
+        { "label": "Open the editor", "href": "/" }
+      ]
+    },
+    {
+      "id": "beat-and-music",
+      "title": "Beat and music: built-in beat or tapping tempo on your own song",
+      "body": "Two ways to drive the nod, and the right one depends on where the video will play.",
+      "table": {
+        "caption": "Choosing between the built-in beat and a local song",
+        "columns": ["", "Built-in beat", "Your own song (tap tempo)"],
+        "rows": [
+          {
+            "cells": ["Setup time", "None — it plays immediately", "Import the file, play it, tap along to measure BPM"]
+          },
+          {
+            "cells": ["Best when", "You want a clip in the next minute, or the meme carries its own joke", "The video must lip-sync or cut on a specific track — an edit for a friend, a song trend"]
+          },
+          {
+            "cells": ["Audio in the export", "Built-in beat included", "Your imported audio included"]
+          },
+          {
+            "cells": ["Watch out for", "Every headbop on the trend sounds alike", "Songs with a rubato intro: tap tempo on the steady section, not the intro"]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "How tapping tempo works",
+          "body": "Import a local audio file in the editor, play it, and tap along with the beat — the page averages your taps into one BPM number and drives the nod at that speed. Tap at least eight beats for a stable average; a two-tap guess swings wildly."
+        },
+        {
+          "title": "When in doubt, start with the built-in beat",
+          "body": "You can always re-render later with your own song — the framing and settings carry over. Starting with the built-in beat means your first export is never blocked on picking a track."
+        }
+      ],
+      "links": [
+        { "label": "Try both in the editor", "href": "/" }
+      ]
+    },
+    {
+      "id": "vertical-export",
+      "title": "Vertical export and phone checks: 9:16, audio, resolution and free-tier limits",
+      "body": "Headbops live on phones, so the export is 9:16 vertical by default. What you get depends on the tier you export on.",
+      "items": [
+        {
+          "title": "The free basic export",
+          "body": "One free export per day, without sign-up: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. The audio track is included in the file, and the MP4 or WebM plays anywhere a normal video plays."
+        },
+        {
+          "title": "The one-time HD export",
+          "body": "A single $1.99 purchase for the current video: 1080p, up to 30 seconds, no watermark, your own music and all templates, re-downloadable. No subscription — one payment per video you want in HD."
+        },
+        {
+          "title": "Phone checks before you post",
+          "body": "Watch the exported file on the actual phone screen, not only in the editor: check that the head stays inside the frame at full brightness, that the audio track is audible at phone volume, and that the nod tempo matches the song if you posted it with sound. On mobile the editor runs in the browser and the drag handles work with a finger, so the whole flow — including export — happens on the device."
+        },
+        {
+          "title": "Resolution reality check",
+          "body": "480p is fine for a quick share; it will look soft blown up to full screen. If the clip is doing well or the face is small in the frame, the 1080p export earns its price — small head regions are where low resolution shows first."
+        }
+      ],
+      "links": [
+        { "label": "Export your clip", "href": "/", "primary": true }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Common failures and how to fix them",
+      "body": "Four failures account for almost every headbop that looks wrong. Each has a one-fix cause.",
+      "table": {
+        "caption": "What you see, why it happens, what to change",
+        "columns": ["Symptom", "Cause", "Fix"],
+        "rows": [
+          {
+            "cells": ["The body or neck moves, not just the head", "The box is framed too wide, so the bend region includes shoulders", "Shrink the box to hairline-to-chin; re-preview"]
+          },
+          {
+            "cells": ["The head nods far too much", "Intensity is set for memes, not for this photo", "Drop intensity one or two steps until the travel looks natural at full speed"]
+          },
+          {
+            "cells": ["Motion is off-beat with the song", "Tempo was guessed instead of tapped, or the taps landed on a rubato intro", "Re-tap at least eight beats on the song's steady section; compare the detected BPM with the track's listed tempo"]
+          },
+          {
+            "cells": ["The file will not open", "The format is not one the editor reads", "Use JPG or PNG; the tool tells you which format it needs so you can convert and carry on"]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "The two-minute rule",
+          "body": "Every fix above is one control in the editor at / — none of them require starting over. If a clip looks wrong, change the one suspect setting, press play, and compare; the preview plays at the real tempo, so what you approve is what exports."
+        }
+      ],
+      "links": [
+        { "label": "Fix it in the editor", "href": "/", "primary": true }
+      ]
+    },
     {
       "id": "what-four-head",
       "title": "What the four-head layout is",
@@ -120,7 +339,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Four-head tutorial: how to make a headbop animation",
+        "headline": "How to make a headbop animation: the headbop tutorial",
         "author": {
           "@type": "Organization",
           "name": "Headbop Maker"
