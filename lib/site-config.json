@@ -1724,6 +1724,7 @@
     }
   ],
   "footerNote": "Headbop Maker is an independent browser tool and is not affiliated with TikTok, CapCut, or any video platform. Photos and audio stay on your device.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-17MN45D2WV",
     "clarity": "zuhjryh5qd",
