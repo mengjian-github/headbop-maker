@@ -1,16 +1,35 @@
 const lifetime=7*86400;
 
-/** The signed-in account for a request (its verified Google email), or null. */
-export async function readSession(request,env,url){
+async function sha256Hex(value){
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+ return [...new Uint8Array(hash)].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+
+/**
+ * The signed-in row for a request, from either session format the table holds:
+ * the direct Google flow's legacy rows (id = cookie token, profile JSON,
+ * expires ms, host) or the platform auth module's rows (token_hash = SHA-256
+ * hex of the shipsite_session cookie token, user_email, expires_at ISO).
+ */
+async function findSessionRow(request,env,url){
  const sid=(request.headers.get('cookie')||'').split(/; */).find(s=>s.startsWith('shipsite_session='))?.slice(17)||'';
  if(!sid||!env.DB)return null;
  try{
-  const row=await env.DB.prepare('SELECT profile FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
-  if(!row)return null;
-  const profile=JSON.parse(row.profile);
-  const email=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
-  return email?{email,name:typeof profile.name==='string'?profile.name:'',picture:typeof profile.picture==='string'?profile.picture:''}:null;
+  const legacy=await env.DB.prepare('SELECT id,profile FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
+  if(legacy){
+   const profile=JSON.parse(legacy.profile);
+   const email=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
+   return email?{id:legacy.id,kind:'legacy',profile:{email,name:typeof profile.name==='string'?profile.name:'',picture:typeof profile.picture==='string'?profile.picture:''}}:null;
+  }
+  const row=await env.DB.prepare('SELECT id,user_email FROM shipsite_sessions WHERE token_hash=? AND expires_at>?').bind(await sha256Hex(sid),new Date().toISOString()).first();
+  if(!row||typeof row.user_email!=='string'||!row.user_email)return null;
+  return {id:row.id,kind:'auth',profile:{email:row.user_email,name:'',picture:''}};
  }catch{return null}
+}
+
+/** The signed-in account for a request (its verified Google email), or null. */
+export async function readSession(request,env,url){
+ return (await findSessionRow(request,env,url))?.profile||null;
 }
 
 export async function auth(request,env){
@@ -29,14 +48,14 @@ export async function auth(request,env){
  if(route==='config')return json({sign_in_ready:ready});
  if(route==='logout'){
   if(request.method!=='POST'||(request.headers.has('origin')&&request.headers.get('origin')!==url.origin))return json({error:'invalid_request'},403);
-  if(sid)await db.prepare('DELETE FROM shipsite_sessions WHERE id=?').bind(sid).run();
+  if(sid)await db.prepare('DELETE FROM shipsite_sessions WHERE id=? OR token_hash=?').bind(sid,await sha256Hex(sid)).run();
   session('');return html&&!request.headers.has('x-requested-with')?redirect('/',303):json({ok:true});
  }
  if(route==='me'){
-  const row=sid&&await db.prepare('SELECT profile FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
-  const user=row?JSON.parse(row.profile):null;
+  const found=await findSessionRow(request,env,url);
+  const user=found?.profile||null;
   const paid=user&&env.DB?await db.prepare("SELECT COUNT(*) AS n FROM hb_grants WHERE user_email=? AND mode=? AND status='active'").bind(String(user.email||'').trim().toLowerCase(),env.SHIPSITE_ENVIRONMENT==='production'?'live':'test').first():null;
-  return row?json({signedIn:true,user,plan:Number(paid?.n??0)>0?'hd_export':'free',subscription:false}):json({signedIn:false},401);
+  return user?json({signedIn:true,user,plan:Number(paid?.n??0)>0?'hd_export':'free',subscription:false}):json({signedIn:false},401);
  }
  if(route==='google/start'){
   if(!ready)return html?redirect('/?sign_in=google_auth_not_configured'):json({error:'google_auth_not_configured'},409);

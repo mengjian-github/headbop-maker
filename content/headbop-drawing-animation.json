@@ -69,6 +69,10 @@
         {
           "title": "Judge it like a viewer",
           "body": "Watch both versions twice at full speed. The one that reads as a natural head bob — not a rocking or a bounce — is your pivot. On a hand-drawn sample worked through in the live editor, the neck position was the one that landed; the crown position made the whole head look like it was sliding off the shoulders. Your drawing may differ, which is exactly why the comparison is worth ten seconds."
+        },
+        {
+          "title": "Use three criteria to pick the winner",
+          "body": "Keep the pivot that (1) leaves no gap at the chin or shoulders through the full nod, (2) keeps the body still while the head moves, and (3) reads as a nod rather than a tilt at full speed. If neither position passes all three, split the difference and preview once more — a pivot one or two pixels off the neck usually settles it."
         }
       ]
     },
@@ -126,6 +130,25 @@
         {
           "title": "Check the file before you post",
           "body": "Open the saved file and play it once before uploading anywhere. It should show the nod you previewed and carry the audio. If it does not, the export troubleshooting below covers the common causes."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting when the file or the nod goes wrong",
+      "body": "Three problems cover almost every failed attempt on a drawing: the import, the preview, and the export. Work down the list before changing the drawing itself.",
+      "items": [
+        {
+          "title": "The file will not open in the editor",
+          "body": "Use a JPG, PNG or WebP of the scan or photo. If the image is a PDF or HEIC, convert it to PNG on your device first, then drop it in. A file larger than the screen resolution is fine — the editor scales it down locally."
+        },
+        {
+          "title": "The nod looks wrong: the body rocks or the head slides",
+          "body": "The head region is too big or the pivot is off. Shrink the box so it stops at the chin and hairline, then place the pivot where the head meets the neck and preview again. If the whole frame moves, the box has spilled past the head."
+        },
+        {
+          "title": "The preview is fine but the export fails or comes out silent",
+          "body": "Export needs the clip under 30 seconds for HD and under 5 seconds for the free 480p pass. Trim or raise the tempo until the clip fits the tier you are exporting, and confirm the audio is imported before exporting — the file carries the sound that is loaded at export time."
         }
       ]
     },
