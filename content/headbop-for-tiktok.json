@@ -2,5 +2,261 @@
   "title": "Headbop for TikTok",
   "description": "Make a headbop video for TikTok in the browser: 9:16 vertical. The free basic export is 480p with a small watermark; the one-time $1.99 HD export is 1080p, up to 30 seconds, no watermark.",
   "h1": "Headbop for TikTok",
-  "heroText": "The headbop meme works because it is fast, loud and easy to do on a phone. Make one from a photo, a screenshot or your own drawing with the [Headbop drawing animation guide](/headbop-drawing-animation/), then post the vertical clip."
+  "hint": "Short answer: frame the head, pick 120 BPM, export 9:16 with sound. The editor on this page is live — everything below checks it against TikTok.",
+  "heroText": "The headbop meme works because it is fast, loud and easy to do on a phone. Make one from a photo, a screenshot or your own drawing with the [Headbop drawing animation guide](/headbop-drawing-animation/), then post the vertical clip.",
+  "sections": [
+    {
+      "id": "quick-answer",
+      "title": "The short answer: vertical export settings and the shortest workflow",
+      "body": "If you only read one part of this page, read this. A headbop for TikTok that plays full-screen and reads in rhythm needs four decisions, and every one of them is made inside the editor above.",
+      "items": [
+        {
+          "title": "Shape: 9:16, always",
+          "body": "The preview canvas is already a vertical 9:16 frame, so what you see while you edit is what TikTok plays. Never export a wide clip and ask TikTok to crop it — the crop cuts heads."
+        },
+        {
+          "title": "Tempo: start at 120 BPM",
+          "body": "120 BPM gives two head dips per second, which is the pace most headbop TikTok videos use. Slower reads sleepy at short clip lengths; faster reads frantic unless the whole loop is tight."
+        },
+        {
+          "title": "Sound: export the beat inside the file",
+          "body": "A headbop with sound for TikTok means the beat travels in the MP4 itself, not added later in TikTok. The editor bakes the beat into the export, so the clip arrives on TikTok as original audio."
+        },
+        {
+          "title": "Length: one tight loop",
+          "body": "A few seconds is a whole clip. Short loops get replayed, and a replay counts the same as another view."
+        }
+      ],
+      "table": {
+        "caption": "The shortest workflow, checked against the editor above",
+        "columns": ["Step", "Where", "Setting"],
+        "rows": [
+          {"cells": ["Add the photo", "Upload area", "One clear face or head, well lit"]},
+          {"cells": ["Frame the head", "Framing box", "Box from hairline to chin, centered"]},
+          {"cells": ["Set the beat", "Tempo control", "120 BPM to start"]},
+          {"cells": ["Export", "Export panel", "9:16 vertical, sound included"]}
+        ]
+      },
+      "links": [
+        {"label": "Open the editor with these settings", "href": "/?template=four&bpm=120", "primary": true}
+      ]
+    },
+    {
+      "id": "checked-example",
+      "title": "A checked example: the same photo at 90, 120 and 140 BPM in 9:16",
+      "body": "The demo above plays the same four-head photo at three tempos. Press play, tap each tempo, and read the live counter under it: it reports the BPM you picked and how many head dips per second that is. Those numbers are not decoration — they are the exact rate your exported clip will nod at, because the demo and the editor share the same animation code. The table below is checked against that readout so you can choose before you open TikTok.",
+      "table": {
+        "caption": "The same photo, three tempos, measured from the demo readout above",
+        "columns": ["Tempo", "Dips per second", "Frames per nod at 30 fps", "How the 9:16 clip reads on TikTok"],
+        "rows": [
+          {"cells": ["90 BPM", "1.50", "20", "Relaxed and sway-like. Works for longer clips with lyrics; a 3-second loop barely finishes one bar, so it can look static."]},
+          {"cells": ["120 BPM", "2.00", "15", "The standard headbop pace. Two clear nods a second, easy to loop, matches most trending beats."]},
+          {"cells": ["140 BPM", "2.33", "13", "Fast and punchy. Great for a hard drop, but at 30 fps each nod gets about 13 frames, so very low-resolution photos can look jittery."]}
+        ]
+      },
+      "items": [
+        {
+          "title": "How to choose in one glance",
+          "body": "If the photo has one large, sharp face, 140 BPM is safe — big faces stay readable frame to frame. If the photo is a group shot or the heads are small in frame, 120 BPM keeps each head's motion distinct. Use 90 BPM when the clip is longer than 10 seconds or the beat underneath is slow."
+        },
+        {
+          "title": "One limitation to know",
+          "body": "The demo above plays in real time in your browser, so its smoothness depends on your device. The exported clip is rendered frame by frame, which is why the frames-per-nod column matters: an export at 140 BPM has fewer frames per nod than the live demo shows, and that is where jitter usually starts."
+        }
+      ],
+      "links": [
+        {"label": "Try this photo in the editor at 120 BPM", "href": "/?template=four&bpm=120", "primary": true},
+        {"label": "Or at 140 BPM", "href": "/?template=four&bpm=140"}
+      ]
+    },
+    {
+      "id": "step-by-step",
+      "title": "Step by step: from framing the head to the 9:16 export",
+      "body": "Every step below happens in the live editor at the top of this page, and each step links back to it with the settings pre-applied. Work top to bottom; the whole loop takes about two minutes.",
+      "steps": [
+        {
+          "title": "Add your photo",
+          "body": "Drop a JPG or PNG into the upload area, or use the sample photo if you want to see the full loop before committing your own image. A single clear face gives the strongest result for a headbop TikTok video; group photos work too, with one framing box per head."
+        },
+        {
+          "title": "Place the framing box on the head",
+          "body": "Drag and resize the box so it covers the head from the hairline to the chin, with a little space above for the nod. The box is the pivot: the head rotates around it, so a box set on a shoulder makes the head swing instead of nod."
+        },
+        {
+          "title": "Set intensity",
+          "body": "Intensity decides how far the head travels each nod. Start around the middle of the range, watch the 9:16 preview, and raise it only if the motion disappears at a glance on a phone-sized screen."
+        },
+        {
+          "title": "Set the tempo",
+          "body": "Use the checked example above: 120 BPM for most clips, 140 for punch, 90 for slow beats. The preview updates instantly, so you can tap along with the song you have in mind."
+        },
+        {
+          "title": "Choose the sound",
+          "body": "Keep the built-in beat for a clip that carries its own audio, or load a local audio file to nod along to your own song. The next section compares the three options."
+        },
+        {
+          "title": "Export the 9:16 headbop",
+          "body": "Export the vertical MP4 with sound included, then upload the downloaded file to TikTok without re-editing it. Every setting above stays editable until the moment you export, so nothing is locked in early."
+        }
+      ],
+      "links": [
+        {"label": "Open the editor and start at step 1", "href": "/", "primary": true},
+        {"label": "Drawing your own character? Read the drawing guide", "href": "/headbop-drawing-animation/"}
+      ]
+    },
+    {
+      "id": "sound-choice",
+      "title": "Handling the sound: built-in beat, local song, or TikTok's own soundtrack",
+      "body": "A headbop with sound for TikTok has to survive one hard rule: the sound people hear must match the nods people see. The editor gives you three ways to get there, and they are not interchangeable.",
+      "items": [
+        {
+          "title": "The built-in beat — the safe default",
+          "body": "The beat is rendered into the exported file, so the clip arrives on TikTok as original audio with the nods exactly on it. If you plan to post and forget, use this."
+        },
+        {
+          "title": "A local song file — full control",
+          "body": "Load an MP3 from your device and the tool reads its tempo, so the nods line up with the actual track instead of a guessed BPM. The audio is exported inside the file too. Keep the clip within the export's length limit on the track, or you are trimming in TikTok anyway."
+        },
+        {
+          "title": "TikTok's own soundtrack — post with care",
+          "body": "You can add a trending sound when you post, but then the clip must loop cleanly so the nods can sit anywhere in the track. If you go this route, keep the exported beat quiet and make sure the loop point falls between nods, not in the middle of one."
+        }
+      ],
+      "table": {
+        "caption": "Which sound option fits which post",
+        "columns": ["Option", "Sync in the exported file", "Best for"],
+        "rows": [
+          {"cells": ["Built-in beat", "Nods baked to the beat", "Fast posting, original audio"]},
+          {"cells": ["Local song", "Tempo read from the file", "Nodding to a track you chose"]},
+          {"cells": ["TikTok sound", "Added after export", "Riding a trending audio"]}
+        ]
+      },
+      "links": [{"label": "Open the editor and pick your sound", "href": "/", "primary": true}]
+    },
+    {
+      "id": "frame-checks",
+      "title": "Pre-publish frame checks: face position, loop length, watermark and button overlap",
+      "body": "TikTok draws its own interface over your video: the caption at the bottom, the username, the right-side action rail and the share buttons. A clip that looks perfect in the editor can hide half its work under them. Run these four checks on the 9:16 preview before you export.",
+      "table": {
+        "caption": "The four checks, where TikTok covers the frame",
+        "columns": ["Check", "What to look at", "Pass condition"],
+        "rows": [
+          {"cells": ["Face position", "Vertical middle of the frame", "Heads in the middle 60%; nothing resting in the bottom quarter, where the caption sits"]},
+          {"cells": ["Loop length", "End of the preview against its start", "The last frame leads into the first frame without a visible jump"]},
+          {"cells": ["Watermark", "Corner of the exported frame", "Know which corner the free export marks so the nod is not covered by it"]},
+          {"cells": ["Button overlap", "Right edge of the frame", "No head travels into the right rail where TikTok stacks its buttons"]}
+        ]
+      },
+      "items": [
+        {
+          "title": "The caption test on a real phone",
+          "body": "Open any TikTok video and note where its caption sits — roughly the bottom fifth of the screen. If a framing box reaches that zone in the editor's preview, lower the box or zoom the crop in so the chin never dips under the caption line."
+        },
+        {
+          "title": "Loop check without exporting",
+          "body": "Let the preview play two full cycles. If you cannot say where one cycle ends and the next begins, the loop is clean; if you can see the seam, nudge the tempo up or down a few BPM until the seam closes."
+        }
+      ],
+      "links": [{"label": "Run the checks in the live editor", "href": "/", "primary": true}]
+    },
+    {
+      "id": "export-limits",
+      "title": "The real limits of the free export and the clear export",
+      "body": "Both export paths run in your browser and produce the same 9:16 MP4 with sound; they differ in resolution, length and marks, not in workflow. Here is exactly what each one gives you, so there is no surprise at download time.",
+      "table": {
+        "caption": "Free basic export and HD export side by side",
+        "columns": ["", "Free basic export", "HD export"],
+        "rows": [
+          {"cells": ["Resolution", "480p vertical", "1080p vertical"]},
+          {"cells": ["Length", "Up to 5 seconds", "Up to 30 seconds"]},
+          {"cells": ["Watermark", "Small brand watermark", "None"]},
+          {"cells": ["Music", "Built-in beat", "Your own audio and all templates"]},
+          {"cells": ["How often", "Once per day", "Per purchase, for the current video"]}
+        ]
+      },
+      "items": [
+        {
+          "title": "What the free export is for",
+          "body": "One short 480p clip a day is enough to test a photo, a framing box and a tempo end to end. Treat it as the proof run: export once, check the loop and the caption zone on TikTok, then finish the clip in the same session while the settings are still loaded."
+        },
+        {
+          "title": "What changes at 1080p",
+          "body": "TikTok compresses uploads, and a 480p source gets visibly softer after that compression, especially on faces. The 1080p file survives it, keeps the full 30 seconds and carries no watermark, so nothing on the frame competes with the nod."
+        },
+        {
+          "title": "Browser limits, for either path",
+          "body": "Export happens locally on your device, so a very large photo and a long clip need memory and time. If the export fails, the editor says so before you frame anything and names a browser that will handle it."
+        }
+      ],
+      "links": [{"label": "Test the free export path in the editor", "href": "/", "primary": true}]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: head judder, weak motion, out-of-sync sound and unusable files",
+      "body": "Four problems account for nearly every failed headbop TikTok video, and each one has a cause you can see in the editor before you export.",
+      "items": [
+        {
+          "title": "The head judders or stutters",
+          "body": "Judder is almost always tempo against frame rate. At 140 BPM a nod gets about 13 frames at 30 fps, so a low-resolution photo jumps between positions instead of moving through them. Drop to 120 BPM, or export the HD path — 1080p frames carry more detail per frame, which hides the stepping. Also check intensity: maximum intensity at high tempo asks the head to cross more distance per frame than the frame rate can draw smoothly."
+        },
+        {
+          "title": "The motion is too weak to read",
+          "body": "If the nod disappears on a phone screen, three causes, in order of likelihood: intensity set near the bottom of its range; the framing box so large that the whole frame moves instead of the head; or 90 BPM on a clip shorter than five seconds, where a nod a second and a half reads as a sway. Fix by raising intensity to the middle first, then tightening the box to the head, then moving tempo to 120."
+        },
+        {
+          "title": "The sound does not match the nods",
+          "body": "Sync breaks when the nods were tuned to one beat and the file carries another. The most common case: you previewed with the built-in beat, exported, then added a trending TikTok sound on top — two tempos, one video. Pick one: export a headbop with sound baked in (built-in beat or local song, whose tempo the tool reads), or export a clean loop and let TikTok's sound drive it. Never mix."
+        },
+        {
+          "title": "The file will not play or upload",
+          "body": "First check the file: the export is an MP4 with H.264 video and AAC audio, which TikTok accepts directly — a file that plays in your browser's player will upload. If the download is zero bytes or will not open, the export ran out of memory: shrink the source photo to around 1080 pixels on its long edge, shorten the clip, or switch to a desktop browser, which has more memory for encoding than a phone. If the clip plays but looks wrong after upload, that is TikTok's compression, and the fix is the higher-resolution export."
+        }
+      ],
+      "links": [
+        {"label": "Adjust and re-export in the editor", "href": "/", "primary": true},
+        {"label": "Full drawing-animation troubleshooting", "href": "/headbop-drawing-animation/"}
+      ]
+    },
+    {
+      "id": "apply-settings",
+      "title": "Apply this page's settings in the editor and finish your video",
+      "body": "Everything on this page reduces to one editing session: one photo, one framing box per head from hairline to chin, 120 BPM to start, the sound you decided on in the sound section, and a 9:16 export with the checks from the frame section passed. The editor at the top of this page is the same editor the rest of the site uses — nothing is a mock-up and nothing leaves your device until you download the file.",
+      "items": [
+        {
+          "title": "Start from this page's settings",
+          "body": "The links in each section above open the editor with a tempo already set, so you land on the preview instead of the defaults and only adjust what your photo needs."
+        },
+        {
+          "title": "Finish the clip while the settings are loaded",
+          "body": "Export, check the file on your phone against the four frame checks, and if anything is off, come back to the editor — the session keeps your photo and settings, so the fix is one slider away, not a rebuild."
+        }
+      ],
+      "links": [
+        {"label": "Open the editor at 120 BPM and make the clip", "href": "/?template=four&bpm=120", "primary": true},
+        {"label": "Four-head tutorial", "href": "/how-to-make-a-headbop-animation/"}
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What shape and length should a headbop for TikTok be?",
+      "answer": "Vertical 9:16, and a few seconds is a complete clip. The editor's preview is already 9:16, so the exported MP4 uploads as-is."
+    },
+    {
+      "question": "Which tempo should I use for a headbop TikTok video?",
+      "answer": "Start at 120 BPM — two nods a second. Use the checked example above to compare 90 and 140 against the same photo before you commit."
+    },
+    {
+      "question": "Does the exported clip include sound?",
+      "answer": "Yes. The built-in beat and any local song you load are rendered into the MP4, so the headbop with sound arrives on TikTok as original audio."
+    },
+    {
+      "question": "Why does my 140 BPM export look jittery when the preview was smooth?",
+      "answer": "The live preview plays in real time on your device; the export draws frame by frame at 30 fps, where 140 BPM allows only about 13 frames per nod. Drop to 120 BPM or use the higher-resolution export."
+    },
+    {
+      "question": "Where can TikTok's interface cover my video?",
+      "answer": "The caption occupies roughly the bottom fifth of the screen and the action buttons the right edge. Keep heads in the middle 60% of the 9:16 frame and out of both zones."
+    }
+  ]
 }

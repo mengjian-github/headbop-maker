@@ -34,7 +34,7 @@ export default function TikTokGuide({config,content}:{config:any;content:any}){
  const t=uiStringsFor(config.language);
  const cta=content.ctas?.[0];
  return <><a className="hb-skip" href="#main">{t.skip}</a><SiteHeader config={config} currentPath={path}/><main id="main" className="ss-main hb-doc"><article>
- <div className="ss-container hb-doc-head"><div><h1>{content.h1}</h1><p><CopyText>{content.heroText}</CopyText></p></div><Demo t={t}/></div>
+ <div className="ss-container hb-doc-head"><div><h1>{content.h1}</h1>{content.hint?<p className="ss-hint">{content.hint}</p>:null}<p><CopyText>{content.heroText}</CopyText></p></div><Demo t={t}/></div>
  <ContentSections sections={content.sections}/>
  {cta?<div className="ss-container hb-links"><a href={cta.href}>{cta.label}</a></div>:null}
  </article></main><SiteFooter config={config} currentPath={path}/></>}
