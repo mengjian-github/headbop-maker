@@ -239,6 +239,34 @@
       "lastModified": "2026-12-21"
     },
     {
+      "path": "/google-headbop/",
+      "contentKey": "google-headbop",
+      "title": "Google Headbop: Make a Head-Bop Animation Without Google AI Mode",
+      "description": "Google headbop requests explained: a copyable English prompt, what to do when you get a static image or code back, and a free browser editor that turns one photo into a 9:16 head-bop video. Not affiliated with Google.",
+      "index": true,
+      "canonical": "/google-headbop/",
+      "navLabel": "Pet Headbop Maker",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/google-headbop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2b3a5089b26cbc0171a58ce97c04a81ca405b5f4f312725b469b72c18042b465",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1bbadd995f70f694304f771e81d16c47a7471855fa8e85c875ed1974758657a7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Headbop Maker",
@@ -1677,6 +1705,10 @@
         {
           "label": "Pet Headbop Maker",
           "href": "/pet-headbop-maker/"
+        },
+        {
+          "href": "/google-headbop/",
+          "label": "Google Headbop"
         },
         {
           "label": "Meme maker",

@@ -5,6 +5,7 @@ import Templates from "./Templates";
 import Guide from "./Guide";
 import TikTokGuide from "./TikTokGuide";
 import HeadbopDrawingAnimation from "./HeadbopDrawingAnimation";
+import GoogleHeadbop from "./GoogleHeadbop";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/headbop-meme-maker/": MemeMaker,
   "/headbop-drawing-animation/": HeadbopDrawingAnimation,
   "/pet-headbop-maker/": PetMaker,
+  "/google-headbop/": GoogleHeadbop,
 
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

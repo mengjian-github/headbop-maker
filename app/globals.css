@@ -408,6 +408,20 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
  .studio .files strong {font-size:15px}
  .studio .actions {font-size:15px;gap:8px}
 }
+/* The HD export offer: its own group under the free path, not a stray line on the tool. */
+.hb-offer {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  display: grid;
+  justify-items: start;
+  align-items: start;
+  gap: 10px;
+}
+.hb-offer .hb-tool-note { max-width: 46ch; color: var(--text-muted, #4A5568); line-height: 1.5; }
+
 @media(max-width:369px) {
  .hb-home .hb-tool-hero .ss-container {width:calc(100% - 12px)}
  .hb-home .ss-tool.studio {padding:14px}
@@ -465,10 +479,27 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
 .hb-header .ss-header-actions { flex: 0 0 auto; min-width: 0; display: flex; align-items: center; }
 .hb-header .ss-header-row > *:not(.ss-header-actions) { min-width: 0; }
 .hb-visitor { flex: 0 0 auto; width: auto; min-width: 0; margin-inline-start: auto; }
-.hb-visitor button, .hb-visitor a {
+.hb-visitor {
   flex: 0 0 auto; width: auto; min-width: 176px; max-width: 230px;
   white-space: normal; overflow-wrap: normal; word-break: normal;
   line-height: 1.25; text-align: center; justify-content: center; writing-mode: horizontal-tb;
+}
+/* Narrow screens: the brand keeps its full, readable name; the sign-in control and
+   the menu button shrink instead, wrap to two lines and never overlap the brand. */
+@media (max-width: 520px) {
+  .hb-header .ss-header-actions { flex: 0 1 auto; gap: 6px; }
+  .hb-header .hb-visitor { flex: 0 1 auto; min-width: 0; }
+  .hb-header .hb-visitor button, .hb-header .hb-visitor a { min-width: 0; max-width: none; padding-inline: 10px; font-size: 13px; }
+  .hb-header .ss-header-menu summary { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 10px; padding: 8px; }
+}
+/* A closed header menu's drawer still occupies layout (details hiding skips painting, not geometry), pushing 320px-wide pages 30px sideways. */
+.ss-header-menu:not([open]) .ss-header-drawer, .ss-header-group:not([open]) .ss-header-drop { display: none; }
+@media (max-width: 369px) {
+  .hb-header .ss-header-row { gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+  .hb-header .ss-header-actions { margin-inline-start: auto; }
+  .hb-header .hb-brand { font-size: 14px; gap: 5px; min-height: 44px; }
+  .hb-header .hb-brand img { width: 24px; height: 24px; }
+  .hb-header .hb-visitor button, .hb-header .hb-visitor a { font-size: 12px; padding-inline: 8px; line-height: 1.2; }
 }
 .hb-visitor {
   --accent: var(--ink);
@@ -531,8 +562,8 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
   font-size: clamp(32px, 4.4vw, 56px); font-weight: 850; line-height: 1.08; letter-spacing: -.045em;
   text-align: center; text-wrap: balance;
 }
-.hb-stage .hb-hero-intro { margin: 0; max-width: 78ch; color: var(--stage-muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
-.hb-hero-cta { margin: 0; }
+.hb-stage .hb-hero-intro { margin: 0 auto; max-width: 68ch; color: var(--stage-muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; text-align: center; }
+.hb-hero-cta { margin: 0; text-align: center; }
 .hb-hero-cta a { color: var(--stage-text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .hb-hero-cta a:hover { color: var(--secondary); }
 
