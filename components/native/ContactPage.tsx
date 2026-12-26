@@ -24,7 +24,7 @@ export default function ContactPage({ content, config }: { content: any; config:
     <SiteHeader config={config} currentPath="/contact/" />
     <main id="main" className="ss-main hb-doc hb-contact">
       <article>
-        <div className="ss-container hb-doc-head">
+        <div className="ss-container hb-doc-head" id="contact-form">
           <div className="hb-contact-main">
             <h1>{content.h1}</h1>
             <p><CopyText>{content.heroText}</CopyText></p>

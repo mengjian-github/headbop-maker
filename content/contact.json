@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Write your message",
-      "href": "/contact/",
+      "href": "#contact-form",
       "primary": true
     }
   ],

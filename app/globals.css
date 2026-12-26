@@ -302,7 +302,30 @@ img, svg, video, canvas { max-width: 100%; }
 
 .hb-home .ss-section p{max-width:76ch}
 body .ss-header.ss-lines,body .ss-faq,body .ss-faq-item{border:0}
-.hb-contact h1{font-size:clamp(40px,4vw,56px)}
+.hb-contact h1{font-size:clamp(30px,3.4vw,48px)}
+/* The contact form's submit: the page's filled primary, full width on the inputs' edges. */
+.hb-contact .hb-report > button.hb-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.hb-contact .hb-report > button.hb-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: #FFFFFF; }
+.hb-contact .hb-report > button.hb-primary:active { border-color: var(--accent-active); background: var(--accent-active); transform: translateY(2px); }
+.hb-contact .hb-report > button.hb-primary[disabled],
+.hb-contact .hb-report > button.hb-primary[aria-disabled="true"] { border-color: #D9A3AE; background: #E7BEC6; color: #4F1B24; cursor: not-allowed; transform: none; }
+.hb-contact .hb-report > button.hb-primary:focus-visible { outline: 3px solid #F5B700; outline-offset: 3px; }
+.hb-contact #contact-form { scroll-margin-top: 96px; }
 
 .hb-home.ss-main { background:#F3F5F8; color:#181B22 }
 body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
