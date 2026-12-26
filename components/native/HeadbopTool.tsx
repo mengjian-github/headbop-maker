@@ -20,7 +20,8 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  // A sample (the built-in drawing or a template preset) is not the visitor's own work: its result is marked as a sample and never counted as a customer result.
  const [isSample,setIsSample]=useState(false);
  const trackedResult=useRef(false);
- const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
+ const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
  useEffect(()=>{
    if(!take||trackedResult.current||isSample)return;
    trackedResult.current=true;
@@ -70,11 +71,19 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  useEffect(()=>{
    if(resumed.current)return;
    const q=new URLSearchParams(location.search);
-   if(q.get('hb_buy')!=='1')return;
+  if(q.get('hb_pay')==='failed'){
+    resumed.current=true;q.delete('hb_pay');
+    const rest=q.toString();
+    history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:''));
+    setError('paymentFailed');return;
+  }
+  if(q.get('hb_buy')!=='1')return;
    const plan=q.get('plan')||'';
    if(!plan)return;
    resumed.current=true;
-   q.delete('hb_buy');q.delete('plan');
+  const returnWorkId=q.get('work_id');
+  if(returnWorkId&&UUID.test(returnWorkId))workId.current=returnWorkId;
+  q.delete('hb_buy');q.delete('plan');
    const tail=q.toString();
    history.replaceState(history.state,'',location.pathname+(tail?'?'+tail:''));
    track('cta_click',{label:'buy',source:'sign-in-return',plan});

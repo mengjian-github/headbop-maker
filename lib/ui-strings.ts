@@ -64,6 +64,7 @@ const primary = {
   tooManyImages: "Choose one photo. Add the other images one at a time so you can pick which to keep.",
   fileTooLarge: "That file is too large. Choose a photo under 30 MB or a song under 100 MB.",
   mixedFiles: "Add one image and, if you like, one audio file.",
+  paymentFailed: "Payment couldn't be started. You haven't been charged — please try again.",
   canvasError: "This browser could not start the canvas. Try a current browser.",
   audioError: "Audio playback is blocked. Press Play preview again.",
   unsupportedFormat: "This browser cannot record that format. Choose WebM or try Safari for MP4.",
