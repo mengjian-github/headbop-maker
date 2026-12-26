@@ -4,6 +4,10 @@ const ALLOWED = new Set([
   "page_view", "task_start", "task_complete", "task_error", "export", "task_result_shown",
   "paywall_shown", "cta_click", "price_view", "first_paid_use",
   "checkout_cancel_return", "checkout_failure_return",
+  // The checkout funnel: the buy click (cta_click), the payment page opening (checkout_opened,
+  // fired by the Worker when the Stripe session is created), sign-in in the middle of checkout
+  // and any failure to open a session. Counts stay aggregate; no session or email ever lands here.
+  "checkout_opened", "checkout_error", "checkout_signin_required",
   // The owner's funnel for the one-time HD export: preview, intent to export, the quote shown, the buy click and the export's outcome.
   "preview_play", "export_intent", "quote_shown", "buy_click", "export_success", "export_failure",
 ]);

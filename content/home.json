@@ -176,7 +176,7 @@
             "name": "Is Headbop Maker free to try?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The whole flow, from import to a finished download, is free with no account and no payment step. Nothing on the page asks for a card or a subscription, and the clip you download is yours to post."
+              "text": "The editor itself is free: import a photo, preview it and make one watermarked 480p, 5-second export per day with no account. For the current video in full quality — 1080p, up to 30 seconds, no watermark — the HD export is a single $1.99 one-time payment. It is not a subscription, so there is nothing to cancel."
             }
           },
           {

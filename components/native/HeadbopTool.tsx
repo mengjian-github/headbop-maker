@@ -81,7 +81,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
    setTimeout(()=>{
      fetch('/api/pay/status',{credentials:'same-origin',headers:{accept:'application/json'}})
        .then(r=>r.ok?r.json():null)
-       .then(s=>{if(s&&s.ready)window.location.href='/api/pay/checkout?plan='+encodeURIComponent(plan);})
+       .then(s=>{if(s&&s.ready)window.location.href=`/api/pay/checkout?plan=${encodeURIComponent(plan)}&work_id=${workId.current}`;})
        .catch(()=>{});
    },120);
  },[]);
@@ -187,7 +187,7 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  {busy?<button className="link" data-tool-action="cancel" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined);setIsSample(false)}}>{t.startOver}</button>}
  </div>
  {!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
- <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow" onClick={()=>track('cta_click',{label:'buy',source:'paywall',plan:'hd_export'})}>Get the HD export — $1.99</a>
+ <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow" onClick={(e)=>{if(!photo){e.preventDefault();picker.current?.click();return}track('cta_click',{label:'buy',source:'paywall',plan:'hd_export'})}}>Get the HD export — $1.99</a>
  <small className="hb-tool-note">One-time payment, no subscription; the 480p/5 s watermarked daily export is free. <a href="/terms/#refunds">Refunds: see the terms</a>.</small>
  </div>}
  </div></div></ToolFrame></div>

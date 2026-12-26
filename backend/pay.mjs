@@ -344,26 +344,37 @@ export async function pay(request, env) {
       if (raw) { try { body = JSON.parse(raw); } catch { return json({ error: "invalid_body" }, 400); } }
     }
     const pick = (k) => (body ? (typeof body[k] === "string" ? body[k] : "") : (query.get(k) || ""));
+    // A browser that navigates here (a link or a form) must never stop on bare
+    // JSON: every terminal answer for it is a redirect back to the tool, where
+    // the purchase can continue. The page's own fetch calls keep the JSON.
+    const accept = request.headers.get("Accept") || "";
+    const browser = (request.headers.get("Sec-Fetch-Mode") || "").toLowerCase() === "navigate" || accept.includes("text/html");
+    const failCheckout = async (reason, status) => {
+      await recordEvent(env, "checkout_error", "/", { tier: TIER, reason, stage: "open" });
+      return browser ? redirect("/?hb_pay=failed", 303) : json({ error: reason }, status);
+    };
     const plan = pick("plan") || TIER;
-    if (plan !== TIER) return json({ error: "unknown_plan" }, 400);
+    if (plan !== TIER) {
+      await recordEvent(env, "checkout_error", "/", { reason: "unknown_plan", stage: "open" });
+      return browser ? redirect("/?hb_pay=failed", 303) : json({ error: "unknown_plan" }, 400);
+    }
     const period = (pick("period") || pick("interval")).toLowerCase();
-    if (period && !["one_time", "once", "payment"].includes(period)) return json({ error: "wrong_period" }, 400);
-    if (!setup.ready) return json({ error: "payments_not_configured" }, 503);
+    if (period && !["one_time", "once", "payment"].includes(period)) return failCheckout("wrong_period", 400);
+    if (!setup.ready) return failCheckout("payments_not_configured", 503);
     const session = await readSession(request, env, url);
     if (!session) {
       const workId = query.get("work_id") || "";
       const returnTo = `/?hb_buy=1&plan=${encodeURIComponent(plan)}${workId ? `&work_id=${encodeURIComponent(workId)}` : ""}`;
       const signIn = `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`;
-      const accept = request.headers.get("Accept") || "";
-      const navigate = (request.headers.get("Sec-Fetch-Mode") || "").toLowerCase() === "navigate";
+      await recordEvent(env, "checkout_signin_required", "/", { tier: TIER, reason: "sign_in_required", stage: "signin" });
       // A browser navigation gets a page flow (sign in, then back to checkout
       // for this same plan and work); the page's own fetch calls keep the JSON.
-      if (navigate || accept.includes("text/html")) return redirect(signIn, 302);
+      if (browser) return redirect(signIn, 302);
       return json({ error: "sign_in_required", sign_in: signIn }, 401);
     }
-    if (!db) return json({ error: "storage_unavailable" }, 503);
+    if (!db) return failCheckout("storage_unavailable", 503);
     const workId = pick("work_id");
-    if (!UUID.test(workId)) return json({ error: "invalid_work" }, 400);
+    if (!UUID.test(workId)) return failCheckout("invalid_work", 400);
     const label = pick("work_label").replace(/[^\x20-\x7e]/g, "").slice(0, 120);
     const orderId = "ord_" + crypto.randomUUID().replaceAll("-", "");
     const now = Date.now();
@@ -386,10 +397,16 @@ export async function pay(request, env) {
     if (!created.ok || !sessionId || typeof created.data?.url !== "string") {
       await db.prepare("UPDATE hb_orders SET status='canceled', updated=? WHERE id=?").bind(Date.now(), orderId).run();
       console.error("checkout_create_failed", created.status, String(created.data?.error?.message || ""));
-      return json({ error: "checkout_unavailable" }, 502);
+      await recordEvent(env, "checkout_error", "/", { tier: TIER, reason: "checkout_unavailable", stage: "create", mode: setup.mode });
+      return browser ? redirect("/?hb_pay=failed", 303) : json({ error: "checkout_unavailable" }, 502);
     }
     await db.prepare("UPDATE hb_orders SET session_id=?, updated=? WHERE id=?").bind(sessionId, Date.now(), orderId).run();
-    await recordEvent(env, "checkout_started", "/", { tier: TIER, amount_usd: AMOUNT / 100, currency: CURRENCY, provider: "stripe", order_id: await digest(orderId), mode: setup.mode });
+    const startedProps = { tier: TIER, amount_usd: AMOUNT / 100, currency: CURRENCY, provider: "stripe", order_id: await digest(orderId), mode: setup.mode };
+    await recordEvent(env, "checkout_started", "/", startedProps);
+    // The hosted payment page actually opened (this navigation or the fetch
+    // caller following {url}): the funnel's second step.
+    await recordEvent(env, "checkout_opened", "/", { tier: TIER, provider: "stripe", mode: setup.mode });
+    if (browser) return redirect(created.data.url, 303);
     return json({ url: created.data.url, order_id: orderId });
   }
 
