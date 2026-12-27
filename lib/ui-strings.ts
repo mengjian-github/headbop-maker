@@ -30,7 +30,7 @@ const primary = {
   usingBuiltIn: "No song? The built-in beat is ready.",
   playPreview: "Play preview",
   pausePreview: "Pause preview",
-  makeVideo: "Choose a photo",
+  makeVideo: "Export video",
   addPhotoFirst: "Add a photo first",
   makingVideo: "Making video",
   exportAgain: "Export with these settings",

@@ -762,3 +762,75 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
 .hb-contact-aside dt { font-size: 16px; font-weight: 700; }
 .hb-contact-aside dd { margin: 0; font-size: 16px; }
 @media (max-width: 900px) { .hb-contact .hb-doc-head { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Keep the photo chooser primary. Use the existing offer and note as one row. */
+.hb-home .hb-stage {padding-block:clamp(22px,2.6vw,36px) clamp(24px,3vw,40px)}
+.hb-home .hb-stage-inner {gap:clamp(14px,1.5vw,22px)}
+.hb-home .studio .workspace.empty {padding:clamp(22px,3vw,34px) clamp(14px,3vw,36px) clamp(16px,2vw,24px)}
+.hb-home .studio .empty .desk {gap:0;justify-items:center}
+.hb-home .studio .empty .drop {
+  width: min(100%,40rem);
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+  gap: 10px 24px;
+}
+.hb-home .studio .empty .drop > :is(svg,small,.choose) {grid-column:1 / -1}
+.hb-home .studio .empty .drop > svg {width:60px;height:60px;padding:14px}
+.hb-home .studio .empty .drop > .choose {
+  width: min(100%, 19rem); min-height: 58px; margin-top: 6px;
+  font-size: 1.17rem; background: #b71335; border-color: #b71335; color: #fff;
+}
+.hb-home .studio .empty .drop > .choose:hover {background:#90112c}
+.hb-home .studio .empty .drop > .link {justify-self:end}
+.hb-home .studio .empty .drop > a {justify-self:start}
+.hb-home .studio .empty .drop > :is(.link,a) {display:inline-flex;align-items:center;min-height:44px;padding:0;line-height:1.35;font-weight:600}
+.hb-home .studio .empty .actions:empty {display:none}
+.hb-home .studio .empty .hb-offer {
+  width: min(100%, 47rem);
+  margin: 18px auto 0;
+  padding: 16px 0 0;
+  border: 0; border-top: 1px solid #c9cfd9;
+  border-radius: 0;
+  background: transparent;
+  grid-template-columns: fit-content(42%) minmax(0,1fr);
+  gap: 20px;
+  align-items: center; justify-items:center;
+}
+.hb-home .studio .empty .hb-offer > a.action {
+  border: 1px solid #b71335; color: #971630; background: #fff;
+  padding: 10px 18px; min-height: 46px;
+  font-weight: 650; font-size: 1rem; line-height: 1.35; text-align: center;
+}
+.hb-home .studio .empty .hb-offer > a.action:hover {background: #fce7ed}
+.hb-home .studio .empty .hb-offer small {
+  max-width:none; font-size: .9rem;
+  margin: 0; text-align: start; color: #495464; line-height: 1.5;
+}
+.hb-home .studio .empty .hb-offer small a {text-decoration:underline;text-underline-offset:.16em}
+@media(max-width:750px) {
+  .hb-home .studio .empty .hb-offer {grid-template-columns: minmax(0,1fr); gap:10px; max-width:29rem}
+  .hb-home .studio .empty .hb-offer small {max-width:42ch; text-align:center; text-wrap:pretty}
+  .hb-home .studio .empty .hb-offer > a.action {padding-inline:9px;font-size:.91rem;text-wrap:balance}
+}
+@media(max-width:540px) {
+  .hb-home .studio .empty .drop {grid-template-columns: minmax(0,1fr); row-gap:6px}
+  .hb-home .studio .empty .drop > :is(.link,a) {justify-self:center}
+  .hb-home .studio .empty .drop > .choose {min-height:52px}
+  .hb-home .studio .empty .hb-offer {padding-block-start:14px;margin-top:14px}
+  .hb-header .ss-header-row {flex-wrap: nowrap; gap:6px; padding-block: 8px}
+  .hb-header .ss-header-row .hb-brand {
+    font-size:clamp(13px,3.8vw,16px); gap:5px; min-width:0; flex:0 1 auto; white-space:normal; min-height:44px;
+  }
+  .hb-header .ss-header-row .hb-brand img {width:clamp(22px,6vw,28px);height:auto}
+  .hb-header .ss-header-actions {margin-inline-start:auto; min-width:0; gap:6px; flex:0 0 auto}
+  .hb-header .ss-header-actions .ss-header-menu {flex:none}
+  .hb-header .ss-header-actions .hb-visitor {display:grid; grid-template-columns:minmax(0,1fr); max-width: 100%}
+  .hb-header .ss-header-actions .hb-visitor {font-size:clamp(.8125rem,3.6vw,.9375rem);line-height:1.35;max-width:calc(100vw - 174px)}
+  .hb-header .ss-header-actions .hb-visitor > :is(a,button) {max-width:100%}
+}
+@media(max-width:349px) {
+  .hb-header .ss-header-row {padding-inline:10px}
+  .hb-header .ss-header-row .hb-brand {line-height:1.15;max-width:90px}
+}
+

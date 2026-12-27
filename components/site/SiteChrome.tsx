@@ -9,7 +9,30 @@ type Props={config:SiteConfig;currentPath?:string};
 function Brand({config}:Props){
   return <a className="hb-brand" href="/">{config.brandLogo && <img width="34" height="34" src={config.brandLogo} alt=""/>}{config.brandName}</a>
 }
+function installHeaderDismiss() {
+  const openMenu = () => document.querySelector<HTMLDetailsElement>('.hb-header .ss-header-menu[open]');
+  const onEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    const menu = openMenu();
+    if (!menu || !(event.target instanceof Node && menu.contains(event.target))) return;
+    event.preventDefault();
+    menu.open = false;
+    menu.querySelector('summary')?.focus({ preventScroll: true });
+  };
+  const onOutside = (event: PointerEvent) => {
+    const menu = openMenu();
+    if (menu && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  };
+  document.addEventListener('keydown', onEscape);
+  document.addEventListener('pointerdown', onOutside);
+  return () => {
+    document.removeEventListener('keydown', onEscape);
+    document.removeEventListener('pointerdown', onOutside);
+  };
+}
+
 export function SiteHeader({config,currentPath:fallback}:Props){
+  useEffect(installHeaderDismiss, []);
   const currentPath=usePathname() || fallback || '/';
   return <><Header actions={<Visitor/>} className="hb-header" brand={<Brand config={config}/>} links={config.nav.map(link=><a key={link.href} href={link.href} aria-current={currentPath===link.href?'page':undefined}>{link.label}</a>)}/><LoginStatus/></>;
 }
