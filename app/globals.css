@@ -443,7 +443,22 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
   align-items: start;
   gap: 10px;
 }
-.hb-offer .hb-tool-note { max-width: 46ch; color: var(--text-muted, #4A5568); line-height: 1.5; }
+.hb-offer .hb-checkout-summary {
+  margin: 0;
+  padding: 0 0 0 18px;
+  list-style: disc;
+  max-width: 62ch;
+  color: var(--text-muted, #4A5568);
+  font-size: 13px;
+  line-height: 1.5;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hb-offer .hb-checkout-summary li { text-wrap: pretty; }
+.hb-offer .hb-checkout-summary a { color: var(--accent, #C81E3C); text-decoration: underline; }
+.hb-offer .hb-checkout-summary a:hover { color: var(--accent-hover, #A81730); }
 
 @media(max-width:369px) {
  .hb-home .hb-tool-hero .ss-container {width:calc(100% - 12px)}
