@@ -207,7 +207,12 @@ export async function fulfillStripeEvent(event, env) {
 
 async function recordEvent(env, name, path, props) {
   if (!env.DB) return;
+  // The rendered version comes from the deployment (env), never from any
+  // browser or caller-supplied prop. Omitted when the variable is absent.
   const stored = { ...props };
+  delete stored.site_version_id;
+  const envVersion = String(env.SHIPSITE_EVENT_VERSION ?? "");
+  if (/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(envVersion)) stored.site_version_id = envVersion;
   if (env.SHIPSITE_ENVIRONMENT !== "production") stored.test = 1;
   try {
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?4, ?5)")

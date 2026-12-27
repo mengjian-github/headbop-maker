@@ -85,6 +85,15 @@ export async function buildTrialTaskRow({
  * Returns { settled, id, row } — settled=false on a replay (the row already exists).
  * Never throws on a replay; throws only when storage itself fails (caller answers 503).
  */
+// The rendered version is the deployment's fact: stamped from env only, never
+// from a caller-supplied prop, and omitted when the variable is absent.
+function stampVersion(props, env) {
+  delete props.site_version_id;
+  const envVersion = String(env?.SHIPSITE_EVENT_VERSION ?? "");
+  if (/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(envVersion)) props.site_version_id = envVersion;
+  return props;
+}
+
 export async function settleTrialTask(env, input) {
   const project = String(input?.projectId ?? env?.SHIPSITE_PROJECT_ID ?? "").trim();
   const stableJobId = String(input?.stableJobId ?? "").trim();
@@ -107,7 +116,7 @@ export async function settleTrialTask(env, input) {
       row.allowance,
       row.hit,
       row.covered_from,
-      JSON.stringify({ ...row.props, test: row.test }),
+      JSON.stringify(stampVersion({ ...row.props, test: row.test }, env)),
       row.occurred_at,
     )
     .run();
