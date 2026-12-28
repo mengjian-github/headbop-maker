@@ -7,7 +7,9 @@ const ALLOWED = new Set([
   // The checkout funnel: the buy click (cta_click), the payment page opening (checkout_opened,
   // fired by the Worker when the Stripe session is created), sign-in in the middle of checkout
   // and any failure to open a session. Counts stay aggregate; no session or email ever lands here.
-  "checkout_opened", "checkout_error", "checkout_signin_required",
+  // checkout_opened and checkout_signin_required are funnel markers the Worker
+  // also writes; checkout_error is a trusted server event name and is refused here.
+  "checkout_opened", "checkout_signin_required",
   // The owner's funnel for the one-time HD export: preview, intent to export, the quote shown, the buy click and the export's outcome.
   "preview_play", "export_intent", "quote_shown", "buy_click", "export_success", "export_failure",
 ]);

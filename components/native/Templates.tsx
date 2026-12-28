@@ -41,7 +41,7 @@ export default function Templates({config,content}:{config:any;content:any}){
  const [active,setActive]=useState('');
  return <><SiteHeader config={config} currentPath="/headbop-templates/"/><main id="main" className="ss-main hb-doc">
  <Section><h1>{content.h1}</h1><p><CopyText>{content.heroText}</CopyText></p>
- <div className="ss-feature ss-cluster bop-gallery">{bops.map(item=><Preview key={item.id} item={item} playing={active===item.id} toggle={()=>setActive(active===item.id?'':item.id)}/>)}</div><p><a href="/headbop-maker-with-music/">Tap to find your song’s BPM</a></p>
+ <div className="ss-feature ss-cluster bop-gallery">{bops.map(item=><Preview key={item.id} item={item} playing={active===item.id} toggle={()=>setActive(active===item.id?'':item.id)}/>)}</div><p>Already picked a preset? Match it to your track with our <a href="/headbop-maker-with-music/">headbop maker with music</a> and tap out the exact BPM before you export.</p>
 <ContentSections sections={content.sections}/></Section>
  <Section title="Make a clip from a template" data-draft>
  <p>Try the slow single owl for a sleepy reaction, or the four foxes for a fast chorus. Four heads repeat one face from small to large on the same beat.</p>

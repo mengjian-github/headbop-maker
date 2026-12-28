@@ -173,22 +173,42 @@ export async function fulfillStripeEvent(event, env) {
   }
 
   if (event.type === "charge.refunded") {
+    // A refund signed for another mode (a test event against the live key or
+    // the reverse) never touches this order: acknowledge it with no effect.
+    if (typeof event.livemode === "boolean" && event.livemode !== (setup.mode === "live")) {
+      return { received: true, ignored: "mode_mismatch" };
+    }
     const refund = object.refunds?.data?.[0];
     const refundId = typeof refund?.id === "string" ? refund.id : `${object.id}:${object.amount_refunded}`;
     const amount = Number.isFinite(object.amount_refunded) ? object.amount_refunded : order.amount;
-    const inserted = await db.prepare("INSERT OR IGNORE INTO hb_refunds (id, order_id, amount, created) VALUES (?,?,?,?)").bind(refundId, order.id, amount, Date.now()).run();
-    if (Number(inserted.meta?.changes || 0) !== 1) {
-      await markRelayEvent(db, event);
-      return { received: true, duplicate: true };
+    // Only a refund of a real part of this order's charge is recorded: a
+    // nonsensical or over-full amount is acknowledged and ignored.
+    if (!Number.isFinite(amount) || amount <= 0 || amount > order.amount) {
+      return { received: true, ignored: "bad_amount" };
     }
-    await recordEvent(env, "refund", "/", { tier: TIER, amount_usd: amount / 100, currency: order.currency, provider: "stripe", order_id: await digest(order.id), mode: setup.mode });
+    const now = Date.now();
     if (amount >= order.amount) {
-      // A refunded order no longer carries the right to export in HD.
-      await db.batch([
-        db.prepare("UPDATE hb_orders SET status='refunded', updated=? WHERE id=?").bind(Date.now(), order.id),
+      // The receipt, the closed order and the revoked grant commit together:
+      // an early receipt alone must never leave access active after a
+      // revocation that failed.
+      const inserted = await db.batch([
+        db.prepare("INSERT OR IGNORE INTO hb_refunds (id, order_id, amount, created) VALUES (?,?,?,?)").bind(refundId, order.id, amount, now),
+        db.prepare("UPDATE hb_orders SET status='refunded', updated=? WHERE id=?").bind(now, order.id),
         db.prepare("UPDATE hb_grants SET status='revoked' WHERE order_id=? AND status='active'").bind(order.id),
       ]);
+      if (Number(inserted[0]?.meta?.changes || 0) !== 1) {
+        await markRelayEvent(db, event);
+        return { received: true, duplicate: true };
+      }
+    } else {
+      // A partial refund keeps the grant: record the receipt on its own.
+      const inserted = await db.prepare("INSERT OR IGNORE INTO hb_refunds (id, order_id, amount, created) VALUES (?,?,?,?)").bind(refundId, order.id, amount, now).run();
+      if (Number(inserted.meta?.changes || 0) !== 1) {
+        await markRelayEvent(db, event);
+        return { received: true, duplicate: true };
+      }
     }
+    await recordEvent(env, "refund", "/", { tier: TIER, amount_usd: amount / 100, currency: order.currency, provider: "stripe", order_id: await digest(order.id), mode: setup.mode });
     await markRelayEvent(db, event);
     return { received: true };
   }
@@ -207,6 +227,11 @@ export async function fulfillStripeEvent(event, env) {
 
 async function recordEvent(env, name, path, props) {
   if (!env.DB) return;
+  // Trusted server commerce events carry an evs_ id (never evt_, which is for
+  // page events and is the only prefix the browser route may produce).
+  const id = TRUSTED_EVENT_NAMES.has(name)
+    ? "evs_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16)
+    : "evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
   // The rendered version comes from the deployment (env), never from any
   // browser or caller-supplied prop. Omitted when the variable is absent.
   const stored = { ...props };
@@ -216,11 +241,18 @@ async function recordEvent(env, name, path, props) {
   if (env.SHIPSITE_ENVIRONMENT !== "production") stored.test = 1;
   try {
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?4, ?5)")
-      .bind("evt_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16), name, path, JSON.stringify(stored), new Date().toISOString()).run();
+      .bind(id, name, path, JSON.stringify(stored), new Date().toISOString()).run();
   } catch (error) {
     console.error("commerce_event_failed", String(error));
   }
 }
+
+// The server's trusted commerce events: only Worker code may write these, and
+// each carries an evs_ id. The browser events route refuses the names.
+const TRUSTED_EVENT_NAMES = new Set([
+  "checkout_started", "checkout_completed", "purchase", "refund", "paid_task",
+  "checkout_error", "checkout_expired", "payment_failed",
+]);
 
 /**
  * Re-read the original checkout from Stripe with this environment's key, check
