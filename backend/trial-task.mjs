@@ -11,7 +11,7 @@
 //
 // Field policy (owner brief; measured, never inferred from lane, page claims, price or plan):
 //   access        "free" | "paid"  — the entitlement ACTUALLY reserved for this job at
-//                  settlement, packs included (grant "pack:<tier>" reserves hd_export and
+//                  settlement, packs included (grant "pack:<tier>" reserves hd-export and
 //                  counts as paid; nothing reserved -> free). Unknown -> null.
 //   outcome       "ok" only for a usable delivery (a real signed file that resolves and
 //                  is deliverable — a server-side blob URL with a name/size, or the real
@@ -133,12 +133,12 @@ export function freeAllowancePer30Days(freeLimits) {
 /**
  * access from the entitlement ACTUALLY reserved for this job, packs included.
  * grant "pack:<tier>" is the payment grant path (entitlement_granted) — a pack reserves
- * hd_export and counts as paid. No reservation -> free. Unknown otherwise -> null.
+ * hd-export and counts as paid. No reservation -> free. Unknown otherwise -> null.
  */
 export function accessFromReservation(reservedGrant) {
   if (typeof reservedGrant !== "string" || !reservedGrant) return null;
   if (reservedGrant.startsWith("pack:")) return "paid";
-  if (reservedGrant.startsWith("hd_export")) return "paid";
+  if (reservedGrant.startsWith("hd-export")) return "paid";
   return "free";
 }
 

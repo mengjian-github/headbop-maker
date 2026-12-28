@@ -55,7 +55,7 @@ export async function auth(request,env){
   const found=await findSessionRow(request,env,url);
   const user=found?.profile||null;
   const paid=user&&env.DB?await db.prepare("SELECT COUNT(*) AS n FROM hb_grants WHERE user_email=? AND mode=? AND status='active'").bind(String(user.email||'').trim().toLowerCase(),env.SHIPSITE_ENVIRONMENT==='production'?'live':'test').first():null;
-  return user?json({signedIn:true,user,plan:Number(paid?.n??0)>0?'hd_export':'free',subscription:false}):json({signedIn:false},401);
+  return user?json({signedIn:true,user,plan:Number(paid?.n??0)>0?'hd-export':'free',subscription:false}):json({signedIn:false},401);
  }
  if(route==='google/start'){
   if(!ready)return html?redirect('/?sign_in=google_auth_not_configured'):json({error:'google_auth_not_configured'},409);

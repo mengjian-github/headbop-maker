@@ -1,4 +1,4 @@
-// Headbop Maker's own Stripe checkout for the one-time HD export (tier hd_export).
+// Headbop Maker's own Stripe checkout for the one-time HD export (tier hd-export).
 //
 // The Worker picks its key, price and webhook secret by the environment it runs
 // in ([env.preview] or [env.production] in wrangler.toml), never by which keys
@@ -13,7 +13,7 @@
 import { readSession } from "./auth.mjs";
 import { settleTrialTask, accessFromReservation, outcomeFromDelivery, coveredFromSince, freeAllowancePer30Days, hitFromCount } from "./trial-task.mjs";
 
-export const TIER = "hd_export";
+export const TIER = "hd-export";
 export const AMOUNT = 199; // cents
 export const CURRENCY = "usd";
 
@@ -339,7 +339,7 @@ export async function pay(request, env) {
   if (route === "checkout") {
     if (!post && request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
     if (!sameOrigin(request, url)) return json({ error: "origin_rejected" }, 403);
-    // The contract sells exactly one plan, the one-time hd_export. A request for
+    // The contract sells exactly one plan, the one-time hd-export. A request for
     // any other plan, or for a period the contract does not sell, is refused
     // here — before a session, an order or a provider call exists — so an
     // alternate tier id can never be turned into a checkout.
@@ -500,7 +500,7 @@ export async function pay(request, env) {
       await settleTrialTask(env, {
         projectId: env.SHIPSITE_PROJECT_ID || "",
         stableJobId: `entitlement:${session.email}:${workId}`,
-        access: accessFromReservation(row ? `hd_export:${row.order_id}` : null),
+        access: accessFromReservation(row ? `hd-export:${row.order_id}` : null),
         outcome: outcomeFromDelivery({ usable: true }),
         costMicros: null,        // no USD charged by this Worker; unknown -> null, never 0 by guess
         allowance,
@@ -516,7 +516,7 @@ export async function pay(request, env) {
           await settleTrialTask(env, {
             projectId: env.SHIPSITE_PROJECT_ID || "",
             stableJobId: `entitlement:${session.email}:${workId}`,
-            access: accessFromReservation(row ? `hd_export:${row.order_id}` : null),
+            access: accessFromReservation(row ? `hd-export:${row.order_id}` : null),
             outcome: outcomeFromDelivery({ usable: false }),
             costMicros: null,
             allowance,
