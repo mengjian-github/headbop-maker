@@ -197,9 +197,9 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
  </div>
  {!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
  <ul className="hb-checkout-summary">
-  <li>What&rsquo;s included: One-time $1.99 for this video — 1080p, up to 30&nbsp;s, no watermark, your own music, every template, re-downloadable. No subscription.</li>
-  <li>Free vs HD: Free basic export = 480p, up to 5&nbsp;s, once a day, small Headbop Maker watermark. HD = 1080p, up to 30&nbsp;s, no watermark.</li>
-  <li>Refunds: No refund once the HD file is downloaded. If a payment fails, you are charged twice, or the export never produces a usable file, <a href="/contact/">contact us</a> within 30 days and we will fix it or refund you. <a href="/terms/#refunds">Refunds: see the terms</a>.</li>
+  <li><strong>What&rsquo;s included:</strong> One-time $1.99 for this video — 1080p, up to 30&nbsp;s, no watermark, your own music, every template, re-downloadable. No subscription.</li>
+  <li><strong>Free vs HD:</strong> Free basic export = 480p, up to 5&nbsp;s, once a day, small Headbop Maker watermark. HD = 1080p, up to 30&nbsp;s, no watermark.</li>
+  <li><strong>Refunds:</strong> No refund once the HD file is downloaded. If a payment fails, you are charged twice, or the export never produces a usable file, <a href="/contact/">contact us</a> within 30 days and we will fix it or refund you. <a href="/terms/#refunds">Refunds: see the terms</a>.</li>
  </ul>
  <a className="action" href={`/api/pay/checkout?plan=hd_export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd_export" rel="nofollow" onClick={(e)=>{if(!photo){e.preventDefault();picker.current?.click();return}track('cta_click',{label:'buy',source:'paywall',plan:'hd_export'})}}>Get the HD export — $1.99</a>
  </div>}
