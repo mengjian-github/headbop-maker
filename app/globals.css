@@ -997,3 +997,19 @@ body:has(.hb-home) {background:#f7f8fa}
 
 .hb-home .hb-stage::before {content:"";position:absolute;inset:0;z-index:-1;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax);pointer-events:none}
 .hb-home .studio .empty .drop:not(:has(>svg)) > .choose {grid-row:auto}
+
+.hb-home .hb-tool-hero {
+  --stage: #fff;
+  --stage-text: #171922;
+  --stage-muted: #49505c;
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(28px,3.6vw,49px) 32px;
+}
+.hb-home .hb-tool-hero::before {content:"";position:absolute;inset:0;z-index:-1;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+.hb-home .hb-tool-hero .ss-container {width:min(1128px,calc(100% - 32px));gap:14px}
+.hb-home .hb-tool-hero h1 {font-size:clamp(28px,3.45vw,48px);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.025em}
+.hb-home .hb-tool-hero .hb-hero-intro {margin:6px auto 0;color:var(--stage-muted);text-wrap:pretty}
+.hb-home .hb-tool-hero .hb-hero-intro + p {margin:0;text-align:center}
+.hb-home .hb-tool-hero .hb-hero-intro + p a {font-size:16px;color:#901835;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+@media(max-width:540px){.hb-home .hb-tool-hero .ss-container{width:calc(100% - 12px)}}
