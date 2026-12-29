@@ -2,7 +2,7 @@
   "title": "Headbop Meme Maker: Free to Try, HD Export $1.99",
   "description": "Turn your own photo into a headbop meme video in the browser: frame the head, pick a beat, download the MP4 — a free basic clip a day, or the one-time $1.99 HD export with no watermark.",
   "h1": "Headbop meme maker: free to try, HD export $1.99",
-  "heroText": "The headbop meme works because a serious face nods earnestly to a beat. Here you make one from your own photo in the browser: frame the head region, pick a beat, and download the MP4. Need the full step-by-step walkthrough first? Read our [headbop tutorial](/how-to-make-a-headbop-animation/). No account, no upload of your photo: the free basic clip is 480p with a small watermark, and the one-time $1.99 HD export is 1080p with none.",
+  "heroText": "Give the headbop meme maker one photo and a question only that face could answer. Frame the head, pick a beat and preview the reply. A straight face works especially well. For help with the guide, see the [headbop tutorial](/how-to-make-a-headbop-animation/).",
   "ctas": [
     {
       "label": "Make my meme video",
@@ -18,58 +18,158 @@
   "sections": [
     {
       "id": "what-makes-it-funny",
-      "title": "What makes a headbop meme land",
-      "body": "The joke is the mismatch: a still face doing something rhythmic and sincere.",
+      "title": "Which face would get the biggest laugh?",
+      "body": "Imagine a very serious toy rabbit solemnly approving a second dessert. The headbop meme maker gives you the nod. The face and the message around it do the rest. Pick a picture that already hints at the answer.",
       "items": [
         {
-          "title": "A face that is not already joking",
-          "body": "ID photos, passport photos and stern portraits nod funnier than posed selfies. The straighter the face, the better the clip."
+          "title": "For an obvious yes",
+          "body": "Try a portrait with raised eyebrows and a small smile. Choose a quick pulse and let the head travel just far enough to be readable in a reply bubble. A wide grin can carry the joke even if somebody watches the clip with the sound muted."
         },
         {
-          "title": "A beat with attitude",
-          "body": "Fast, hard-hitting beats carry the gag. Start from the meme presets in the templates, or import local audio from the sound everyone is using."
+          "title": "For reluctant agreement",
+          "body": "Try a level gaze and a slower beat. In the headbop meme maker you can reduce Intensity without changing Tempo. That lets the head give a tiny nod while the character seems to have serious doubts."
         },
         {
-          "title": "Keep it short",
-          "body": "Two to four seconds is the whole joke. Longer clips repeat the punchline, and replays are what carry a meme."
+          "title": "For a roomful of votes",
+          "body": "Use Four heads to repeat the same expression at four sizes. Keep the outline simple. A face with a distinctive pair of glasses will read at the top of the frame even when a tiny speech bubble in a group photo would disappear."
         }
       ]
     },
     {
       "id": "make-it",
-      "title": "Making the meme, start to finish",
-      "body": "About a minute, all in the browser.",
+      "title": "Make your first reaction clip",
+      "body": "Try one pass in the headbop meme maker with the built-in beat. Then change the timing, the crop or the number of copies. Keeping the other settings fixed makes it easier to tell what improved the joke.",
       "steps": [
         {
-          "title": "1. Save your photo locally",
-          "body": "Any photo on your device works. Nothing is uploaded, so the clip stays as private as the file on your disk."
+          "title": "Start with a local picture",
+          "body": "Choose a JPG, PNG or WebP you have permission to use. To practice without looking for a photo, choose Use sample drawing. You can test the timing on the drawing before you replace it."
         },
         {
-          "title": "2. Frame the head region",
-          "body": "Drag the box around the face. Tight to the head, with a little room above for the nod."
+          "title": "Mark what should move",
+          "body": "Drag the guide around the head. Leave a sign, a cup or any written setup outside it. Watch the edge beneath the chin during Play preview. If the whole shirt nods along, move the bottom of the box higher."
         },
         {
-          "title": "3. Pick a hard beat and push the intensity",
-          "body": "Memes take strong motion. High intensity on a fast built-in beat, or your own sound for the joke you have in mind."
+          "title": "Give it a beat",
+          "body": "Set Tempo to 120 and Length to three seconds. You should see six cycles. The headbop meme maker can use a local recording too. Check the [tempo calculator](/headbop-maker-with-music/) first if a particular sound is central to the joke."
         },
         {
-          "title": "4. Export the MP4",
-          "body": "Download the 9:16 MP4 with sound. The basic export is free (480p, small watermark); the one-time $1.99 HD export is 1080p, watermark-free, ready to post anywhere vertical video goes."
+          "title": "Save the response",
+          "body": "Choose a supported format under More options. Check the basic and HD offers for this video, then choose Export video. Save your selected file and play it before sending. Its extension tells you which format the browser recorded."
         }
       ]
     },
     {
       "id": "where-it-ends",
-      "title": "What this tool does not do",
-      "body": "Honest limits, so you know before you start.",
+      "title": "What to add after the nod",
+      "body": "Keep the picture clean in the headbop meme maker. A short clip with no caption baked into the pixels can answer more than one message.",
       "items": [
         {
-          "title": "It animates, it does not caption",
-          "body": "The tool makes the nodding video. Adding caption text happens in the app you post to, which is where captions belong anyway."
+          "title": "Words",
+          "body": "Add subtitles, stickers and speech bubbles in the app where you finish the post. This gives you control over when each word appears. To fit a vertical post, see the [phone framing guide](/headbop-for-tiktok/)."
         },
         {
-          "title": "It moves one photo, not several",
-          "body": "Each clip animates the head regions of one image. A meme with two different photos is two clips."
+          "title": "More characters",
+          "body": "Four heads uses the selected part of the same picture four times. To make two characters exchange replies, prepare a separate clip for each and cut from one to the other in an editing app."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-1",
+      "title": "Turn one expression into a reaction",
+      "body": "Open the headbop meme maker with a real message in mind. “Are we ordering fries too?” is a good starting point. A very serious face giving a firm little yes can land before anyone reads the sender's name. That is a useful test for a headbop meme. You should be able to describe the response in a few words before you choose a photo.",
+      "items": [
+        {
+          "body": "Make a version that works even if the viewer sees only the middle of the loop. Someone may open a conversation while the video is already playing. Put the most readable feature near the center of the frame and let the repeated movement carry the reply. A joke that depends on a long setup may work better as a short edited sequence with a headbop at the end."
+        },
+        {
+          "body": "Mark one feature in the headbop meme maker that should stay still. A deadpan gaze can be the whole joke when the head keeps agreeing. A tiny crown on a drawing can be funny when it moves with the face while the body stands perfectly still. A row of objects on a shelf gives the viewer a reference for how far the face travels. Check that reference before turning the intensity up."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-2",
+      "title": "Three cuts from a single picture",
+      "body": "Bring your own front-facing drawing into the headbop meme maker. A plainly drawn face with a level mouth and thick eyebrows is ideal. Keep a little room beneath the chin. Use the built-in beat while comparing ideas so that a funny lyric cannot rescue an unclear gesture. You can change the audio once the movement reads correctly.",
+      "items": [
+        {
+          "body": "For the first cut, try one head at 80 BPM for three seconds. That gives you four nods. Set a gentle movement and imagine the reply “I have considered your proposal.” The space between nods leaves time to read the expression. If the face looks like a floating sticker, move the lower edge of the frame toward the neck and leave the shoulders out."
+        },
+        {
+          "body": "For the second cut, keep the crop and switch to 120 BPM. The same three seconds now contain six nods. Imagine the reply “I agreed before you finished asking.” The faster cadence should create the difference. Resist changing the background and the intensity together. If the second clip still looks sleepy, make a small increase in the movement and watch the eyebrows."
+        },
+        {
+          "body": "For the third cut, switch the headbop meme maker to Four heads at 120 BPM. One face now becomes its own cheering section. That makes sense for a joke about an entirely impartial committee approving another snack. Compare the smallest repeated head with the single portrait. If the eyebrows disappear, choose a simpler image or crop more tightly around the expression before switching layouts."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-3",
+      "title": "Plan the words around the motion",
+      "body": "Read your setup aloud once while the headbop meme maker preview plays. A short question in the message immediately before the video can be all the text you need. For a standalone post, leave a plain area in the source picture where you can later add a caption in your publishing app. The editor moves the selected area, including any lettering already printed on it.",
+      "items": [
+        {
+          "body": "Try the line “Who approved this budget?” over a portrait of a toy wearing a tie. Your eye should reach the tie before the first few nods are over. If the title covers it, move the words into the space above the head in the app where you finish the post. If there is no spare room, try a different crop with a little more background."
+        },
+        {
+          "body": "When the question takes longer to read than the entire clip, shorten it until the key noun appears early. “A meeting about the meeting?” usually reads faster than a full explanation of an afternoon calendar. A viewer who has time to read the setup and then look back at the face gets two distinct moments from the same loop."
+        },
+        {
+          "body": "For a reply that will travel across languages, let the picture carry more of the context. A hand-drawn shopping basket beside a very pleased face can suggest a purchase without a caption. Leave the basket outside the guide in the headbop meme maker. The slight separation between a still object and an enthusiastically nodding character makes the relationship easy to understand."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-4",
+      "title": "Tune the rhythm of the punchline",
+      "body": "A quick beat does not always make a joke feel faster. At high intensity an eye may follow the distance traveled instead of the expression. In the headbop meme maker, halve the intensity while keeping the tempo unchanged. On a small screen the smaller movement may read sooner because the eyes and mouth remain in almost the same place.",
+      "items": [
+        {
+          "body": "Play two versions back to back with the sound turned down. On the first, pay attention to when you understand the response. On the second, count how long you want to keep watching once you understand it. For a direct chat reply, a couple of clear repetitions may be plenty. For an edit timed to your own audio, the end of a musical phrase can make a better cut."
+        },
+        {
+          "body": "At 100 BPM one cycle takes six tenths of a second. A three-second movement completes five cycles. At 90 BPM the same length finishes halfway through a cycle. If the face seems to snap into place at the join, compare a four-second version at 90. That gives six whole cycles. A matching pose helps the picture repeat, though a change in the audio can still reveal the seam."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-5",
+      "title": "Diagnose the accidental joke",
+      "body": "If a second chin flashes below the moving one, pause the headbop meme maker near the bottom of the nod. The moving patch may be revealing part of the original face beneath it. Try enclosing a little more of the jaw, then lower the intensity. If the chin is resting on a hand or a desk, another photo with a clear outline can save several attempts.",
+      "items": [
+        {
+          "body": "If the entire room appears to agree, check the vertical edges near the cheeks. A strip of door frame, a curtain line or the side of a monitor can make a tiny movement look enormous. Narrow the box from that side. When the line touches the face, try a portrait against a blank wall or an illustration with a flat field of color."
+        },
+        {
+          "body": "If four copies look crowded, check the top and bottom of the largest one. A decorative hat or a raised paw can be essential to the joke. Reduce the crop only if the feature still fits. Otherwise use the one-head layout and keep the prop. The four-head setting produces repeated copies from a single image, so extra faces in the original photo can quickly become hard to follow."
+        },
+        {
+          "body": "If a caption seems to wobble, find out whether it was part of the original photo. The headbop meme maker moves every pixel in the selected region together. Start again with a clean picture and add the words after you have saved the video. This also gives you a clean version for a different conversation without remaking the motion."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-6",
+      "title": "Make a version that is easy to send",
+      "body": "Save the clip locally and open the downloaded file outside the headbop meme maker. View it once in portrait orientation and once at the size of a small chat attachment. Look at the mouth and eyes before inspecting the edges. A face that fills a desktop preview may turn into a few dark dots in a message. A tighter source crop can help more than a longer video.",
+      "items": [
+        {
+          "body": "Try sending the file to a private draft or yourself before posting it widely. Some destinations generate a still preview from an opening frame. Check that the thumbnail gives the viewer enough context to start playback. If a chosen format will not open in the destination, try another available format and check that the newly saved copy plays with the intended sound."
+        },
+        {
+          "body": "Only use the headbop meme maker with a drawing or a photo you have permission to turn into a joke. If a friend is the subject, send the first cut to them before using it in a public post. Remove private messages, addresses and names from screenshots. A joke about agreeing to order fries usually survives without a real person's message visible behind it."
+        },
+        {
+          "body": "Decide where the punchline belongs in the conversation. Send a single, short response when somebody has already supplied the setup. For a self-contained post, prepare the question and the clip together in the destination app. Watch the final draft after the app has positioned its captions and controls. The best sign that the edit is finished is that somebody can tell what the face is agreeing to without an explanation from you."
+        }
+      ]
+    },
+    {
+      "id": "meme-practice-7",
+      "title": "A quick check for a loop used as a reply",
+      "body": "Compare a still from the headbop meme maker preview with your video. Look at each in a different order. If the still delivers exactly the same response as the loop, try a more restrained expression or a bigger contrast between the setup and the movement. The extra beat should change what the expression means. A solemn portrait that seems to be voting enthusiastically is an easy example.",
+      "items": [
+        {
+          "body": "For a final check, imagine the clip arriving without the previous message. If the meaning depends on a private conversation, keep it in that conversation. If the picture reads as a familiar reaction on its own, save a clean copy without a caption. You can use the same result later with an entirely different question and keep the joke specific to the new context."
         }
       ]
     }
@@ -77,19 +177,19 @@
   "faq": [
     {
       "question": "Is it really free with no sign-up?",
-      "answer": "Yes. You can make and download a meme video without an account, a payment or a watermark, and your photo stays on your device."
+      "answer": "You can try the headbop meme maker without signing up. The basic offer lists one watermarked clip each day, up to five seconds at 480p. The separate $1.99 HD option is a one-time offer for the current work, up to 30 seconds at 1080p without a watermark."
     },
     {
       "question": "Which photos make the funniest memes?",
-      "answer": "Photos with a serious, front-facing face: IDs, portraits, a stern group photo. Frame the head tightly and pick a fast beat with high intensity."
+      "answer": "Try an original character holding a prop or a portrait with a serious expression. A still subject and an enthusiastic rhythm create a surprising answer. Keep sensitive documents and personal details out of the frame."
     },
     {
       "question": "Can I use a sound from TikTok or Instagram?",
-      "answer": "You can import local audio you have the rights to use. Sounds from inside those apps are licensed there, so for those, add the sound in the app you post to."
+      "answer": "Choose a recording you have permission to use. If you want to add a sound in a posting app, check the options and permissions there and listen for a second beat in your draft."
     },
     {
       "question": "What export format do I get?",
-      "answer": "A 9:16 vertical MP4 or WebM with the audio included. Both play as normal video files and post directly to the major apps."
+      "answer": "Check Format under More options. Depending on browser support, you can record a vertical MP4 or WebM with audio. Check playback in the destination app before sharing."
     }
   ],
   "schema": {

@@ -2,7 +2,7 @@
   "title": "Headbop Maker – Free Head Bop Videos from One Photo",
   "description": "Turn one photo into a beat-synced head-bob video. Frame the head, pick your tempo, and download a vertical MP4 with sound. Free, no sign-up, nothing uploaded.",
   "h1": "Headbop Maker",
-  "heroText": "Frame the head, and this free headbop maker nods it to a beat you choose — in your browser, no sign-up.",
+  "heroText": "Choose one photo or use the sample drawing. In Headbop Maker, you choose what moves, hear the beat and preview the nod before saving a vertical video.",
   "ctas": [
     {
       "label": "See the four-head tutorial",
@@ -13,98 +13,208 @@
   "sections": [
     {
       "id": "editor",
-      "title": "How the editor works",
-      "body": "The first screen is the tool itself, not a pitch. You bring one image and the editor walks you through three short steps to a finished file.",
+      "title": "Give one photo a beat",
+      "body": "Imagine someone asks if you want the last slice. Your most serious photo answers with six enthusiastic nods in three seconds. Try it in Headbop Maker at 120 BPM. The sample drawing lets you rehearse the timing before you pick a face.",
       "steps": [
         {
-          "title": "Import your image",
-          "body": "Add a photo, a pet picture or an original drawing in one drop. The editor reads common image formats and shows a clear message if it cannot read yours. Not ready to use your own picture yet? One 'Try a sample' button loads an example image so you can see a full run first."
+          "title": "Choose the expression",
+          "body": "Select Choose a photo and bring in a JPG, PNG or WebP. If a face is already expressive in a still picture, a small movement can carry the joke. Pick a shot with a gap above the hair and an easy line to follow under the chin. For a first pass, leave the built-in beat selected."
         },
         {
-          "title": "Frame the head region",
-          "body": "Drag the box onto the head and resize it until it hugs the part that should move. This is the only manual step, and it is why the tool works on faces, animals and drawings alike: you point at the head, the editor does the nodding. [The four-head tutorial](/how-to-make-a-headbop-animation/) shows this on four different heads."
+          "title": "Tell the frame what to move",
+          "body": "Drag the box over the head. Pull a corner until the sides include the ears and the lower edge sits just below the jaw. Headbop Maker moves the area you select, including anything behind the face. Watch the edge of a collar or a window frame for clues that you included too much."
         },
         {
-          "title": "Preview the nod",
-          "body": "Play the animation before you commit. Nudge the framing or the motion until the bob reads naturally, then export. A rough preview that looks right usually means a finished file that looks right."
+          "title": "Listen and look",
+          "body": "In Headbop Maker, choose Play preview. Watch the first two nods with the sound on, then turn down the volume and look at the eyes. A good crop keeps both eyes moving together. If one eyebrow stays behind, widen the box slightly and play again. Save the clip once the expression survives both checks."
         }
       ]
     },
     {
       "id": "framing-and-beat",
-      "title": "Framing and beat",
-      "body": "Two choices decide whether the nod looks natural: where the head region sits and how fast it bobs. Both stay adjustable until the moment you export.",
+      "title": "How to make a nod look believable",
+      "body": "Keep one landmark still. That is the fastest way to judge the crop in Headbop Maker. On a portrait, use the shoulder seam. On a mascot, use the line where a scarf meets the jacket.",
       "items": [
         {
-          "title": "Head placement",
-          "body": "The box you draw sets the pivot. Centre it on the head, not the whole body, and the nod reads as a nod instead of a wobble."
+          "title": "A split chin",
+          "body": "Pause at the bottom of a dip. A second edge beneath the jaw usually means the box ends too high or the motion travels too far. Move the lower edge down a little. If the chin now stays together but the shirt bounces, undo that adjustment and reduce Intensity instead."
         },
         {
-          "title": "Tempo and intensity",
-          "body": "Pick the built-in synthesized beat or import a local audio file, then set the tempo and how far the head travels. A fast tempo with small travel often reads better than a slow one with big swings."
+          "title": "A moving background",
+          "body": "Stripes and doorframes make tiny shifts visible. Choose a cleaner photo if the background keeps bending near the cheek. A wall with a soft shadow gives Headbop Maker more room to blend the edge of the moving area."
         },
         {
-          "title": "Tap tempo for your own song",
-          "body": "Tap along with your track and the editor measures its speed, so the head lands on the beat instead of beside it. You can check the measured tempo against a played beat before handing it to the edit. [The tap tempo guide](/headbop-maker-with-music/) walks through it."
+          "title": "A nod that feels rushed",
+          "body": "Try 90 BPM with the same frame. A nod now takes about two thirds of a second. If the pace is right but the face still seems frantic, keep that tempo and reduce the travel. These are two separate controls."
         }
       ]
     },
     {
       "id": "download-and-recovery",
-      "title": "Download and recovery",
-      "body": "The finished clip exports as a vertical 9:16 video with audio. The export happens on your device, so the file lands in your downloads folder like any other file.",
+      "title": "From the preview to a file you can send",
+      "body": "Headbop Maker records a tall 9:16 clip with sound. Look at the Format setting under More options before using your export. The file types available to record depend on the browser.",
       "items": [
         {
-          "title": "MP4 or WebM, with sound",
-          "body": "Choose the format your player and platform prefer; both come with the beat or song mixed in and a sensible filename, so nothing needs renaming before you post it."
+          "title": "Choose the destination first",
+          "body": "For a group chat, check what plays inside a message on the receiving phone. For a social post, try the [vertical video guide](/headbop-for-tiktok/). If you need an MP4, select it explicitly in a browser that supports recording it. A WebM file still contains video even if the receiving app shows a plain attachment."
         },
         {
-          "title": "When a format is not supported",
-          "body": "If the editor cannot read your image, it says so and tells you which common formats to convert to instead of failing silently. A rare browser that cannot encode video gets the same treatment: a clear message naming a recent desktop browser such as Chrome or Edge, not a broken download."
+          "title": "Keep the page open",
+          "body": "Choose Export video, leave the tab visible during recording and wait for the result. Check the duration and dimensions shown by Headbop Maker. Save the file while the result is still on screen. A link to a local preview will not give a friend a copy of your clip."
         },
         {
-          "title": "Made for vertical feeds",
-          "body": "The 9:16 frame drops straight into TikTok, Reels and Shorts with no cropping. [The TikTok export guide](/headbop-for-tiktok/) covers settings and sizes."
+          "title": "Check playback twice",
+          "body": "First play the download on your device. Listen for the beat from the beginning and look for a complete last movement. Next open a draft in the destination app. A crop that works in the player may hide the chin under a caption. Move the text or change the crop before sharing."
         }
       ]
     },
     {
       "id": "why-free",
-      "title": "Why this headbop maker is free",
-      "body": "You pay nothing here, and there is no account to make. The tools people compare it to each give up something you get in one pass.",
+      "title": "Which version suits this video?",
+      "body": "Use the Headbop Maker preview to decide whether the movement works. A three-second reaction for one friend has different requirements from a clean clip you plan to cut into a longer video.",
       "items": [
         {
-          "title": "Headbopify",
-          "body": "Headbopify exports without a watermark and takes custom songs, and its tutorial walks through tap tempo and picking the song's start point ([headbopify.com](https://headbopify.com/), read 10 Dec 2026)."
+          "title": "Try the idea",
+          "body": "Preview an original drawing, a pet or a photo you have permission to use. Rehearse the timing with the built-in beat. You can make those decisions before choosing an export or opening checkout."
         },
         {
-          "title": "Vibe Headbop",
-          "body": "Vibe Headbop's free local export carries a small watermark, and the watermark-free 1080p option costs credits ([vibeheadbop.com/pricing](https://vibeheadbop.com/pricing), read 10 Dec 2026)."
+          "title": "Send a short reaction",
+          "body": "The free offer lists one basic clip a day, up to five seconds at 480p with a small Headbop Maker watermark. Check a preview at chat size first. If the raised eyebrow gets lost, a tighter source crop will often help more than extra pixels."
         },
         {
-          "title": "headbopmake.com",
-          "body": "headbopmake.com does not import outside audio directly, so you export a silent clip first and add music afterwards ([headbopmake.com](https://headbopmake.com/), read 10 Dec 2026)."
+          "title": "Plan a longer cut",
+          "body": "The HD offer lists a one-time $1.99 export for the current work, up to 30 seconds at 1080p without a watermark. Check the work and price displayed before buying. This is a per-video offer. A second, different project has its own terms."
         },
         {
-          "title": "What you get here",
-            "body": "Sound, a vertical file and a watermark-free 1080p HD export, with framing that forgives pets and drawings. The trade-off is honest too: no AI generates a new performance for you. You choose the photo and the beat; the tool animates what you framed."
+          "title": "Keep a usable copy",
+          "body": "Keep the original image, any local audio and the downloaded video together. If a paid file fails to arrive, keep the receipt and [contact support](/contact/) with the order reference before attempting another purchase. Avoid sending private photos, audio or card details."
+        }
+      ]
+    },
+    {
+      "id": "home-practice-1",
+      "title": "Three ways to say yes to the same question",
+      "body": "Take one deadpan expression and ask, “More pizza?” Leave the picture unchanged for all three previews. In Headbop Maker you can switch the layout and pace after a picture is loaded. Treat the following settings as starting points.",
+      "items": [
+        {
+          "title": "The instant yes",
+          "body": "Use Single head at 120 BPM with Intensity around 45%. In two seconds the face nods four times. Concentrate on the line of the mouth. A tiny smile that survives the whole motion is often funnier than a huge bounce that hides it. This is a good first choice for a reply to one person."
+        },
+        {
+          "title": "The unanimous vote",
+          "body": "Change Layout to Four heads and keep 120 BPM. Headbop Maker repeats your selected area from small to large. Each copy shares the beat. The smallest face needs a clear outline, so a busy crowd shot is difficult here. Try the [four-head tutorial](/how-to-make-a-headbop-animation/) to compare the sizes on an illustration."
+        },
+        {
+          "title": "The careful decision",
+          "body": "Return to Single head. Set the tempo to 80 and ease the intensity toward 35%. A nod takes three quarters of a second. The face seems to consider the offer before agreeing again. Try the same timing on a sleepy animal. The [pet framing examples](/pet-headbop-maker/) show how to keep an ear and a collar apart."
+        }
+      ]
+    },
+    {
+      "id": "home-practice-2",
+      "title": "Pick the right starting image",
+      "body": "Look for two things before opening Headbop Maker. Find the part of the picture that carries the expression and the nearest object you want to stay still. The distance between them tells you how much space you have for movement.",
+      "items": [
+        {
+          "title": "A portrait with glasses",
+          "body": "Start with a photograph taken slightly farther away than the final crop. Hair, a brim and the arms of glasses can extend well beyond the cheeks. Check the outer corner of each lens in the preview. If a lens splits during playback, include a little more room on that side."
+        },
+        {
+          "title": "A dog in a blanket",
+          "body": "Check the ear tips and nose before the rest of the face. If the dog's fur blends into the blanket, compare two pictures under different light. Bring the one with a clean outline into Headbop Maker. A bright tag under the chin makes a useful marker for unwanted movement."
+        },
+        {
+          "title": "A drawing with headphones",
+          "body": "Leave a band of blank space above the headphones. Keep the ear cups in the moving region and the cable outside when you can. The [drawing guide](/headbop-drawing-animation/) shows a simple way to compare two positions for the same sketch. Keep your original artwork so you can try a different crop later."
+        }
+      ]
+    },
+    {
+      "id": "home-practice-3",
+      "title": "Choose a length that ends on the beat",
+      "body": "A loop feels smoother when the end meets the same part of the motion as the start. In Headbop Maker, one cycle takes 60 divided by the tempo in seconds. Working backward from the number of nods makes a short reaction easier to plan.",
+      "items": [
+        {
+          "title": "Four nods in two seconds",
+          "body": "Set Tempo to 120 and Length to 2. The head completes two cycles each second. That gives you four nods before the clip repeats. Try an image with an empty food bowl and send the question in the message above it. The [meme guide](/headbop-meme-maker/) explores how to time a punchline."
+        },
+        {
+          "title": "Six nods in four seconds",
+          "body": "Choose 90 BPM and four seconds. The pace is slower, yet the reply lasts long enough to read a short line on a phone. Headbop Maker lets you test the motion before recording. Read your message aloud once during playback. If you have to rush, shorten the message or let the video carry the answer."
+        },
+        {
+          "title": "Your own recording",
+          "body": "Before you open Headbop Maker for a second take, measure a steady passage with the [tap tempo calculator](/headbop-maker-with-music/). Note the tempo and the time of the first strong beat. A quiet introduction can put every dip slightly early. Set the original tempo and first beat separately when you bring your permitted audio into the editor."
+        }
+      ]
+    },
+    {
+      "id": "home-practice-4",
+      "title": "When a single face works better than four",
+      "body": "The single layout keeps the scene around your subject. The four-head layout puts the emphasis on repetition. Preview both in Headbop Maker with the same picture and ask which detail you noticed first.",
+      "items": [
+        {
+          "title": "Keep the setting for context",
+          "body": "If a child is pointing at a birthday cake, the cake tells half the story. A small nod above it can suggest an answer. Choose Single head in Headbop Maker if the picture only makes sense with the rest of the scene visible. Watch the full vertical crop before you send it."
+        },
+        {
+          "title": "Repeat a clean silhouette",
+          "body": "A face on a plain background reads well at several sizes. Four heads uses one face four times. For a clip with four different friends, make separate clips and arrange them in a video editor. A group photo inside one selection in Headbop Maker will move as one piece."
+        },
+        {
+          "title": "Try a preset as a control",
+          "body": "Choose a character in the [template gallery](/headbop-templates/) and preview its motion. Replace the character with your photo, adjust the frame and listen at the same tempo. If the drawing looks good while the photograph seems to jump, inspect the crop before changing the speed."
+        }
+      ]
+    },
+    {
+      "id": "home-practice-5",
+      "title": "A final check before you share",
+      "body": "Put the result through one quick test away from Headbop Maker. Open the file in a player, replay it and look at the join. Mute the player for a pass, then watch at a smaller size. This catches mistakes that are difficult to notice when you know exactly where to look.",
+      "items": [
+        {
+          "title": "If the attachment looks soft",
+          "body": "Compare the dimensions and duration on both devices. A chat app can show a compressed preview while the original download is sharp. Try sending the saved file as an attachment if the recipient needs the full version. Keep your untouched file until they have checked it."
+        },
+        {
+          "title": "If you want to make another version",
+          "body": "Save a note with the source picture, layout, tempo, frame position, intensity and length. “Miso, single, 90 BPM, 35%, four seconds” is enough to remember the feel. Headbop Maker can start a fresh edit from your image. A finished video only contains the result."
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "title": "If you get stuck before the preview",
+      "body": "Use the sample drawing to check whether the problem follows your file. If it plays in Headbop Maker, the browser can draw the animation and you can concentrate on the image or recording you chose.",
+      "items": [
+        {
+          "title": "The page declines a group of files",
+          "body": "Start with one photo. The picker can accept a photo and one audio file together, but a second picture prevents the selection from loading. Save a local copy of a cloud photo before trying again. If necessary, open it in a photo app and export a fresh JPG or PNG."
+        },
+        {
+          "title": "The beat plays instead of your recording",
+          "body": "Read the name beside the audio controls. Headbop Maker can fall back to the built-in beat if a file fails to decode. Open your recording in a local player and confirm that it contains the passage you want. Try a short WAV or MP3 that you have permission to use."
+        },
+        {
+          "title": "The preview stops after a few seconds",
+          "body": "Look at Length under More options. The first sample takes three seconds. Play it again to compare the movement or choose a different length within your export allowance. If playback stops earlier, check whether the page stayed visible and the audio finished loading."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "Make your first headbop video",
-      "body": "The editor is ready above with the built-in beat loaded."
+      "title": "Try one nod now",
+      "body": "Go back to Headbop Maker and try the sample drawing. Choose one change, then watch what it does."
     }
   ],
   "faq": [
     {
       "question": "Is Headbop Maker free to try?",
-      "answer": "Previewing is free and needs no account. The basic export is one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark. If you want the same video in 1080p, up to 30 seconds, no watermark and with your own song, that HD export is a one-time $1.99 — no subscription."
+      "answer": "Yes. Choose a photo or use the sample drawing to preview the movement without an account. The free basic offer includes one short watermarked export per day. Check the export choices for the current work before saving."
     },
     {
       "question": "Which browsers can I use?",
-      "answer": "Any recent browser works for trying the preview. For the export step, use a current desktop browser such as Chrome or Edge, which can encode video reliably. Mobile browsers run the editor, but desktop is the safest place to download the file."
+      "answer": "Use a current browser with support for local video recording. If a phone can preview the motion but cannot save your chosen format, keep your source files and try a desktop browser."
     },
     {
       "question": "What kind of photo gives the best result?",
@@ -116,11 +226,11 @@
     },
     {
       "question": "What file do I get at the end?",
-      "answer": "A vertical 9:16 video with sound, in MP4 or WebM. The free basic export is 480p with a small watermark; the one-time $1.99 HD export is 1080p with no watermark. Either way it is ready to upload to TikTok, Instagram Reels or YouTube Shorts as it is."
+      "answer": "Check the file type, duration and dimensions shown with the result. Headbop Maker offers vertical MP4 or WebM recording with sound where supported. You can change Format under More options before recording."
     },
     {
       "question": "Can I turn a meme picture into a headbop?",
-      "answer": "Yes, any still image works, including memes and drawings. If you want ready-made motion styles for meme formats, the meme maker page lists presets built for that kind of picture."
+      "answer": "Yes. Use a still image that you have permission to share. A level gaze, raised eyebrow or very serious expression makes the timing easy to read. Add any caption in your messaging or editing app."
     }
   ],
   "schema": {

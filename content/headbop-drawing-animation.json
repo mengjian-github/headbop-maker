@@ -2,7 +2,7 @@
   "title": "Headbop Drawing Animation: Animate Your Own Drawing",
   "description": "Turn a hand-drawn character into a headbop video in the browser: set the head pivot, compare two nod positions, add a beat, and export a vertical MP4 or WebM.",
   "h1": "Turn Your Own Drawing into a Headbop Animation",
-  "heroText": "A drawing you made yourself makes the best headbop clip: the head is already the star of the frame, and a nod brings it to life without redrawing a single line. You drop your scan or phone photo into the editor here in your browser, set the pivot where the head meets the neck, sync the nod to a beat, and export a vertical video with sound. The image and any audio stay on your device the whole time — nothing is uploaded.",
+  "heroText": "A headbop drawing animation starts with one picture. Bring a scan or phone photo of your character into the [browser editor](/), frame the face and give it a beat. Try the two positions below to see why a few millimeters of paper around the chin can change the whole gesture.",
   "ctas": [
     {
       "label": "Open the editor",
@@ -17,178 +17,208 @@
   "sections": [
     {
       "id": "start-local",
-      "title": "Open the editor and bring in your drawing",
-      "body": "The editor runs entirely in your browser. There is no sign-up and no upload step: the image you import, and any audio you add later, are processed on your own device and never leave it.",
+      "title": "Make a clean copy of your drawing",
+      "body": "For a first headbop drawing animation, choose a character with a clear jaw and one detail you can follow while it moves. A crooked antenna, a pair of round glasses or one raised eyebrow will do. Keep the original artwork and prepare a separate working image. [Open your drawing in the editor](/) to check its outline.",
       "items": [
         {
-          "title": "Scan or photograph your drawing",
-          "body": "Any photo of an original drawing works — a clean scan, or a picture taken with your phone. Shoot straight on and in even light, so the head is clearly separated from the background and the neck is visible."
+          "title": "Photograph the page straight on",
+          "body": "Set the drawing on a flat surface. Hold the phone parallel to the paper and move the light until your hand casts no shadow on the neck. Include the top of the hair. A little extra blank paper gives you room to adjust the crop later."
         },
         {
-          "title": "Drop it into the editor",
-          "body": "Open the editor and drop the file in, or pick it from your device. Common photo formats work directly; if your file will not open, the recovery steps at the end of this page cover it."
+          "title": "Save a picture the browser can read",
+          "body": "Use a JPG, PNG or WebP. If you drew in layers, export a flattened copy on a background you like. If the sketch is in a PDF, save the page as a picture first. Leave the layered or high-resolution original where you can find it."
         },
         {
-          "title": "Keep the original safe",
-          "body": "Because nothing is uploaded, there is no cloud copy to fall back on. Work from a saved copy of your drawing, not the only one."
+          "title": "Try the vertical crop",
+          "body": "Open the editor and choose your picture. A headbop drawing animation uses a tall 9:16 frame. A landscape page can lose a lot of its sides. If an ear disappears before you even press Play preview, add some margin above and below the character in the source image."
+        }
+      ]
+    },
+    {
+      "id": "prepare-paper",
+      "title": "Three ways to keep the right details",
+      "body": "A photograph of paper, a digital sketch and a panel from a comic can all supply the same expressive face. They tend to fail at different places around the outline. Pick the preparation that suits your original before moving a single slider.",
+      "items": [
+        {
+          "title": "A pencil sketch on lined paper",
+          "body": "Follow a line across the page just below the chin. If it crosses the area you intend to move, the line will bend with the jaw. Erase that small stretch on a working copy or use a plain sheet for the final trace. Keep a little of the pencil texture if it gives the face character."
+        },
+        {
+          "title": "A digital drawing with highlights",
+          "body": "Zoom out until you can see the whole figure. A white glint in a dark eye can turn into a pale smudge when reduced to a small phone screen. Save a second copy with one slightly larger highlight. Play both versions in turn and watch the eye during the lowest point of the nod."
+        },
+        {
+          "title": "A square comic panel",
+          "body": "Start with a copy of the panel and decide whether the speech bubble belongs in the final clip. A bubble that touches the hairline can be difficult to keep still. Put the words on a separate layer before saving your source, or add the dialogue in the app where you finish the video."
         }
       ]
     },
     {
       "id": "set-the-pivot",
-      "title": "Frame the head and place the pivot",
-      "body": "The nod bends whatever is inside the head region around a pivot point. On a drawing, getting these two things right is the difference between a natural head bob and a wobbly sticker.",
+      "title": "Find the hinge under the face",
+      "body": "Your character can look quite different when the movement begins below the chin or halfway down the chest. In this editor the pivot follows the guide. Dragging a corner changes its position along with the size of the area that moves.",
       "items": [
         {
-          "title": "Drag the head region onto the drawn head",
-          "body": "Move the region box over the head and resize it so it covers the head with a little room to move. A tight fit nods cleanly; a box that spills onto the shoulders drags the body with it."
+          "title": "Follow a line from forehead to chin",
+          "body": "Center the box around that line. Then pull its sides outward until the eyebrows, ears and jaw sit inside. The editor softens the border. A line drawn right along a corner can appear faint when it moves. Leave a small margin of plain color there."
         },
         {
-          "title": "Keep the neck as the pivot axis",
-          "body": "For most characters the pivot belongs where the head meets the neck. That is the point a real head turns around, so the nod reads as a nod rather than a tilt or a slide."
+          "title": "Use the lower edge to position the pivot",
+          "body": "The rotation point sits horizontally in the middle of the guide and about nine tenths of the way down it. Placing the lower edge just below the jaw often gives a headbop drawing animation a convincing hinge. There is no separate pin to drag."
         },
         {
-          "title": "Set tempo and intensity, then preview",
-          "body": "Tempo sets how fast the nods come and intensity sets how far the head travels. Preview the nod before you commit to anything — it costs nothing to adjust, and small changes here shape the whole clip."
+          "title": "Watch something outside the box",
+          "body": "Choose a button on the character's shirt and press Play preview. The button should hold still while the head dips. If it shifts, move the lower edge up. If the chin splits, try a little more height and a lower Intensity."
         }
       ]
     },
     {
       "id": "compare-pivots",
-      "title": "Compare two pivot positions on the same drawing",
-      "body": "The neck is the usual answer, but not always — stylized characters with big heads or thin necks sometimes read better with the pivot placed higher. The quickest way to decide is to try both and watch.",
+      "title": "Compare two positions on one portrait",
+      "body": "Try this headbop drawing animation experiment on a character whose chin sits near the vertical center of the picture. Open More options and write down the starting values. The numbers below describe percentages of the visible frame. You can scale them to suit your drawing.",
       "items": [
         {
-          "title": "Preview with the pivot low, at the neck",
-          "body": "Set the pivot where the head joins the neck and play the preview. This is the grounded, natural position: the head tips forward and back from the base, like a person nodding along to music."
+          "title": "First pass with the hinge at the jaw",
+          "body": "Set Head X to 50, Head Y to 34, Width to 60 and Height to 40. The box reaches from 14% to 54% down the picture. Its pivot is near 50%. If the chin is there, the movement should turn near the jawline. Use a moderate intensity for this pass."
         },
         {
-          "title": "Preview with the pivot high, at the crown",
-          "body": "Move the head region up so the pivot sits near the top of the head, and play the same preview again. This makes the nod sweep wider from the top and can suit chibi-style characters whose heads are drawn large relative to the body."
+          "title": "Second pass a little lower",
+          "body": "Keep Width and Height unchanged. Move Head Y from 34 to 38. Now the pivot is near 54% and the box includes a little more of the neck. Watch the jaw, the shoulder line and the top of the hair in that order. The tempo stays the same."
         },
         {
-          "title": "Judge it like a viewer",
-          "body": "Watch both versions twice at full speed. The one that reads as a natural head bob — not a rocking or a bounce — is your pivot. On a hand-drawn sample worked through in the live editor, the neck position was the one that landed; the crown position made the whole head look like it was sliding off the shoulders. Your drawing may differ, which is exactly why the comparison is worth ten seconds."
-        },
-        {
-          "title": "Use three criteria to pick the winner",
-          "body": "Keep the pivot that (1) leaves no gap at the chin or shoulders through the full nod, (2) keeps the body still while the head moves, and (3) reads as a nod rather than a tilt at full speed. If neither position passes all three, split the difference and preview once more — a pivot one or two pixels off the neck usually settles it."
+          "title": "Decide by the join",
+          "body": "If the chin stays whole in the second pass but the sweater begins to sway, try 36 for Head Y. If both positions lose the ends of the hair, widen the margins in the source picture. A headbop drawing animation can only move pixels that are visible in the frame."
         }
       ]
     },
     {
       "id": "sync-the-beat",
-      "title": "Sync the nod to sound",
-      "body": "A headbop earns its name when the nod lands on the beat. You can drive it with the built-in beat or with your own music.",
+      "title": "Let a line in the picture mark the beat",
+      "body": "Begin the headbop drawing animation with the built-in beat. Watch one point, such as the bridge of the glasses, as it reaches the bottom of each dip. You can judge the pace before introducing any other audio.",
       "items": [
         {
-          "title": "Use the built-in beat or import your own",
-          "body": "The built-in beat is ready to go with no setup. To nod to a song, import a local audio file from your device — like the image, it stays local and is never uploaded."
+          "title": "Test the speed",
+          "body": "At 120 BPM each cycle lasts half a second. A three-second preview gives six chances to check the outline. For a quieter expression, try 80 BPM at the same length. You now have four longer cycles. Compare both with the volume turned down."
         },
         {
-          "title": "Tap the tempo when you do not know the BPM",
-          "body": "If your song has no listed tempo, use the tap control: tap along with the track a few times and the editor picks up the speed from your taps. It does not need to be perfect — close is enough to start."
+          "title": "Find the pulse of a local recording",
+          "body": "Use the [tap tempo calculator](/headbop-maker-with-music/) on a steady section of audio you have permission to use. Make a note of the number. Choose Add a song instead in the editor and set both tempo fields to that number to keep playback at its original speed."
         },
         {
-          "title": "Nudge the first beat until the head lands on it",
-          "body": "Songs rarely start exactly on the first beat, so the head can land just off the rhythm even at the right tempo. Nudge the first beat earlier or later and re-preview until the nod hits where the music hits. That one adjustment is usually all the sync work a clip needs."
+          "title": "Set the first beat",
+          "body": "If the first clear hit is a quarter second into the recording, try 0.25 for First beat. Keep Clip start at zero to hear the lead-in or set it to 0.25 to start on that hit. Play the headbop drawing animation through the last beat before changing either number."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "A worked example, from drawing to file",
-      "body": "Here is the full path for one hand-drawn character, captured from the live editor — no mock-ups.",
+      "title": "Draw a robot that agrees to everything",
+      "body": "Here is a small project you can try on a blank page. Draw a square robot with two round eyes, a straight mouth, a spring on top and a scarf below its jaw. A single button on its chest gives you a stable reference for the headbop drawing animation.",
       "items": [
         {
-          "title": "Input: a phone photo of an ink sketch",
-          "body": "A single character, drawn head-on, photographed on a plain desk. The neck is visible, which makes the pivot easy to place."
+          "title": "Prepare the frame",
+          "body": "Keep the first drawing simple. Leave the scarf a short distance below the chin and the spring fully inside the picture. A small gap between neck and scarf gives you room to adjust the moving area without bending the stripes."
         },
         {
-          "title": "Process: frame, pivot, compare, sync",
-          "body": "The head region was dragged over the head and sized to the hairline and chin. Both pivots were previewed — neck first, then crown — and the neck position read as the natural bob. The built-in beat drove the nod at a mid-range tempo and intensity, with the first beat nudged slightly forward so the nod landed on the downbeat."
+          "title": "Build the quiet version",
+          "body": "Choose Single head, 100 BPM and 35% intensity. Set Length to three seconds. The robot gives five nods. Play the preview twice, first watching the eyes and then the chest button. A spring that flickers at the tip needs more room above the head."
         },
         {
-          "title": "Output: a vertical file with sound",
-          "body": "The finished clip exported as a 9:16 vertical MP4 with the audio included, ready to play or post as-is. If your destination prefers WebM, the same clip exports in that format too — see the posting guide for where each one fits."
+          "title": "Turn the joke up",
+          "body": "Keep the crop and timing fixed. Raise Intensity to 55%. If the scarf rocks with the head, move the guide off its top stripe or return to the smaller movement. The strongest headbop drawing animation here is the one that makes the robot look certain while its body stays perfectly still."
+        },
+        {
+          "title": "Try the committee version",
+          "body": "Switch to Four heads. The editor repeats the same face at four sizes. A small spring can be hard to read in the top copy. Try a bolder outline or a simpler antenna. Compare the arrangement with the [four-head demonstration](/how-to-make-a-headbop-animation/)."
         }
       ]
     },
     {
       "id": "export",
-      "title": "Export the finished clip",
-      "body": "When the preview looks and sounds right, export the video. You get a vertical 9:16 file with sound — the same clip you previewed, saved to your device. The free basic export is 480p with a small watermark; the one-time $1.99 HD export is 1080p, up to 30 seconds, with no watermark.",
+      "title": "Check the moving linework in the saved clip",
+      "body": "Keep the drawing file and your frame settings until you have checked the download. The headbop drawing animation you save is a video. It carries the motion and sound together, so the original layers and the adjustable frame are not inside it.",
       "items": [
         {
-          "title": "MP4 or WebM, your choice",
-          "body": "MP4 is the safe default and plays almost everywhere. WebM is available too. Export is video only — there is no vector export, so this is a clip you post or share, not an editable animation file."
+          "title": "Choose a supported format",
+          "body": "Look under More options before recording. Use MP4 when your browser supports it and the destination needs it, or WebM for a player that accepts it. The recording choices depend on the browser. Changing the file extension alone will not convert a video."
         },
         {
-          "title": "Free to try, no account",
-          "body": "The basic download is free, needs no sign-up, and gives one 480p clip a day with a small watermark; the one-time HD download gives that same video at 1080p with no watermark. Headbop Maker is an independent tool with no Google affiliation, and the export belongs entirely to you."
+          "title": "Compare the offers",
+          "body": "The basic offer lists one watermarked clip per day, up to five seconds at 480p. The separate one-time $1.99 HD offer lists a longer clip for the current work, up to 30 seconds at 1080p without a watermark. Check the offer and your draft before deciding which file you want."
         },
         {
-          "title": "Check the file before you post",
-          "body": "Open the saved file and play it once before uploading anywhere. It should show the nod you previewed and carry the audio. If it does not, the export troubleshooting below covers the common causes."
+          "title": "Inspect a small view",
+          "body": "Play your headbop drawing animation in a separate player. Look at the thinnest line you drew and the outline beside the jaw. Shrink the player to message size. A pair of faint pencil marks may disappear there even when they look sharp on the original page."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Troubleshooting when the file or the nod goes wrong",
-      "body": "Three problems cover almost every failed attempt on a drawing: the import, the preview, and the export. Work down the list before changing the drawing itself.",
+      "title": "When an outline tears or doubles",
+      "body": "A drawing is unforgiving about edges. A single pencil line can show exactly where a headbop drawing animation crosses the wrong part of the page. Use that clue to decide whether to edit the picture or the guide.",
       "items": [
         {
-          "title": "The file will not open in the editor",
-          "body": "Use a JPG, PNG or WebP of the scan or photo. If the image is a PDF or HEIC, convert it to PNG on your device first, then drop it in. A file larger than the screen resolution is fine — the editor scales it down locally."
+          "title": "A second ear appears",
+          "body": "Look at the highest tip at the bottom of a nod. The original picture stays behind the moving selection. Lower the intensity and include a little more paper near the ear. If the ghost outline stays distracting, try the repeated layout to see how the same face reads against a plain background."
         },
         {
-          "title": "The nod looks wrong: the body rocks or the head slides",
-          "body": "The head region is too big or the pivot is off. Shrink the box so it stops at the chin and hairline, then place the pivot where the head meets the neck and preview again. If the whole frame moves, the box has spilled past the head."
+          "title": "A long scarf stretches",
+          "body": "The guide has picked up a strip of the scarf. Raise its lower edge or redraw the top stripe slightly lower on a working copy. Keep the line between the face and scarf as clean as possible. Try the revised picture with exactly the same tempo."
         },
         {
-          "title": "The preview is fine but the export fails or comes out silent",
-          "body": "Export needs the clip under 30 seconds for HD and under 5 seconds for the free 480p pass. Trim or raise the tempo until the clip fits the tier you are exporting, and confirm the audio is imported before exporting — the file carries the sound that is loaded at export time."
+          "title": "The hair touches the top",
+          "body": "Check the still image before pressing Play preview. If the tip is already touching the edge, moving the guide cannot restore paper that was outside the crop. Make a taller working canvas, place the full character in the middle and try the headbop drawing animation again."
         }
       ]
     },
     {
       "id": "recovery",
-      "title": "When something does not work",
-      "body": "Two failures come up most often, and both have short ways out.",
+      "title": "If a file refuses to open or save",
+      "body": "Keep the first successful step. If the sample drawing plays but your scan never appears, investigate the picture. If the headbop drawing animation looks correct in the preview and the problem begins when you record, check the browser and format.",
       "items": [
         {
-          "title": "The editor cannot read the image",
-          "body": "If your file will not open, the format is usually the cause. Convert it to a common format such as JPG or PNG — most phone and desktop image viewers can export a copy in one of these — then import the converted file. Your drawing is untouched either way."
+          "title": "Test the picture separately",
+          "body": "Open the scan in an image viewer. A file that contains a document or several pages needs a single-picture export first. Choose one image at a time. Save it locally and try a PNG copy small enough for the editor's file limit."
         },
         {
-          "title": "The browser cannot encode the format",
-          "body": "Not every browser can encode every video format, and older mobile browsers are the usual offenders. If the export fails, try the other format first — if MP4 fails, try WebM, or the reverse. If neither works, open the editor in a current version of a major browser and export again; your settings and file stay with you, so nothing is lost in the move."
+          "title": "Test the recording path",
+          "body": "Leave the editor tab visible while it records. If the browser reports an unsupported format, select another supported type or use a different browser with the source picture and your saved settings. If you already paid and no usable file arrived, keep the reference and [contact support](/contact/) before trying another purchase."
+        }
+      ]
+    },
+    {
+      "id": "reuse-sketch",
+      "title": "Turn one sketch into two replies",
+      "body": "Try keeping the same pose for two short videos. Draw one version with the eyebrows sloping down toward the nose. On the other, lift a single eyebrow. Give both the same speed, movement and crop. Watch each at the size of a message and write down which answer you hear in your head.",
+      "items": [
+        {
+          "title": "Try a timing change last",
+          "body": "A three-second test at 80 BPM gives you four deliberate nods. A version at 120 gives six. Check the two drawings at one speed before comparing speeds. If the change of expression carries the joke by itself, keep the gentler movement and let the linework do its job."
         }
       ]
     },
     {
       "id": "honesty",
-      "title": "How this page stays honest",
-      "body": "Everything described above was verified on the live editor before it was written here, and the worked example comes from a real session with a hand-drawn sample — the previews and the exported file were produced by the tool itself, not staged. Browser-support and format statements reflect documented browser capabilities and cited sources rather than assumptions. This page is reviewed when the editor changes; the last-updated date below tells you how current it is."
+      "title": "Keep a note for the next drawing",
+      "body": "Give your headbop drawing animation a short label such as “Robot, scarf still, 100 BPM, 35%, three seconds.” Add the four guide values and which version of the art you used. A week later you can draw a new expression on a copy, keep the same timing and see how much of the joke came from one eyebrow."
     }
   ],
   "faq": [
     {
       "question": "Can I animate several characters in one drawing?",
-      "answer": "This guide covers a single head on a single drawing. To move several heads on different beat points, the four-head layout in the tutorial is built for exactly that."
+      "answer": "The editor moves one region from one picture. Four heads repeats it at four sizes on the same beat. If your headbop drawing animation needs characters that answer each other, make a separate clip for each and combine them in another editor."
     },
     {
       "question": "Where should I post the finished clip?",
-      "answer": "The 9:16 export fits short-form video feeds directly. The TikTok guide covers posting specifics and format choices for that platform."
+      "answer": "Check the saved video at the size and shape you plan to use. For a tall social post, the TikTok guide walks through a draft with a caption and a sound check."
     },
     {
       "question": "Is my drawing ever uploaded anywhere?",
-      "answer": "No. The editor processes the image and audio on your device, and the export is saved locally. Nothing leaves your browser at any step."
+      "answer": "The editor reads the drawing and local audio in your browser. Keep a local copy. Choosing to send the saved file to someone else is a separate step."
     },
     {
       "question": "Does the nod work better on photos or drawings?",
-      "answer": "Drawings often carry a stronger nod than photos, because a stylized character reads as playful rather than distorted. Start with a mid-range intensity on a drawing and ease it down only if the head looks like it is floating. Post the finished clip with the [Headbop for TikTok guide](/headbop-for-tiktok/), which covers the format and size choices for that feed."
+      "answer": "A simple outline makes it easier to spot a moving edge. Photos need a little more care around hair and the background. Test both with the same tempo and a small movement to decide which expression reads more clearly."
     }
   ]
 }

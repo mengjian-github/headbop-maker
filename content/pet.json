@@ -2,7 +2,7 @@
   "title": "Pet Headbop Maker: Dog & Cat Headbop Videos",
   "description": "Make a headbop video from your dog or cat photo: frame the pet's head, pick a beat, and download a free vertical MP4 with sound. Runs in the browser, no sign-up.",
   "h1": "Pet headbop maker: dog and cat headbop videos",
-  "heroText": "A pet photo already carries the face; the headbop gives it a sense of rhythm it never had. Frame your dog or cat's head, choose a beat, and download a free vertical MP4 with sound. It runs in your browser, your photo never leaves your device, and no sign-up is needed.",
+  "heroText": "Will your dog agree to a bath? Give the pet headbop maker one photo, frame the ears and muzzle, and play a preview. A tiny nod from a deeply suspicious cat can answer a whole family chat.",
   "ctas": [
     {
       "label": "Bop my pet",
@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Try the pets preset",
+      "label": "Browse the animal drawings",
       "href": "/headbop-templates/",
       "primary": false
     }
@@ -18,58 +18,152 @@
   "sections": [
     {
       "id": "framing-pets",
-      "title": "Framing a pet's head",
-      "body": "Animal heads sit differently in the frame than human ones, and the box placement decides whether the nod reads.",
+      "title": "Find the two edges that make the nod work",
+      "body": "The pet headbop maker moves the area inside your frame. Before adjusting the tempo, look for the highest point that belongs to the head and the lowest point that should move with it. On many dogs the second point is a loose fold beneath the jaw.",
       "items": [
         {
-          "title": "Include the ears",
-          "body": "Dog and cat ears are part of the head's silhouette and move most when the nod bends. A box that stops at the eyes clips the motion and looks stiff."
+          "title": "Ears in, chest out",
+          "body": "Include both ear tips if you can. Leave a little space above them so a rounded corner of the frame does not trim one tip. Keep the front legs outside the selection. Try a soft motion at first, then enlarge the frame only where a detail stays behind."
         },
         {
-          "title": "A front-facing shot nods best",
-          "body": "A pet looking at the camera gives the box a full head to bend. A profile shot still works but reads as more of a sway than a nod."
+          "title": "Give a long nose some space",
+          "body": "For a dog looking slightly sideways, center the frame on the whole outline. A box centered between the eyes can cut the nose in half. In the pet headbop maker, widen the frame along the muzzle and check the side of the face closest to the edge."
         },
         {
-          "title": "Multiple pets, multiple boxes",
-          "body": "Frame each animal separately, and keep the boxes close in size so the pets bop in step. The pets-in-sync preset sets this up for four."
+          "title": "Look for a still landmark",
+          "body": "Watch a buckle, a cushion seam or a toy on the floor during playback. If that landmark nods too, it gives away the moving edge. Move the lower or side boundary inward a little and check the same point again."
         }
       ]
     },
     {
       "id": "pet-steps",
-      "title": "From photo to bopping pet",
-      "body": "Four steps, under two minutes.",
+      "title": "Try a three-second test before saving",
+      "body": "Start with the built-in beat and one photo. That lets you judge the movement in the pet headbop maker without having to match a recording at the same time.",
       "steps": [
         {
-          "title": "1. Pick a clear pet photo",
-          "body": "A local photo where the whole head is visible. Sharp eyes and ears make the motion readable."
+          "title": "Load the photo",
+          "body": "Choose a local JPG, PNG or WebP with a clear view of the face. If you are still deciding which picture to use, select Use sample drawing to practice moving the guide."
         },
         {
-          "title": "2. Frame the head region",
-          "body": "Drag and resize the box around the pet's head, ears included. Adjust until the preview bends the whole head, not just the muzzle."
+          "title": "Make the first frame",
+          "body": "Place the guide around the head and choose Single head. Keep a little background above tall ears. Under More options, note the frame values so you can restore this position after testing a closer crop."
         },
         {
-          "title": "3. Choose the beat",
-          "body": "The built-in beat works as-is, or import local audio. Medium tempo with moderate intensity suits most pets; high intensity suits kittens and clowns."
+          "title": "Compare two speeds",
+          "body": "Set Tempo to 80 and Intensity to 35%. Choose Play preview. Now try 120 with the same intensity. The pet headbop maker will show the difference between a patient nod and a quick reply. Keep the one that feels like your animal."
         },
         {
-          "title": "4. Download the MP4",
-          "body": "Export the 9:16 vertical MP4 with sound. The basic export is free (480p, small watermark); the one-time $1.99 HD export is 1080p, watermark-free, ready to send to the family group chat."
+          "title": "Choose the file",
+          "body": "Check the export offer and select a supported Format before saving. The basic option is listed as one short watermarked clip a day. The separate HD option applies to the current video. Play the saved copy with sound before you send it."
         }
       ]
     },
     {
       "id": "pet-privacy",
-      "title": "Your pet's photo stays yours",
-      "body": "The tool runs entirely in your browser.",
+      "title": "Choose a picture you are happy to share",
+      "body": "The pet headbop maker reads your source photo locally in the browser. Sending the resulting video to a group or posting it on a public account is a separate decision.",
       "items": [
         {
-          "title": "No upload",
-          "body": "The photo is read on your device and animated there. It is not sent to a server, stored, or used for anything else."
+          "title": "Keep an original",
+          "body": "Make a working copy before cropping. If you decide to switch from the four repeated faces to the whole scene, the uncropped photo may contain exactly the extra room you need."
         },
         {
-          "title": "No account",
-          "body": "There is no sign-up and nothing to cancel. Make the clip, download it, close the tab."
+          "title": "Keep people in mind",
+          "body": "A pet may be the star while a friend is still recognizable in a reflection. Ask before sharing a clip that includes somebody else. Use a clean crop if you want the joke to stay about the animal."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-1",
+      "title": "Choose a photo by looking at the ears first",
+      "body": "The best photo for a pet headbop maker can be a hurried kitchen snapshot. Look at the silhouette around the ears. If one ear disappears into a dark sofa and the other reaches the top of the photo, a small nod will call attention to both edges. Start with a picture that leaves a little daylight above the ears and shows where the jaw meets the neck.",
+      "items": [
+        {
+          "body": "Try this before you choose a photo. Hold your phone at arm’s length and cover the body of the animal with your thumb. Can you still tell which pet it is? Look for a crooked ear, a white blaze across the nose, a familiar eyebrow or the tip of a pink tongue. Choose the picture in which that detail survives. A technically sharper photo of the back of a head can be a much weaker starting point."
+        },
+        {
+          "body": "Keep two possible photos at hand. In one, the animal should look straight toward the camera. In the other, try a slight turn that shows the profile of the muzzle. Give both versions the same pace and movement in the pet headbop maker. The front view often makes a satisfying yes. The turned head can look as though the pet is listening to somebody just outside the frame."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-2",
+      "title": "A worked example with a long-eared dog",
+      "body": "Imagine a portrait of a spaniel sitting on a wooden floor. The top of the head is clear, both ears hang beside the jaw and a bright collar crosses the bottom of the neck. Choose that shot in the pet headbop maker. Use the frame adjustment to put the center of the moving region between the eyes and the nose. Start with the whole muzzle inside and the collar outside.",
+      "items": [
+        {
+          "body": "Play a few cycles and follow the bottom of the ears. If the ends seem pinned to the floor while the face moves, make the region a little taller. Watch the collar again. When its buckle begins to rock with the jaw, you have taken in too much of the chest. Back off the lower edge and reduce the intensity a little. It is fine to leave a few strands of fur nearly still."
+        },
+        {
+          "body": "Now switch your attention to the floorboards. A straight seam that bends on every beat identifies a strip of background caught in the moving area. Narrow the frame until the seam stays quiet. If that cuts off an ear, compare a second photo against a plain wall. This changes one troublesome edge without requiring you to draw a precise outline around every curl."
+        },
+        {
+          "body": "For the last pass in the pet headbop maker, compare 80 BPM with 120 while keeping everything else fixed. Over three seconds those settings produce four and six cycles respectively. The slower version gives a floppy ear more time to settle visually. At the faster setting, try a shorter movement. Keep the version where you notice the dog's expression before you notice the moving outline."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-3",
+      "title": "A different setup for a cat with whiskers",
+      "body": "For a cat in the pet headbop maker, begin with the points of the ears. On a seated cat, the distance from the eyes to the ear tips may be larger than the distance from the eyes to the chin. Move the frame upward before making it taller. That small adjustment can protect the triangular silhouette without dragging part of the front paws into the moving area.",
+      "items": [
+        {
+          "body": "Whiskers are a useful warning signal. A few bright lines against a dark room may appear to split when the face moves. Try a lower intensity and compare the whisker roots on both cheeks. The ends are so thin that widening the selection to catch every hair can pull in a large patch of the room. Protect the nose and the shapes of the cheeks first."
+        },
+        {
+          "body": "With a black cat, choose a photograph where you can see a narrow rim of light around both ears. Check the outline on the smallest screen you use. A pale background helps you see each ear as you adjust the pet headbop maker. For a white cat, try a mid-tone background and check the bridge of the nose. A bright window behind the head often makes it hard to tell where the face ends, especially after a clip is reduced for sharing."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-4",
+      "title": "Work around common phone-photo problems",
+      "body": "A wide photo of a pet on the couch may look fine in your camera roll and lose half the face in a tall preview. The pet headbop maker fills a vertical frame. Make a copy of the photo and crop that copy vertically with the face near the middle. Leave room above the tallest ear. Choose the copy and inspect all four edges before deciding where the head region should sit.",
+      "items": [
+        {
+          "body": "A hand holding a treat beside the nose can become part of the motion. If the hand lies outside the cheek, try shrinking the frame from that side. If the fingers cross the mouth, a different photograph is usually quicker. The pet headbop maker moves the pixels already present in the picture. It cannot reconstruct a hidden mouth or fill in the fur behind a person's fingers."
+        },
+        {
+          "body": "A tilted horizon can make a gentle dip look like a sideways wobble. Straighten a copy using the edge of a door or a shelf as your guide. Let the animal keep its natural head tilt. A slight tilt is often the funniest part of the image. Play the original and the leveled version with the same layout to see whether the background has become quieter."
+        },
+        {
+          "body": "If a tag swings into the moving area, lower the intensity before resizing the entire selection. The tag is a convenient reference point. In a convincing nod, the nose moves clearly and a tag hanging well below the chin stays almost still. If both travel together, raise the lower boundary of the moving region or choose a closer picture."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-5",
+      "title": "Make a reaction clip somebody will understand without sound",
+      "body": "Before opening the pet headbop maker, write down the question your pet might be answering. “Another walk?” works with a bright expression and a quick nod. “Did you eat the evidence?” works with a serious stare and a much slower movement. Begin by viewing the clip silently. Decide whether the gesture reads as agreement, excitement or sleepy resignation. That choice will narrow your search for a suitable beat.",
+      "items": [
+        {
+          "body": "For a dog who looks alert, try a single head at 120 BPM. Watch two loops. Switch the pet headbop maker to Four heads with the same photograph. Four copies may make an enthusiastic response feel wonderfully excessive. If the most distinctive part of the face becomes too small to recognize, go back to the single image. The number of heads matters less than the moment of recognition."
+        },
+        {
+          "body": "If your picture contains two pets, make a separate crop for each one and try them individually. A box around both animals moves the shared background as well as both faces. Each copy shares the same timing. See the [four-head example](/how-to-make-a-headbop-animation/) to try it with a drawing. To make a back-and-forth conversation, save separate clips and place them in sequence in another editor."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-6",
+      "title": "Check the details that travel with a shared photo",
+      "body": "Before saving, look at the full vertical preview once without following the animal. A collar can carry a phone number. A delivery label on a table can carry an address. A mirror can show a person who was outside the original composition. Crop or cover private details in a separate copy before you bring the image into the pet headbop maker. Check the still areas as carefully as the moving face.",
+      "items": [
+        {
+          "body": "Next, turn the brightness down a little and view the clip at the size of a message in a group chat. If the eyes turn into two dark spots, try a better-lit source photo. If the nose vanishes against a dark muzzle, choose a slightly turned pose. Extra motion rarely restores a feature that was already difficult to see in the original picture."
+        },
+        {
+          "body": "Play the saved file all the way through with sound once. Check the opening beat, the bottom of the longest movement and the transition back to the beginning. If a repeated nod appears to skip, compare the clip length with the number of beats you expect. At 100 BPM a three-second clip contains five cycles. A complete number of cycles gives the face a better chance of meeting its starting position."
+        }
+      ]
+    },
+    {
+      "id": "pet-practice-7",
+      "title": "Compare two versions without losing the joke",
+      "body": "Give your pet headbop maker settings a short name such as Miso-slow-single or Miso-fast-four. Use it for the file you decide to keep. Send yourself a private preview and wait a moment before opening it. The first thing you notice is useful evidence. If it is the pet's familiar expression, the framing has done its job. If it is a bright corner or a moving collar, go back to the photo and fix just that detail.",
+      "items": [
+        {
+          "body": "When choosing between two good versions, show them without describing the intended joke. Ask what the animal seems to be saying. A precise answer like “yes, I absolutely deserve a second dinner” tells you more than a polite vote for the faster clip. Save the original alongside the video. For a different rhythm, try a character in the [template gallery](/headbop-templates/) before loading your pet photo. The same face can make a different reaction with a slower pulse and a few words of context."
         }
       ]
     }
@@ -77,19 +171,19 @@
   "faq": [
     {
       "question": "Can I use a photo with me and my pet?",
-      "answer": "Yes. Frame a head region for each of you, or use a four-head preset and offset the nods so you and your pet bop out of step, which is half the charm."
+      "answer": "Yes. You can keep both of you in the picture and frame one face to move. The pet headbop maker uses one selection at a time. Four heads repeats that selection. To animate two faces independently, prepare separate clips and combine them in a video editor."
     },
     {
       "question": "What if my pet is in profile?",
-      "answer": "It still works. The motion reads as more of a sway; ease the intensity down and the profile nod looks natural."
+      "answer": "Start with the nose and the ear in the same box. A side view can look like a sway. Try less intensity and watch the point where the neck meets the shoulder."
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes. The editor runs in the mobile browser and the drag handles work by touch. Export happens on the device."
+      "answer": "You can move the guide with a touch and preview in a compatible mobile browser. Check which recording formats your device supports before exporting."
     },
     {
       "question": "What format is the finished video?",
-      "answer": "A 9:16 vertical MP4 or WebM with the audio included, free and without a watermark."
+      "answer": "The pet headbop maker records a vertical 9:16 video with sound. Choose MP4 or WebM where supported. Check the basic and HD terms for watermark and length limits before saving."
     }
   ],
   "schema": {

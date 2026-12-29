@@ -6,7 +6,7 @@
   "closingTitle": "Tap the beat",
   "ctas": [
     {
-      "label": "Open the tap tempo",
+      "label": "Open the editor",
       "href": "/",
       "primary": true
     },
@@ -19,50 +19,169 @@
   "sections": [
     {
       "id": "tap-timing",
-      "title": "How tap tempo works",
-      "body": "You tap, the page averages your taps into a tempo.",
+      "title": "Turn a tap into a tempo you can use",
+      "body": "To use Headbop Maker with music from your phone, start by listening to a steady passage. You can leave the recording where it is. This calculator times your taps. The editor, one step later, lets you pair that tempo with your own photo and audio.",
       "steps": [
         {
-          "title": "1. Play your song and tap along",
-          "body": "Play the track somewhere you can hear it, and tap the beat key on every main beat. Four to eight taps in a row are enough for a steady reading; the calculator averages them into one BPM number."
+          "title": "Find a steady run",
+          "body": "Play the same short passage twice. On the second pass, choose Tap the beat each time you would clap. Space works with the tap pad focused. Try eight even taps. If you lose your place, choose Reset or pause for more than three seconds before you tap again."
         },
         {
-          "title": "2. Check the measured beat",
-          "body": "The page plays a built-in beat at the tempo it measured. Listen against your song: if the two drift apart, tap again. Drift is the sign of an off measurement, and a second round of taps fixes it."
+          "title": "Compare the clicks",
+          "body": "Open More options and choose Play beat. If the clicks pass the beat in the recording, reduce the tempo. If they fall behind, increase it. Try to hear several clicks in succession. A good first click alone does little to confirm the speed."
         },
         {
-          "title": "3. Send the tempo to the editor",
-          "body": "One move hands the measured tempo to the headbop editor, where your head region nods at your song's real speed. You can still fine-tune the intensity there."
+          "title": "Send the number to the editor",
+          "body": "Use the button showing your BPM to open the editor. Choose a photo and check Tempo. To try Headbop Maker with music of your own, select Add a song instead and choose the local file. Only the number crosses from this calculator to that page."
         }
       ]
     },
     {
       "id": "why-check",
-      "title": "Why check before you export",
-      "body": "A tempo that is close but wrong is the most common reason a headbop looks off.",
+      "title": "Did you tap the main pulse or a subdivision?",
+      "body": "A dancing hand might tap twice while a head nods once. That can give you a reading of 180 BPM for a passage that feels most comfortable at 90. Use the built-in beat to compare the two possible movements.",
       "items": [
         {
-          "title": "Near misses are hard to see in a still preview",
-          "body": "A beat at 118 BPM against a 120 BPM song looks fine for one bar and falls behind by the second. The played check catches it in seconds."
+          "title": "Half and Double",
+          "body": "Choose Half if the display reads 180 and you meant to catch every second tap. Double takes 90 back to 180. Before you try Headbop Maker with music that shifts pace, check the pulse against a second passage. Whole numbers from 40 through 240 can transfer to the editor."
         },
         {
-          "title": "The fix is cheap before export",
-          "body": "Re-tapping takes ten seconds. Re-encoding a finished video because the nod lags takes minutes and a re-upload."
+          "title": "Keep the recording at its own speed",
+          "body": "After adding the file, set Tempo and Original tempo to the same value for normal playback. Changing one by itself also changes how the audio sounds. For half as many nods at the same recording speed, choose a half-time pulse and set both values to that pulse."
         }
       ]
     },
     {
       "id": "local-audio",
-      "title": "Using your own song in the editor",
-      "body": "Import the same local audio you tapped along to, and the clip animates to it directly.",
+      "title": "Add the sound that belongs to the picture",
+      "body": "Headbop Maker with music can work in two ways. Leave the built-in beat in place for a clean timing reference. Choose a recording you have permission to use if the sound itself carries the reaction.",
       "items": [
         {
-          "title": "Same file, same tempo",
-          "body": "Because you measured the tempo from the actual track, the nod and the music line up without manual nudging."
+          "title": "Bring a local file",
+          "body": "Try a short MP3, WAV or M4A with a clear pulse. The editor reads one track at a time. If you hear the built-in beat after choosing your file, check for a decoding error and confirm the displayed source. Save a local copy in a supported format and load that copy if necessary."
         },
         {
-          "title": "Everything stays on your device",
-          "body": "Both the tap tempo and the editor run in the browser. Your song and your photo are not uploaded anywhere."
+          "title": "Pick the part you want to hear",
+          "body": "Open More options after adding the recording. Clip start selects the first sound you hear. First beat tells the editor where a strong beat lands in the file. If you want Headbop Maker with music that starts after a spoken line, these two positions may need different values."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-1",
+      "title": "Find the beat you actually want to see",
+      "body": "Imagine a friend sent you a portrait with a perfectly serious expression and a recording of steady hand claps. A nod on every clap sounds enthusiastic. A nod on alternate claps looks thoughtful. Preview both at the same audio playback speed. The facial expression can stay exactly the same while the meaning of the reply changes.",
+      "items": [
+        {
+          "body": "One useful first pass is to put the recording aside and play a steady beat. Watch the bottom of the chin, with the volume low enough that you can still count. The furthest downward point should feel like the accent. If you find yourself following the eyebrows or a loose strand of hair instead, try a smaller motion. A head that travels farther can seem late even when it hits the same instant."
+        },
+        {
+          "body": "When testing Headbop Maker with music that has a long introduction, pick a passage you could clap without the singer. A spoken introduction, a breath before the chorus and a long drum fill make poor measuring sticks. Start a little way into a section with a repeating pulse. Tap that pulse several times, then let go. Measure a second time from another point in the same passage. Two similar results are more useful than a single impressively precise number."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-2",
+      "title": "A tempo calculation you can check by hand",
+      "body": "Open More options and enter 490, 510, 500, 500 in Tap intervals (ms). These are gaps in milliseconds, so four entries describe the spaces between five taps. Their sum is 2,000 milliseconds. Divide by four and the typical gap is 500 milliseconds. There are 60,000 milliseconds in a minute. Divide that by 500 and the display should read 120 BPM. Try it before timing your own recording.",
+      "items": [
+        {
+          "body": "Repeat the exercise with 490, 510, 1000, 500. The third gap now spans two claps. The four gaps now average 625 milliseconds, so the measured speed falls to 96 BPM. When you use Headbop Maker with music recorded at a steady pace, a missed tap can explain a large change in the reading. This is why a single long interval deserves a second listen. If the longer pause really belongs in the rhythm, keep it in the recording and time the steady section on either side."
+        },
+        {
+          "body": "The interval field needs at least two positive gaps. If you see a warning, check that you supplied milliseconds between hits. A sequence like 0, 500, 1000, 1500 describes positions measured from the start and includes a zero. Convert adjacent positions to differences first. For that example, enter 500, 500, 500. The result is again 120. Use a whole number from 40 through 240 when you move to the editor."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-3",
+      "title": "Fit a complete motion into a short clip",
+      "body": "In Headbop Maker with music playing, a cycle takes 60 divided by the tempo in seconds. For a clean visual loop, choose a duration containing a whole number of cycles. Four beats at 120 BPM take two seconds. Six beats take three. The built-in rhythm gives a stronger accent every four beats, so matching the sound as well as the picture can take a little more care. Try four seconds for two complete groups of four.",
+      "items": [
+        {
+          "body": "At 90 BPM the head takes two thirds of a second to come back down. A three-second clip stops after four and a half cycles. Repeat it and you may see the chin jump. At four seconds the head has finished six cycles. Compare those lengths using a single face with an obvious jawline. Ignore the sound for this pass. You should be able to spot the difference with the audio muted."
+        },
+        {
+          "body": "At 140 BPM you get seven cycles in three seconds. This can work well for a rapid reaction to a message. Try leaving more space around the hairline and lowering the intensity so the eyes remain readable. If it looks restless, return to the tempo tool and try the half-time value. In Headbop Maker with music loaded from a local file, check the original tempo as well as the chosen pace before comparing the two passes."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-4",
+      "title": "Separate the speed of the song from the placement of its first beat",
+      "body": "Suppose your first strong beat occurs a quarter of a second after the start of the recording. Every following beat is half a second apart. The song still measures 120 BPM. Adjusting the tempo to cover the silence can change the playback speed. Set the position of the first beat separately. First set the original tempo and the playback tempo to the same value.",
+      "items": [
+        {
+          "body": "In Headbop Maker with music selected, First beat records the time of that strong hit in the source file. In the example, enter 0.25 seconds. Keep the playback start at zero if you want to hear the lead-in. To open immediately on the first clap, start playback at 0.25 too. Listen to the opening and then to the end. A fixed offset and a speed error leave different clues."
+        },
+        {
+          "body": "For a longer introduction, write down the point where the useful passage begins. If the first strong hit is at 2.25 seconds and the next four land at 2.75, 3.25, 3.75 and 4.25, a start of 3.25 is also on the grid. That gives you a choice of opening sounds while keeping the same pulse. Keep both positions inside the actual length of the file."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-5",
+      "title": "Track down an echo or a drifting preview",
+      "body": "If every beat sounds doubled, stop the beat player on this page and close any second preview. A song running in a separate tab may keep playing when you return to the editor. Listen to one source at a time. Check the downloaded file in a separate player with the editor paused before trying to repair the timing of a recording that may already be correct.",
+      "items": [
+        {
+          "body": "When the first beat agrees and the last one is clearly early, compare two counts over a longer stretch. Eight intervals at 120 BPM take exactly four seconds. Eight intervals at 125 take about 3.84. The difference is only twenty milliseconds per beat, adding up to 160 milliseconds over those eight intervals. Check the original tempo field as well as the speed you asked to play."
+        },
+        {
+          "body": "If you use Headbop Maker with music played live, listen for a drummer speeding up through the chorus. One fixed number cannot describe every beat in that performance. Shorten the selection to the passage with the steadiest pulse or prepare a shorter recording outside the editor. If the rhythm sounds aligned on the device speaker but delayed in wireless headphones, repeat the test on the speakers before shifting every beat in your project."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-6",
+      "title": "Choose a version to keep",
+      "body": "To try Headbop Maker with music behind a gentle portrait, make a first pass with one head, a moderate tempo and a small movement. For a quick group-chat reaction, compare the four-head layout at the same tempo. Count whether the accent catches your eye in both versions. The second arrangement repeats a single subject at several sizes. A photo with a clear background makes the smaller copies much easier to recognize.",
+      "items": [
+        {
+          "body": "Keep the source photo and recording until you have checked the file you will share. Play the first second, skip to the final movement and let the video repeat. Listen for a clipped consonant, a half-finished clap or a gap where the recording loops. A cut between words is often more distracting than a small visual seam. Move the start by a complete beat and compare again."
+        },
+        {
+          "body": "For a silent feed, ask someone to watch a muted pass and tap when they think the beat falls. If their taps follow the motion, the picture already carries the rhythm. If they cannot tell where to tap, simplify the frame or lower the tempo. Once the reaction reads clearly, use the measured value in the editor and add the audio you have permission to share."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-7",
+      "title": "Keep a tiny timing record for the next edit",
+      "body": "Save the settings alongside your original file. Record the name of the passage, the measured pace, the first strong beat in seconds and the position where playback should start. Add a fifth entry for how many complete nods you liked. For example, a note reading “clap take two, 120, 0.25, 1.25, six” describes a three-second movement that starts two beats after the first clap. You can recreate it without guessing which slider you changed.",
+      "items": [
+        {
+          "body": "Reopen Headbop Maker with music from the same passage and check your note against a second image. A close portrait may need less intensity than a full-body illustration even when they use identical timing. Leave the numbers in your note alone while you change the head region. If the same beat still feels right on both pictures, you have a reusable rhythm. If the expression disappears on the smaller face, crop a copy of that photo more tightly before touching the sound."
+        },
+        {
+          "body": "One final check is to listen to the cut with your eyes closed. Can you hear a complete thought, a short drum pattern or the end of a laugh? If the cut interrupts the sound you wanted to keep, choose a different group of beats. Return to the visual preview only after the sound makes sense by itself. That simple order of operations makes it much easier to tell which half of the edit needs work."
+        }
+      ]
+    },
+    {
+      "id": "with-music-practice-8",
+      "title": "Check the result of a manual edit",
+      "body": "After calculating a tempo, type a nearby whole number and play the reference beat again. Entering a number ends the current tapping sequence. A new tap starts a fresh measurement. Once you settle on a speed, open the editor while the result is visible. Use the preview to check a complete motion before making a file. For Headbop Maker with music that ends on a word, leave room for the final consonant and check the join in a separate local player."
+    },
+    {
+      "id": "practical-questions",
+      "title": "Questions before you finish",
+      "body": "",
+      "items": [
+        {
+          "title": "How accurate is tap tempo?",
+          "body": "The calculator averages the time between taps and rounds to a whole BPM. Accuracy depends on how steadily you tap. Repeat the measurement, compare several beats and listen for drift before using it."
+        },
+        {
+          "title": "Can I use the tempo without my own audio file?",
+          "body": "Yes. Use the editor button and keep the built-in beat. You can try Headbop Maker with music playing on another device, then turn that device down to check the nod against the editor's own beat. The other recording won't be part of the file."
+        },
+        {
+          "title": "What if my song has an unclear beat?",
+          "body": "Pick a short section with a recurring accent. Try Headbop Maker with music from that section first. If the pulse changes between verses, prepare separate short clips around each steady passage."
+        },
+        {
+          "title": "Does tapping upload my music?",
+          "body": "No. Tapping measures only the timing of your keystrokes. The audio file, if you use one, stays on your device the whole time."
         }
       ]
     }
@@ -70,15 +189,15 @@
   "faq": [
     {
       "question": "How accurate is tap tempo?",
-      "answer": "With a steady hand, within one or two BPM over four to eight taps. That is close enough for a headbop: the played check tells you if it is right, and another round of taps tightens it."
+      "answer": "The calculator averages the time between taps and rounds to a whole BPM. Accuracy depends on how steadily you tap. Repeat the measurement, compare several beats and listen for drift before using it."
     },
     {
       "question": "Can I use the tempo without my own audio file?",
-      "answer": "Yes. Send the measured tempo to the editor and use the built-in beat at that speed, with no song import at all."
+      "answer": "Yes. Use the editor button and keep the built-in beat. You can try Headbop Maker with music playing on another device, then turn that device down to check the nod against the editor's own beat. The other recording won't be part of the file."
     },
     {
       "question": "What if my song has an unclear beat?",
-      "answer": "Tap the strongest pulse you can hear, usually a snare or a bass hit. The calculator averages your taps, so consistent tapping matters more than picking the perfect drum."
+      "answer": "Pick a short section with a recurring accent. Try Headbop Maker with music from that section first. If the pulse changes between verses, prepare separate short clips around each steady passage."
     },
     {
       "question": "Does tapping upload my music?",

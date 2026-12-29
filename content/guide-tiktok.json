@@ -2,7 +2,7 @@
   "title": "Headbop for TikTok: Vertical 9:16 Export Guide",
   "description": "Get your headbop video ready for TikTok: export a vertical 9:16 MP4 with sound, then upload it as-is — the paid HD export is watermark-free. Steps for desktop and mobile.",
   "h1": "Headbop for TikTok: the vertical 9:16 export guide",
-  "heroText": "TikTok plays vertical video, so a headbop clip made from a wide photo can end up letterboxed with dead space on both sides. This guide shows how to export the nod at 9:16 with sound, straight from the browser, so the file you download is the file you upload. The photo and the audio stay on your device the whole way, so you can make the clip before you open TikTok.",
+  "heroText": "Make a headbop for TikTok by trying the drawing at three speeds. Choose a pace, open the matching four-head layout and replace the drawing with your photo. Check the tall crop and the loop before you put the file in a draft.",
   "ctas": [
     {
       "label": "Make a vertical clip",
@@ -18,74 +18,191 @@
   "sections": [
     {
       "id": "why-916",
-      "title": "Why 9:16 first",
-      "body": "TikTok fills the phone screen, and the screen is taller than it is wide.",
+      "title": "Decide what needs to stay in frame",
+      "body": "Pick the one detail that gives your headbop for TikTok its meaning. A sidelong glance, a dog waiting for a treat or a character nodding above a handwritten sign will each need a different crop. Start with the full vertical frame visible.",
       "items": [
         {
-          "title": "Full-screen plays longer",
-          "body": "A vertical video covers the whole frame, so nothing competes with the motion. A horizontal video shrinks into a band and the nod gets hard to see."
+          "title": "A portrait on a tall screen",
+          "body": "The editor fills a 9:16 canvas. A wide photo may lose much of its left and right edges. If you need the object your subject is pointing at, make a portrait copy with some extra space around both the object and the face. Leave the original untouched."
         },
         {
-          "title": "Sound matters as much as motion",
-          "body": "The headbop reads because heads move with the beat. Export with the audio included, or the clip loses the thing that makes it work."
+          "title": "A repeated face",
+          "body": "Choose Four heads to see four sizes of one selection against a pale background. The original surroundings disappear from that layout. Keep the single head if the joke depends on a sign, a gift or another person in the picture."
         }
       ]
     },
     {
       "id": "export-steps",
-      "title": "Exporting for TikTok, step by step",
-      "body": "Four steps from photo to upload-ready file. Drawing your own character? The [Headbop drawing animation guide](/headbop-drawing-animation/) covers pivot placement, tempo, built-in beat or local audio, and MP4 or WebM export for drawings.",
+      "title": "Go from the example to your own vertical clip",
+      "body": "Here is a first headbop for TikTok you can check in a few steps. Use the drawing to establish the rhythm and a picture you have permission to share for the final version.",
       "steps": [
         {
-          "title": "1. Frame the heads in the middle of the frame",
-          "body": "Keep each head region away from the very top and bottom of the photo. TikTok's interface covers the edges while the clip plays, and a head that nods under a caption looks broken."
+          "title": "Try the preview at 120 BPM",
+          "body": "Press Play preview. Look along the column of faces and count two movements a second. Use the link by the demonstration to open the four-head template at that speed. The drawing comes with it, so you can compare before choosing your photo."
         },
         {
-          "title": "2. Pick a beat that fits TikTok length",
-          "body": "Choose the built-in beat or local audio, and keep the clip to a few seconds. Short loops get replayed, and a replay is the same as a second view of your nod."
+          "title": "Replace the drawing",
+          "body": "Choose Change photo. Center the guide over the face, then pull the corners until the eyes, hair and jaw travel together. For a hand-drawn subject, follow the [drawing guide](/headbop-drawing-animation/) to protect fine outlines."
         },
         {
-          "title": "3. Export the 9:16 MP4",
-          "body": "Download the vertical MP4 with sound. The free basic export carries a small watermark; the one-time $1.99 HD export is 1080p with no watermark, so there is nothing to crop out later."
+          "title": "Watch one whole loop",
+          "body": "Set Length to three seconds under More options. Play the preview again. A headbop for TikTok at this pace has room for six nods. If the top face is hard to recognize, select Single head or try a closer crop."
         },
         {
-          "title": "4. Upload without re-editing",
-          "body": "The export is already the right shape and format. Add your caption in TikTok and post; re-encoding the file in another app only risks the sync you tuned."
+          "title": "Save and inspect",
+          "body": "Pick Format before you choose Export video. If your phone needs MP4, use a browser that can record it. Download the result and play it from local storage. Take the file you checked into a draft and place the caption there."
         }
       ]
     },
     {
       "id": "sound-choice",
-      "title": "Choosing the sound",
-      "body": "The sound you export is the sound TikTok will hear.",
+      "title": "Keep one clear beat",
+      "body": "The easiest way to lose the rhythm of a headbop for TikTok is to leave two slightly different beats playing at the same time. Decide which sound carries the timing before you edit.",
       "items": [
         {
-          "title": "Built-in beat",
-          "body": "The built-in beat is ready to post: it is already in the exported file, so your clip has its own original audio on TikTok."
+          "title": "Use the beat in the file",
+          "body": "Listen to the downloaded clip with other tabs paused. If the built-in beat gives the nod enough emphasis, keep the original audio in the draft. Leave any extra track muted while you check the join."
         },
         {
-          "title": "Your own song",
-          "body": "Local audio you add is exported into the file too. If you plan to add a licensed track from TikTok's own library when you post, keep the exported beat at low volume so the two sounds do not clash."
+          "title": "Use a permitted recording",
+          "body": "If you plan to choose a sound in the posting app, try the [tap tempo calculator](/headbop-maker-with-music/) on the passage you intend to use. In the draft, listen to that passage on its own and align the opening dip with a strong beat."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-1",
+      "title": "Read the vertical preview before opening the editor",
+      "body": "The example here is a quick way to rehearse a headbop for TikTok. Pick 90, 120 or 140 BPM and play the same subject at all three speeds. Look at the smallest head first. Can you follow its eyes without losing the beat? Then look at the largest one. Do you still see the full outline as it dips? Use the link beside the example to carry your chosen speed into the maker.",
+      "items": [
+        {
+          "body": "Once you have a pace in mind, compare two possible photos. Start with a portrait that has extra space above the hair and a clear line beneath the jaw. A picture that fits neatly inside a square profile icon can lose both sides when it fills a tall video frame. Check what remains of the picture before deciding the layout."
+        },
+        {
+          "body": "If your clip opens with a question, write the caption in a note first. A short word can sit in a small empty area. A two-line question may need much more space. Decide which part of the photo is expendable. In a picture of a cat looking over a table, the wood grain is a good place for text. The whiskers and the edge of the table tell the story."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-2",
+      "title": "Work out the loop length for each speed",
+      "body": "A slower headbop for TikTok at 90 BPM leaves about 0.67 seconds between consecutive dips. A three-second clip captures four and a half cycles. A loop that ends during the upward motion may jump as it begins again. Try four seconds, which contains six full cycles. On a sleepy expression, the extra pause between nods gives the viewer a chance to read both the face and a short opening line.",
+      "items": [
+        {
+          "body": "At 120 BPM the interval is exactly half a second. A three-second video contains six complete nods. Four seconds gives eight, which also lines up with two groups of four beats. For a clip that will use a steady drum pattern, compare where the strong accent falls when each version repeats. Matching the visual pose alone cannot guarantee a smooth audio loop."
+        },
+        {
+          "body": "At 140 BPM the interval is roughly 0.43 seconds. Three seconds now contains seven complete cycles. When you make a fast headbop for TikTok, try a simple silhouette. If a loose curl or an ear appears to flicker, lower the intensity before reducing the tempo. This keeps the same count of movements and can make the smaller copies in the group easier to follow."
+        },
+        {
+          "body": "For another tempo, multiply the length in seconds by the BPM and divide by sixty. The result is the number of motion cycles. A whole number is a useful starting point. A fractional result is also an option when a deliberate jump works with a cut into a second shot. Check the actual saved file because recording and playback can round the duration by a few frames."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-3",
+      "title": "Check a real phone composition",
+      "body": "Imagine making a birthday headbop for TikTok from a portrait of a friend holding a cake. In the single-head layout, the candles should stay still while the face nods. In the four-head version, the cake disappears if you frame just the face. Decide whether the point of the post is the person, the party or one particular expression. Keep the layout that preserves the detail somebody will recognize immediately.",
+      "items": [
+        {
+          "body": "Open the draft on a phone and leave its normal controls visible. Check the right edge where interaction buttons may sit, the lower part of the frame where text can wrap, and the top where a label may overlap a tall hairstyle. The amount of space changes with the device, caption and interface. The preview on the actual phone is a better guide than a fixed border drawn on a desktop."
+        },
+        {
+          "body": "Try your longest caption in the draft. Compare it with a one-line version. If the second line covers the lowest head, try shortening the opening sentence or moving the important part of the composition higher in a copy of the photo. Avoid shrinking the entire video to solve a small overlap. Extra borders trade away useful screen space on every frame."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-4",
+      "title": "Choose which sound will lead the edit",
+      "body": "A headbop for TikTok can underline a spoken answer. Listen to the recording once without looking at the picture. Mark the syllable that deserves a nod. For audio you have permission to use, import the file and set First beat to that position. The head movement supplies emphasis. The editor leaves the lips exactly as they appear in the photo.",
+      "items": [
+        {
+          "body": "To match a headbop for TikTok to a track you plan to choose in the posting app, measure a steady part first. Count eight beat intervals and note how long they take. Four seconds suggests 120 BPM. Use that value to plan the motion. In the draft, listen to the original video sound and the added sound separately before balancing their levels. Two sharp beats a tiny distance apart can sound like a recording defect."
+        },
+        {
+          "body": "If the first nod lands correctly and the last one drifts, compare the speed of the selected passage with the speed in the maker. If every nod arrives the same distance early, check the start position of the sound. Move one setting at a time. Restart the draft from the beginning after each adjustment so you hear the same opening cue."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-5",
+      "title": "Move the file from browser to draft",
+      "body": "Before moving a headbop for TikTok from desktop to phone, keep an untouched copy of the download. Give it a name that distinguishes the chosen cut from your tests. Add the tempo and length to the name. It is much easier to identify a three-second version when every thumbnail shows the same face.",
+      "items": [
+        {
+          "body": "Check width and height in the file information. For example, 720 by 1280 has the same 9:16 shape as 1080 by 1920. The second file can hold more detail, but neither number tells you whether the clip includes the right sound. Play it once from start to finish."
+        },
+        {
+          "body": "If you made the clip on a laptop, transfer the original download and compare it on the phone before posting. A messaging app may make its own compressed copy. If the transferred version looks softer or loses its sound, compare it with the desktop original. Keep the original until the phone can play a complete loop. Changing the filename extension does not convert one video format into another."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-6",
+      "title": "Fix the issue you can actually see",
+      "body": "If your headbop for TikTok looks smooth in the preview but stutters in the download, close other recording or playback tabs. Try a shorter recording while the editor stays in the foreground. Play the result in a second local player. If both copies show the same hitch at exactly the same point in the loop, count the motion cycles again before blaming the device.",
+      "items": [
+        {
+          "body": "When a face looks too small in the final draft, freeze the image and cover the smaller repeated heads with your hand. If the largest face suddenly reads better, try a single subject. If the entire image is soft, start with a closer crop from the original photo. Enlarging a screenshot that has already been resized cannot recover details that were lost before the upload."
+        },
+        {
+          "body": "When the picture moves but the post seems silent, check the local file at a comfortable volume. Then inspect the volume for the original audio inside the draft. A muted preview on one screen does not tell you whether the file contains sound. Keep the original recording close at hand if you need to match the opening beat again."
+        },
+        {
+          "body": "Before sharing a headbop for TikTok, watch the first second without sound, then play one complete loop with audio. Check that the expression makes sense immediately and that the last movement hands back to the first. If both work, save the draft and the source materials. You can reuse the photo with a different tempo later without relying on a copy downloaded from a social feed."
+        }
+      ]
+    },
+    {
+      "id": "guide-tiktok-practice-7",
+      "title": "Keep a repeatable draft",
+      "body": "To recreate the headbop for TikTok later, write the name of the source photo, the layout, the tempo and the start point of the sound in a short note. A useful entry might read “party portrait, four heads, 120 BPM, first beat at a quarter second.” Add a line describing where you placed the caption. If the draft changes on another device, you now have enough information to rebuild the motion and check the timing before making another file. [Open the editor](/) to try those settings or [measure the tempo of a different track](/headbop-maker-with-music/).",
+      "items": [
+        {
+          "body": "For a second version, change just one setting and keep the two files separate. Watch both from the start in the same player, then compare them silently at phone size. Favor the one in which the subject, the rhythm and the point of the caption all make sense within the first replay. Keep the cleaner source file if you plan to reuse the reaction in a different post."
+        }
+      ]
+    },
+    {
+      "id": "practical-questions",
+      "title": "Questions before you finish",
+      "body": "",
+      "items": [
+        {
+          "title": "Which settings should I try first?",
+          "body": "For a first headbop for TikTok, use a vertical 9:16 crop. Choose MP4 if your browser supports it and check that the receiving phone can play the file with audio. Confirm the draft accepts your download before discarding the source."
+        },
+        {
+          "title": "How long should a headbop clip be?",
+          "body": "Try three seconds at 120 BPM, or four seconds at 90 BPM. Both give you six nods. Choose the one that leaves enough time to read the caption on a small screen."
+        },
+        {
+          "title": "Will there be a watermark on my video?",
+          "body": "The basic offer includes a small Headbop Maker watermark. The listed one-time $1.99 HD option covers the current video without a watermark. Check the terms for the work before choosing an export."
+        },
+        {
+          "title": "Does my browser support the export?",
+          "body": "Recording support varies. If MP4 is unavailable, try another compatible browser or make a WebM for a player that supports it. When converting a headbop for TikTok, play the converted copy before using it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "What shape and format does TikTok want?",
-      "answer": "Vertical video, 9:16, in MP4. That is exactly what the export produces, with the audio inside the file, so you can upload the download directly."
+      "question": "Which settings should I try first?",
+      "answer": "For a first headbop for TikTok, use a vertical 9:16 crop. Choose MP4 if your browser supports it and check that the receiving phone can play the file with audio. Confirm the draft accepts your download before discarding the source."
     },
     {
       "question": "How long should a headbop clip be?",
-      "answer": "A few seconds is plenty. The clip is a loop: short enough to replay quickly, long enough to show at least a couple of full bars of the beat."
+      "answer": "Try three seconds at 120 BPM, or four seconds at 90 BPM. Both give you six nods. Choose the one that leaves enough time to read the caption on a small screen."
     },
     {
       "question": "Will there be a watermark on my video?",
-      "answer": "The free basic export needs no sign-up: one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. The one-time $1.99 HD export is 1080p, up to 30 seconds, no watermark, with your own song. Either way, what you see in the preview is what TikTok gets."
+      "answer": "The basic offer includes a small Headbop Maker watermark. The listed one-time $1.99 HD option covers the current video without a watermark. Check the terms for the work before choosing an export."
     },
     {
       "question": "Does my browser support the export?",
-      "answer": "Recent versions of the common browsers do. If your browser cannot encode video, the tool says so before you spend time framing heads, and names one that will work."
+      "answer": "Recording support varies. If MP4 is unavailable, try another compatible browser or make a WebM for a player that supports it. When converting a headbop for TikTok, play the converted copy before using it."
     }
   ],
   "schema": {
