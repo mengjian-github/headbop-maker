@@ -98,6 +98,7 @@ function Calculator({t}:{t:UiStrings}){
 </div>} result={<div className="ss-stack">
    {valid&&<div data-tool-output="bpm" role="status" className="hb-tap-result">{bpm} BPM</div>}
    {Number.isInteger(bpm)&&bpm>0&&<p className="hb-tap-alt" data-tool-output="tempo-equivalents">{t.halfTime} {Math.round(bpm/2)} BPM · {t.doubleTime} {Math.round(bpm*2)} BPM</p>}
+ <p className="hb-tap-alt hb-tap-presets">{t.tapTemplatesLead} <a href="/headbop-templates/">{t.tapTemplatesLink}</a>.</p>
  </div>}/></div>;
 }
 

@@ -763,6 +763,9 @@ body:has(.hb-home),html:has(.hb-home) { background:#F3F5F8 }
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
+/* The next step after a measurement: the tempo presets, linked from the result. */
+.hb-tap-presets a { color: var(--accent); font-weight: 600; }
+.hb-tap-presets a:hover { color: var(--accent-hover, #A81730); }
 
 /* Contact: the form beside what to write; the rest as a reading column. */
 .hb-contact .hb-doc-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }

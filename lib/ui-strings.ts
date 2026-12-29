@@ -167,6 +167,8 @@ const primary = {
   useBpmInEditor: "Use {bpm} BPM in editor",
   useTempoInEditor: "Use tempo in editor",
   tapCarryNote: "Choose a photo, then select Add a song instead. Only the tempo travels with you. Your files stay in this browser.",
+  tapTemplatesLead: "After you measure, pick a matching tempo preset from the",
+  tapTemplatesLink: "headbop templates",
   // toolStart: "Start",
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
