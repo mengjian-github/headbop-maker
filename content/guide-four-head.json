@@ -2,7 +2,7 @@
   "title": "Headbop Tutorial: How to Make a Headbop Animation",
   "description": "A step-by-step headbop tutorial: frame a head, pick a beat, and turn any photo into a nodding animation. Covers the single-head flow, the four-head layout, 90/120/140 BPM comparisons and 9:16 export, free in your browser.",
   "h1": "How to make a headbop animation: the headbop tutorial",
-  "heroText": "This headbop tutorial takes you from one photo to a finished nodding video in about three minutes. Try the live editor while you read — nothing uploads, nothing to install.",
+  "heroText": "Start with one face and a sound you can count. This headbop tutorial shows how to make a headbop animation from a photo, check the nod at three speeds and turn the same expression into a stack of four. Play the silent example here, then try the controls in the editor.",
   "ctas": [
     {
       "label": "Open the editor",
@@ -18,300 +18,266 @@
   "sections": [
     {
       "id": "quick-answer",
-      "title": "Quick answer: your first headbop in three minutes",
-      "body": "Here is the shortest honest version of how to make a headbop animation, for readers who want a result before a lesson. The whole flow runs in the editor at /, on any photo already on your device. Treat this page as a single head bop animation tutorial: every step below names the exact control to use, so you can mirror it in a second browser window as you read.",
-      "steps": [
+      "title": "Your first clip in six beats",
+      "body": "For the shortest route through this headbop tutorial, [open the editor](/) and choose Use sample drawing. Set Layout to Single head, leave the built-in beat on and press Play preview. At 120 BPM you'll get six beats in three seconds. Watch one part of the face move against something still. Can you tell which way the head dips with the sound turned down?",
+      "items": [
         {
-          "title": "Open the editor",
-          "body": "Go to [Headbop Maker](/) — no sign-up, no install, the page is the tool."
+          "title": "With a photo ready",
+          "body": "Choose a photo or use Change photo to replace the drawing. A front-facing portrait against a plain wall works well. Place the box over the whole head, with the bottom a little below the chin. Press Play preview again. If the wall appears to bend along with the face, pause and cut a little space off the sides of the box."
         },
         {
-          "title": "Drop in a photo",
-          "body": "Drag any JPG or PNG onto the upload well. The file stays on your device; nothing is uploaded to a server."
-        },
-        {
-          "title": "Frame the head",
-          "body": "Drag the box so it covers the head from hairline to chin. The box is the region the nod bends."
-        },
-        {
-          "title": "Pick a beat",
-          "body": "Leave the built-in beat on, or import your own audio. One choice sets the rhythm for the whole clip."
-        },
-        {
-          "title": "Preview, then export",
-          "body": "Press play to check the nod at the real tempo. When it reads right, download the 9:16 video — the basic 480p export is free, once a day, with a small watermark."
+          "title": "With only the example above",
+          "body": "Press Play preview on this page and switch between 90, 120 and 140. The same drawing bobs at different speeds. Pick the one that feels right and use the link below the example to carry that speed and the four-head layout into the editor. You'll choose your own picture there."
         }
       ],
       "links": [
-        { "label": "Open the editor now", "href": "/", "primary": true }
+        {
+          "label": "Open the editor now",
+          "href": "/",
+          "primary": true
+        }
       ]
     },
     {
       "id": "single-head-walkthrough",
-      "title": "Single-head beginner walkthrough",
-      "body": "Master the single head first; the four-head layout is the same flow with three more boxes. Every step below happens in the working editor at /, so keep it open in a second tab as you follow along.",
+      "title": "How to make a headbop animation with a photo",
+      "body": "Here's how to make a headbop animation from an ordinary portrait. For this part of the headbop tutorial, picture a friend in a striped scarf with a mug just below their chin. The joke is that the friend seems to agree with every suggestion. Keep the mug perfectly still so the nod is easy to see.",
       "steps": [
         {
-          "title": "1. Pick a photo",
-          "body": "Choose a photo where the face is visible, front-facing and reasonably sharp. Portraits, selfies and drawings all work. Very small faces in wide crowd shots animate less convincingly because the head region ends up only a few dozen pixels tall."
+          "title": "Choose the shot",
+          "body": "Ask before using someone else's picture. Pick a frame with both eyes visible and a gap between the cup and the chin. Look at the tall preview before touching the box. A wide photograph can lose a lot at the sides. If the ear has already disappeared, start with a copy that has the person closer to the middle."
         },
         {
-          "title": "2. Frame the head box",
-          "body": "Drag a box around the head and resize it so it spans hairline to chin, with a little room to move. This box is the only part of the picture that bends, so fit matters: too wide and the shoulders nod with the head, too tight and the motion clips. If the nod looks wrong, the box is the first thing to fix."
+          "title": "Move the box",
+          "body": "Place the center of the guide over the face. Drag a corner to include the forehead, ears and jaw. Run the lower edge across the top of the scarf. Leaving most of the stripes outside the selection gives you a convenient way to check the join."
         },
         {
-          "title": "3. Choose a beat",
-          "body": "The built-in beat is the fastest path — one tap and the rhythm is set. To move to your own music, import a local audio file and set the tempo (the next section covers when each makes sense)."
+          "title": "Watch one detail",
+          "body": "Select Single head. Try 120 BPM and an Intensity of 40%. Play the preview twice. On the first pass, follow the tip of the nose. On the next, watch the rim of the mug. The nose should dip clearly while the rim stays put. If the cup moves, raise the lower edge or use a picture with more space."
         },
         {
-          "title": "4. Set tempo and intensity",
-          "body": "Tempo decides how fast the nods come; intensity decides how far the head moves each nod. Start around the middle of both ranges, preview, and adjust. Photos read best at a gentler intensity than memes do."
-        },
-        {
-          "title": "5. Preview and export",
-          "body": "Play the preview at full speed and watch it twice — once for the rhythm, once for the edges of the box. When it looks alive, export the 9:16 video. The file saves straight from your browser with the audio included."
+          "title": "Decide on the expression",
+          "body": "At the same tempo, move Intensity up to 65% and compare. A big bounce can make a quiet yes look sarcastic. Keep the gentler version if you want a warm reply. Write down the setting you liked before changing anything else."
         }
       ],
       "links": [
-        { "label": "Follow along in the editor", "href": "/", "primary": true }
+        {
+          "label": "Follow along in the editor",
+          "href": "/",
+          "primary": true
+        }
       ]
     },
     {
       "id": "when-four-head",
-      "title": "Four-head layout: when to add it on top of the single-head flow",
-      "body": "The four-head preset is not a different tool — it is the single-head flow with the box count raised to four. Switch to it when the picture has more than one face worth moving.",
+      "title": "Should you keep the scene or repeat the face?",
+      "body": "Imagine sending that same picture in two conversations. In one, someone asks if you want coffee. The mug is half the story, so keep the whole scene. In the other, four people in a chat have all voted yes. Four copies of the same enthusiastic nod make the point even when the mug is gone.",
       "items": [
         {
-          "title": "Use four heads for groups",
-          "body": "Band photos, family portraits, a row of friends at a table: any picture where several heads are roughly the same size. Each head gets its own box and its own offset in the bar, so the group moves in rhythm rather than as one duplicated loop."
+          "title": "See the difference",
+          "body": "Pause the preview in the editor, switch Layout to Four heads · small to large and play it again. Look at the top copy first. If the face is too small to read, remove empty space around the head before increasing the movement. The four copies share a single selection. You can also [open the four-head preset](/?template=four&bpm=120) for a starting tempo of 120 BPM."
         },
         {
-          "title": "Stay single-head for one face",
-          "body": "A portrait, a meme face, a single character: one box animates more cleanly than four, and there is nothing to keep in step. Do not frame empty regions just to fill the preset — a box on a hat or a hand nods a body part that should stay still. For a face made purely to be funny, the [headbop meme maker](/headbop-meme-maker/) runs the same one-photo flow with meme captions and templates built in."
+          "title": "Keep an easy way back",
+          "body": "Try Single head again without changing the picture. If you need a different expression for each person, save the original photos separately. This headbop tutorial uses one face throughout. A four-person conversation with different replies calls for separate clips and a video editor."
         },
         {
-          "title": "Keep the boxes similar in size",
-          "body": "All four heads follow the same tempo and intensity, so a much larger box nods deeper and looks out of step. Match the box heights to the faces and the group stays tight."
-        },
-        {
-          "title": "How to switch",
-          "body": "Open [the editor with the four-head template preselected](/?template=four&bpm=120) or pick the preset inside the editor. Everything else — beat, tempo, intensity, export — works exactly as in the single-head walkthrough above."
+          "title": "Make a reaction with a single face",
+          "body": "When the joke depends on a raised eyebrow, keep the face large enough to read on a phone. In the [headbop meme maker](/headbop-meme-maker/), try a tighter crop and time the first nod to the reply. A single clear expression can tell the joke on its own."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Worked example: the same photo at 90, 120 and 140 BPM and two intensity levels",
-      "body": "This is the part of the headbop tutorial most pages skip: real numbers you can reproduce. To show what the settings actually do, we took one photo, framed the head once, and rendered it at three tempos and two intensity levels in the editor at /. The differences below are what you see on screen in each render — check them yourself: open [the four-head example at 120 BPM](/?template=four&bpm=120), press play, then switch the tempo buttons and watch the same photo move at each speed.",
-      "table": {
-        "caption": "One photo, three tempos: what the preview shows at each setting",
-        "columns": ["Setting", "Nods per second", "What you actually see", "Reads best for"],
-        "rows": [
-          {
-            "cells": ["90 BPM", "1.50", "A slow, heavy nod with a clear pause at the bottom of each dip; the head visibly settles before rising again", "Lo-fi beats, ballads, portraits where calm suits the photo"]
-          },
-          {
-            "cells": ["120 BPM", "2.00", "A steady, even bounce with no dead time between nods; the motion loops invisibly because each nod fills its beat exactly", "Most pop and EDM; the safest default if you are unsure"]
-          },
-          {
-            "cells": ["140 BPM", "2.33", "A quick, excited bob where the head barely settles between nods; edges of the box move fast enough that a loose fit starts to show", "DnB, fast meme edits, group photos where everyone bops"]
-          }
-        ]
-      },
+      "title": "A three-speed headbop tutorial you can play",
+      "body": "Learning how to make a headbop animation feel relaxed or frantic is easier with the same picture throughout. Use the example at the top to compare the pace. Then repeat the comparison in the editor with the scarf portrait. Set the length to three seconds, pick one intensity and keep the frame in place. For a comparison with all four copies moving together, [try the four-head layout at 120 BPM](/?template=four&bpm=120).",
       "items": [
         {
-          "title": "Intensity low vs high, checked on the same render",
-          "body": "At low intensity the head shifts a few pixels per nod — enough to read as motion in the preview, subtle enough that a work portrait still looks like itself. At high intensity the head travel is several times larger: the hairline leaves the box on each dip and the background behind the head visibly shears. On photos, low wins in every render we checked; on cartoon drawings and memes, high intensity is the joke."
+          "title": "90 BPM for a thoughtful answer",
+          "body": "Each dip comes about two thirds of a second after the previous one. You have time to see the expression between dips. Three seconds covers four and a half beats, so the restart may catch your eye. Try four seconds for six complete beats."
         },
         {
-          "title": "What changes and what does not",
-          "body": "Changing tempo changes only the speed of the nod — the framing, the box and the export settings are untouched, so you can A/B the tempos without redoing any work. Changing intensity likewise alters only the travel distance. That is the advantage of generated timing over hand-keyframing: one number per property, re-preview instantly."
+          "title": "120 BPM for a steady yes",
+          "body": "The interval falls to half a second. A three-second clip covers six beats. If you count the start out loud, leave the next downbeat for the restart. This makes a useful reference when you want to compare a quiet nod with a big one."
         },
         {
-          "title": "Limitations to know before you export",
-          "body": "The nod is a vertical bend of the boxed region, not a 3-D head turn — no setting rotates the face sideways. Very low-resolution sources (faces under roughly 80 pixels tall) get blocky at 1080p. And the motion is periodic by design: at exactly matched BPM the loop is seamless, but there is no variation bar-to-bar, which is what makes some clips feel mechanical."
-        },
-        {
-          "title": "Troubleshooting this example",
-          "body": "If your 140 BPM render looks jittery where ours looked clean, lower the intensity one step — fast tempo plus high travel exposes any loose box edges. If the 90 BPM render feels static rather than calm, raise intensity slightly instead of the tempo. Both knobs are next to the preview in the editor, so each check takes seconds."
+          "title": "140 BPM for the punch line",
+          "body": "The interval is just under half a second. Seven beats fit in the same three seconds. Try 40% and 65% here as well. Watch the scarf at the higher setting. If a stripe flickers on every dip, take the smaller movement before you reach for a different tempo."
         }
       ],
       "links": [
-        { "label": "Open the example at 120 BPM", "href": "/?template=four&bpm=120", "primary": true },
-        { "label": "Open the editor", "href": "/" }
+        {
+          "label": "Open the example at 120 BPM",
+          "href": "/?template=four&bpm=120",
+          "primary": true
+        },
+        {
+          "label": "Open the editor",
+          "href": "/"
+        }
       ]
     },
     {
       "id": "beat-and-music",
-      "title": "Beat and music: built-in beat or tapping tempo on your own song",
-      "body": "Two ways to drive the nod, and the right one depends on where the video will play.",
-      "table": {
-        "caption": "Choosing between the built-in beat and a local song",
-        "columns": ["", "Built-in beat", "Your own song (tap tempo)"],
-        "rows": [
-          {
-            "cells": ["Setup time", "None — it plays immediately", "Import the file, play it, tap along to measure BPM"]
-          },
-          {
-            "cells": ["Best when", "You want a clip in the next minute, or the meme carries its own joke", "The video must lip-sync or cut on a specific track — an edit for a friend, a song trend"]
-          },
-          {
-            "cells": ["Audio in the export", "Built-in beat included", "Your imported audio included"]
-          },
-          {
-            "cells": ["Watch out for", "Every headbop on the trend sounds alike", "Songs with a rubato intro: tap tempo on the steady section, not the intro"]
-          }
-        ]
-      },
+      "title": "How to make a headbop animation follow a recording",
+      "body": "Stick with the built-in beat until the head moves cleanly. The silent demo in this headbop tutorial shows pace. To judge a sound against the motion, use Play preview in the editor. For a first recording, try a short stretch of your own steady handclaps with a little silence at the beginning.",
       "items": [
         {
-          "title": "How tapping tempo works",
-          "body": "Import a local audio file in the editor, play it, and tap along with the beat — the page averages your taps into one BPM number and drives the nod at that speed. Tap at least eight beats for a stable average; a two-tap guess swings wildly."
+          "title": "Count the spaces",
+          "body": "Find the first clap and the ninth. If they land four seconds apart, eight intervals have passed. Divide eight by four to get two beats per second, then multiply by sixty. That gives you 120 BPM. The [music guide](/headbop-maker-with-music/) has a tap tool for a longer passage."
         },
         {
-          "title": "When in doubt, start with the built-in beat",
-          "body": "You can always re-render later with your own song — the framing and settings carry over. Starting with the built-in beat means your first export is never blocked on picking a track."
+          "title": "Match the recording",
+          "body": "Use Add a song instead and choose a file you have permission to use. In More options, put 120 in Original tempo and Tempo for this example. Keeping those values together plays the recording at its original speed. If the first clap arrives a quarter of a second into the file, try 0.25 for First beat with Clip start at zero."
+        },
+        {
+          "title": "Listen at both ends",
+          "body": "A fixed delay from the first clap to the last points to the starting position. A gap that grows with every clap usually calls for another tempo count. A live performance might change speed. Choose a shorter stretch with a steady pulse and check again."
         }
       ],
       "links": [
-        { "label": "Try both in the editor", "href": "/" }
+        {
+          "label": "Try both in the editor",
+          "href": "/"
+        }
       ]
     },
     {
       "id": "vertical-export",
-      "title": "Vertical export and phone checks: 9:16, audio, resolution and free-tier limits",
-      "body": "Headbops live on phones, so the export is 9:16 vertical by default. What you get depends on the tier you export on.",
+      "title": "Save the vertical clip and check it on a phone",
+      "body": "Before spending an export on a draft, watch the whole preview. The frame is vertical, in a 9:16 shape. Hold the phone where you would normally read a message. If the smallest face looks like a moving dot, go back to Single head or tighten the crop. A bigger file cannot restore detail lost at the framing stage.",
       "items": [
         {
-          "title": "The free basic export",
-          "body": "One free export per day, without sign-up: 480p, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. The audio track is included in the file, and the MP4 or WebM plays anywhere a normal video plays."
+          "title": "Choose the file type",
+          "body": "Open More options and check Format. Browser recording support varies. If you need an MP4, check that option on the device you plan to use. A WebM file may play in your browser and still fail in another app. Renaming the extension won't convert it."
         },
         {
-          "title": "The one-time HD export",
-          "body": "A single $1.99 purchase for the current video: 1080p, up to 30 seconds, no watermark, your own music and all templates, re-downloadable. No subscription — one payment per video you want in HD."
+          "title": "Check the offer",
+          "body": "For the short built-in beat exercise in this headbop tutorial, the basic offer lists one free 480p clip a day, up to five seconds, with a small watermark. The separate $1.99 option is for one video. It lists 1080p, up to thirty seconds, no watermark and your own track. Check what's available for your work before proceeding."
         },
         {
-          "title": "Phone checks before you post",
-          "body": "Watch the exported file on the actual phone screen, not only in the editor: check that the head stays inside the frame at full brightness, that the audio track is audible at phone volume, and that the nod tempo matches the song if you posted it with sound. On mobile the editor runs in the browser and the drag handles work with a finger, so the whole flow — including export — happens on the device."
-        },
-        {
-          "title": "Resolution reality check",
-          "body": "480p is fine for a quick share; it will look soft blown up to full screen. If the clip is doing well or the face is small in the frame, the 1080p export earns its price — small head regions are where low resolution shows first."
+          "title": "Test the actual file",
+          "body": "After using Export video, save the result and open the saved copy in your phone's player. Check the first dip, the sound and the return to the start. Try it in a private draft of the destination app. Keep the original picture until you're happy with the result."
         }
       ],
       "links": [
-        { "label": "Export your clip", "href": "/", "primary": true }
+        {
+          "label": "Export your clip",
+          "href": "/",
+          "primary": true
+        }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Common failures and how to fix them",
-      "body": "Four failures account for almost every headbop that looks wrong. Each has a one-fix cause.",
-      "table": {
-        "caption": "What you see, why it happens, what to change",
-        "columns": ["Symptom", "Cause", "Fix"],
-        "rows": [
-          {
-            "cells": ["The body or neck moves, not just the head", "The box is framed too wide, so the bend region includes shoulders", "Shrink the box to hairline-to-chin; re-preview"]
-          },
-          {
-            "cells": ["The head nods far too much", "Intensity is set for memes, not for this photo", "Drop intensity one or two steps until the travel looks natural at full speed"]
-          },
-          {
-            "cells": ["Motion is off-beat with the song", "Tempo was guessed instead of tapped, or the taps landed on a rubato intro", "Re-tap at least eight beats on the song's steady section; compare the detected BPM with the track's listed tempo"]
-          },
-          {
-            "cells": ["The file will not open", "The format is not one the editor reads", "Use JPG or PNG; the tool tells you which format it needs so you can convert and carry on"]
-          }
-        ]
-      },
+      "title": "What went wrong with the first try?",
+      "body": "The hardest part of learning how to make a headbop animation is often spotting where the picture bends. Compare your photo with the sample at the start of this headbop tutorial. If only your photo looks strange, check the crop first. If neither moves, try Play preview again and read any message next to the controls.",
       "items": [
         {
-          "title": "The two-minute rule",
-          "body": "Every fix above is one control in the editor at / — none of them require starting over. If a clip looks wrong, change the one suspect setting, press play, and compare; the preview plays at the real tempo, so what you approve is what exports."
+          "title": "Two chins appear",
+          "body": "One outline stays still while another moves. Check the lower edge of the selection at a small intensity. Include the entire jaw and some of the neck. A high contrast line just behind the chin can still give the join away, so try a quieter background if you have another photo."
+        },
+        {
+          "title": "The hat seems stuck",
+          "body": "Look at the top of the box. Include the entire brim, even if that means leaving a little sky above it. A thin line across the hat is often more distracting than a small patch of moving sky."
+        },
+        {
+          "title": "The picture looks fine until you add sound",
+          "body": "Go back to the built-in beat. If the preview works there, check that your recording opens in a player and has sound near the start time you chose. Try an MP3, WAV or M4A copy that your browser can decode."
         }
       ],
       "links": [
-        { "label": "Fix it in the editor", "href": "/", "primary": true }
+        {
+          "label": "Fix it in the editor",
+          "href": "/",
+          "primary": true
+        }
       ]
     },
     {
       "id": "what-four-head",
-      "title": "What the four-head layout is",
-      "body": "One head nodding looks like a loop. Four heads nodding at different points in the same bar looks like a scene.",
+      "title": "Look closely at the four-head example",
+      "body": "You can see how to make a headbop animation read clearly at several sizes by following one ear through the example. The same cutout appears four times against a warm background. Its size increases from the top to the bottom. Each copy dips on the same beat.",
       "items": [
         {
-          "title": "One head region per copy",
-          "body": "The editor animates the box you draw around a head. In the four-head layout you place four of those boxes, so four heads move while the background stays still."
+          "title": "At the top",
+          "body": "Check the shape first. A bright outline, a pair of ears or a clear gap between the hair and the eyes helps the smallest copy hold up. Look away for a moment and glance back. Can you tell who it is?"
         },
         {
-          "title": "Offset nod points",
-          "body": "Each head starts its nod on a different beat of the bar. The offsets are what make the motion read as a group, not as one duplicated loop."
-        },
-        {
-          "title": "One tempo for all",
-          "body": "All four heads follow the same tempo and the same intensity, so the group stays tight even when the nods are offset."
+          "title": "At the bottom",
+          "body": "Check the edges. The large copy makes it easy to spot a border from the original photo or a chunk of sleeve. Try trimming that side of the selection. If the head loses a curl, decide which detail matters more for the expression."
         }
       ]
     },
     {
       "id": "steps",
-      "title": "The steps",
-      "body": "Six steps, all in the browser. Nothing is uploaded. Working from a hand-drawn character instead of a photo? The [Headbop drawing animation guide](/headbop-drawing-animation/) covers the head region, pivot and export for drawings.",
+      "title": "Repeat the exercise with a drawing",
+      "body": "Want to see how to make a headbop animation from scratch? For a second pass through the headbop tutorial, start with a blank page. Draw a round face on paper with one eyebrow higher than the other and a tiny bow tie below the chin. Photograph it straight on.",
       "steps": [
         {
-          "title": "1. Pick a photo with clear heads",
-          "body": "Use a local photo where each face is visible and roughly the same size. A group photo or a drawing with several characters works well. Sharp, front-facing heads animate most naturally."
+          "title": "Make a prediction",
+          "body": "Decide whether the bow tie should move. For a skeptical nod, keep it still. Leave a little white paper between the chin and the tie so you have a place to end the box."
         },
         {
-          "title": "2. Frame the first head region",
-          "body": "Drag a box around one head and resize it so it covers the hairline to the chin, with a little room to move. The box is what the nod bends, so a tight fit gives a cleaner result."
+          "title": "Compare two crops",
+          "body": "Play one version with the tie outside the selection and a second with it inside. Keep the speed and intensity fixed. Watch the eyebrow first, then the tie. Did the second version turn a raised eyebrow into a full-body bounce?"
         },
         {
-          "title": "3. Add the other three heads",
-          "body": "Frame the remaining heads the same way until the four-head layout is set. Keep the boxes about the same size; a much larger box nods deeper and looks out of step."
-        },
-        {
-          "title": "4. Choose the beat",
-          "body": "Use the built-in beat, or import local audio and animate to your own song. The beat drives every head, so one choice sets the whole clip."
-        },
-        {
-          "title": "5. Set tempo and intensity",
-          "body": "Tempo decides how fast the nods come. Intensity decides how far each head moves. Start around the middle for both, preview, and adjust until the group reads in rhythm."
-        },
-        {
-          "title": "6. Export the video",
-          "body": "Download a 9:16 vertical MP4 or WebM with the audio included. The basic export is 480p with a small watermark; the one-time $1.99 HD export is 1080p with no watermark. Either file plays anywhere a normal video plays."
+          "title": "Keep the useful details",
+          "body": "Note the crop and pace that made the face easiest to read. The [drawing walkthrough](/headbop-drawing-animation/) takes this further with a repeatable way to set the position by number."
         }
       ]
     },
     {
       "id": "timing-tips",
-      "title": "Getting the nod to look right",
-      "body": "Two habits separate a clip that looks alive from one that looks like a glitch.",
+      "title": "Make a loop that holds up on repeat",
+      "body": "When someone asks how to make a headbop animation loop smoothly, start by checking the number of beats. Multiply seconds by BPM and divide by sixty. An even or odd whole number returns the movement to its starting phase. A fraction can leave the face halfway through a nod.",
       "items": [
         {
-          "title": "Check the preview at full speed",
-          "body": "The preview plays at the real tempo. Watch it twice before you export: once for the rhythm, once for the edges of each head region."
+          "title": "Check the seam",
+          "body": "Try three seconds at 120 BPM and four seconds at 90 BPM. Both give six beats. The shorter take feels brisker. Watch the join several times without sound, then listen. The movement can match even if a recording has a sharp cut or the player pauses between repeats."
         },
         {
-          "title": "Ease the intensity down for photos",
-          "body": "Real photos move most convincingly at a gentler intensity. Strong nods suit drawings and memes; portraits read better with a small, quick nod."
+          "title": "Check the joke",
+          "body": "Send yourself a private draft and glance at it once. If the expression only makes sense after several loops, choose a clearer picture or try a simpler movement. Someone opening your message will spend much less time looking at that face than you did during this headbop tutorial."
         }
       ]
     },
     {
       "id": "manual-alternative",
-      "title": "Why the four-head preset beats doing it by hand",
-      "body": "On video-editing apps people build this effect by duplicating layers and keyframing each nod by hand, which takes most beginners an evening. Here you frame four head regions and pick a tempo, and the timing is applied for you.",
+      "title": "Choosing a preset or editing by hand",
+      "body": "This headbop tutorial covers how to make a headbop animation with one repeating gesture. A preset is useful when you already like the timing and want to try another character. Pick a layout in the [template gallery](/headbop-templates/) and use Change photo to bring in a fresh picture. Check the new crop before you play it.",
       "items": [
         {
-          "title": "No keyframes",
-          "body": "You never touch a timeline. The beat, tempo and intensity decide the motion, so changing the song means changing one number, not redoing four layers."
+          "title": "For a conversation",
+          "body": "If one friend should answer another a beat later, make the replies separately. Match the tempos and make a note of where each answer starts. Put the finished clips together in an editor with a timeline so you can move the second answer without changing the first."
         },
         {
-          "title": "Same export every time",
-          "body": "Because the timing is generated, the four heads stay in sync no matter how often you re-export with new settings."
+          "title": "For a simple reply",
+          "body": "Keep the version you can understand with the sound off. The best reason to go back to this headbop tutorial is a specific problem you can point to, like a drifting clap or a wobbling collar. Once the face says what you meant, you're done."
+        }
+      ]
+    },
+    {
+      "id": "practical-questions",
+      "title": "Questions before you finish",
+      "body": "",
+      "items": [
+        {
+          "title": "Can I use a photo of several different people?",
+          "body": "Choose one head from the picture. The four-head layout repeats that same selection. To give each person a different part, make separate clips and combine them in a video editor."
+        },
+        {
+          "title": "Does it work on a phone?",
+          "body": "Yes. To learn how to make a headbop animation on a small screen, turn the phone upright and open the sample in the first step of this headbop tutorial. Drag the box with your finger or use the position controls in More options. Confirm the recording format in your browser before you plan a longer cut."
+        },
+        {
+          "title": "Is the download free?",
+          "body": "The free offer is limited to one short, watermarked export per day with the built-in beat. Read the terms for the exact video you want to save before choosing an upgrade."
+        },
+        {
+          "title": "Which file types can I import?",
+          "body": "Try a JPG, PNG or WebP picture under 30 MB. For a recording, pick a compatible MP3, WAV or M4A under 100 MB. Start with the picture alone if you need to find out which file failed."
         }
       ]
     }
@@ -319,19 +285,19 @@
   "faq": [
     {
       "question": "Can I use a photo of several different people?",
-      "answer": "Yes. Frame a head region for each person you want to move. The four-head preset gives you four boxes; the heads do not need to be the same person or the same size, though similar sizes read best."
+      "answer": "Choose one head from the picture. The four-head layout repeats that same selection. To give each person a different part, make separate clips and combine them in a video editor."
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes. The editor runs in the browser on desktop and mobile, and the drag handles work with a finger. Export happens on the device, so a recent phone browser is enough."
+      "answer": "Yes. To learn how to make a headbop animation on a small screen, turn the phone upright and open the sample in the first step of this headbop tutorial. Drag the box with your finger or use the position controls in More options. Confirm the recording format in your browser before you plan a longer cut."
     },
     {
       "question": "Is the download free?",
-      "answer": "The basic export is free and needs no sign-up: one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark and the built-in beat. The HD export — 1080p, up to 30 seconds, no watermark, your own song — is a one-time $1.99 for that video. Nothing is uploaded, so your file never leaves your device."
+      "answer": "The free offer is limited to one short, watermarked export per day with the built-in beat. Read the terms for the exact video you want to save before choosing an upgrade."
     },
     {
       "question": "Which file types can I import?",
-      "answer": "Common photo formats work, including JPG and PNG. If a file will not open, the tool tells you which format it needs so you can convert it and carry on."
+      "answer": "Try a JPG, PNG or WebP picture under 30 MB. For a recording, pick a compatible MP3, WAV or M4A under 100 MB. Start with the picture alone if you need to find out which file failed."
     }
   ],
   "schema": {

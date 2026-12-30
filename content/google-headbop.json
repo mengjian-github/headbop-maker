@@ -2,104 +2,223 @@
   "title": "Google Headbop: Make a Head-Bop Animation Without Google AI Mode",
   "description": "Google headbop requests explained: a copyable English prompt, what to do when you get a static image or code back, and a free browser editor that turns one photo into a 9:16 head-bop video. Not affiliated with Google.",
   "h1": "Google Headbop, without Google AI Mode",
-  "heroText": "People ask an AI for a \"Google headbop\" and get back a still picture or a block of code. This page explains what those requests are actually asking for, hands you a prompt you can copy as-is, tells you what to do with the result you received, and gives you a browser editor that makes the animation from your own photo.",
+  "heroText": "If your Google headbop search ended with a still image, you already have the first ingredient. [Open the independent editor](/) to make the face nod, or choose the next step below if you have a description, some code or a video that needs a better loop.",
   "ctas": [
-    { "label": "Open the editor", "href": "/", "primary": true },
-    { "label": "See the full tutorial", "href": "/how-to-make-a-headbop-animation/" }
+    {
+      "label": "Open the editor",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full tutorial",
+      "href": "/how-to-make-a-headbop-animation/"
+    }
   ],
   "sections": [
     {
       "id": "what-it-is",
-      "title": "What a Google headbop request is asking for",
-      "body": "A \"headbop\" is a character whose head nods on a beat while everything else stays still. The phrase circulates because a popular AI image tool redraws a character in a flat cartoon style, and people screen-record the result with a song over it. When someone writes \"google headbop\" or \"google ai headbop\", they are not asking for a Google product — they are asking for that look: one character, a clean flat style, and a head that moves on the rhythm.",
+      "title": "What did you get back?",
+      "body": "A Google headbop request can mean several different things. You might want a character to draw, a face moving on a beat, or a short file to send in a chat. Look at what you can actually open on your device. That is the easiest way to find your next step.",
       "items": [
-        { "title": "One character, head only", "body": "The motion belongs to the head. Shoulders, background and props hold still, so the nod reads as the whole joke." },
-        { "title": "A flat, clean style", "body": "Thick outlines, few gradients, one or two colours. That style is what makes the nod legible at phone size." },
-        { "title": "Motion on a beat", "body": "The head drops and lifts in time with the music. A nod at the wrong speed reads as a glitch instead of a dance." },
-        { "title": "A short vertical clip", "body": "The result is meant to be posted, so it is shot tall — 9:16 — and kept to a few seconds." }
+        {
+          "title": "A paragraph describing a character",
+          "body": "Use it as a drawing brief. You need a visible face and a little space around the edges. A simple sketch on paper is enough to try the movement. The short prompt below gives you a concrete starting point."
+        },
+        {
+          "title": "A picture that stays still",
+          "body": "Save a local copy you are allowed to use. Open it in a picture viewer and check the full outline. A JPG, PNG or WebP can supply the face for a Google headbop clip. The editor adds the nod after you choose your frame."
+        },
+        {
+          "title": "A block of text with brackets",
+          "body": "An answer describing a web animation may contain timing and position values. You can use the timing as a clue without running any code. Find the duration of one complete movement and use the conversion below."
+        },
+        {
+          "title": "A playable clip",
+          "body": "First check the file you already have. Turn on sound, watch the full loop and open it once outside the page that created it. If it already plays the way you want, keep that original. The photo editor starts from a still image."
+        }
       ]
     },
     {
       "id": "prompt",
-      "title": "A copyable English prompt",
-      "body": "If you are generating the character itself, this prompt describes exactly the headbop brief above. Copy it as it stands and swap only the subject in the last line.",
+      "title": "A drawing prompt you can copy",
+      "body": "For a Google headbop idea that needs a character, try designing a face that reads clearly at the size of a message. Here is an original brief you can give to an illustrator, use for your own sketch or adapt in a tool you already use.",
       "items": [
-        { "title": "The prompt", "body": "Flat vector-style cartoon character portrait, thick clean outlines, simple two-tone shading, plain solid background, head centred and fully visible with clear space around it, cheerful expression, eyes open, facing the camera. Character design sheet, front view, no text, no watermark, no logo, no extra limbs. Subject: a grey tabby cat wearing headphones." },
-        { "title": "Why it works", "body": "The centred head and the clear space around it give the editor a head it can frame without clipping. Naming the background as plain stops the style from bleeding into the motion. Removing text, watermarks and logos keeps the frame clean when it is cropped to 9:16." },
-        { "title": "What to change", "body": "Change only the subject on the last line — a person, a pet, an original drawing you already own. Keep every other sentence; those are what make the result usable rather than merely attractive." }
+        {
+          "title": "The short version",
+          "body": "Draw a cheerful little pear with round glasses, raised eyebrows and a tiny leaf leaning left. Place it upright in a blue flowerpot. Show the whole pear with a clear gap above the leaf. Use a deep green outline, plain cream paper behind it and a short stem between the pear and the pot. Keep the two eyes visible and leave the paper free of lettering."
+        },
+        {
+          "title": "Why those details help",
+          "body": "The glasses make the motion easy to follow, the leaf shows whether the top of the selection is wide enough, and the pot gives you a part of the image that should stay still. Together they make a useful first test for a Google headbop animation."
+        },
+        {
+          "title": "Make it your own",
+          "body": "Try a square camera with a shy smile on a tripod or a sleepy mushroom peeking over a cup. Keep one clear break between the face and the object under it. When the picture is ready, bring it into the [drawing walkthrough](/headbop-drawing-animation/) for a closer look at the moving edge."
+        }
       ]
     },
     {
       "id": "static-image",
-      "title": "When you receive a static image",
-      "body": "An image model returns a picture, never a moving file. That is not a failure — the picture is the raw material. The animation is a separate step, and it needs a head it can track.",
+      "title": "Turn one static picture into a moving reply",
+      "body": "Suppose a Google headbop prompt gave you a nice portrait. You can recognize the character, but tapping the image only opens a larger picture. Keep the largest clean copy on your device and check these details before trying to animate it. When you have the picture, [choose it in the editor](/).",
       "items": [
-        { "title": "Check the head is whole", "body": "The head must be fully inside the frame, uncut at the top, with a little space on each side. A cropped chin or a hat running off the edge gives the editor nothing reliable to move." },
-        { "title": "Check nothing overlaps it", "body": "Hands, microphones and other characters in front of the face confuse the framing. Regenerate with the subject alone if the face is blocked." },
-        { "title": "Check the style survived", "body": "Flat outlines and a plain background nod better than a photorealistic, busy one, because the head reads as one clean shape." },
-        { "title": "Then animate it", "body": "Take the image into the editor below, frame the head, set the tempo and export. The whole loop runs in your browser; the file never leaves your device." }
+        {
+          "title": "Look at the top and sides",
+          "body": "Check the tips of ears, a hat, a ribbon or an antenna. A detail cut off in the original will stay cut off. A square picture can also lose its sides in a tall video. Add some plain space above and below your subject in a working copy if needed."
+        },
+        {
+          "title": "Find the point where the picture can bend",
+          "body": "A scarf, collar or the top rim of a flowerpot makes a useful dividing line. Leave it outside the guide. If the mouth touches that line, a lower intensity can help the two stay separate through the movement."
+        },
+        {
+          "title": "Remove distractions from your copy",
+          "body": "A speech bubble or bright line behind a face may move with the selected area. For a Google headbop reaction that needs words, save the picture clean and add your message later in a chat or video app. That way the same movement can answer a different question next week."
+        },
+        {
+          "title": "Check the source file",
+          "body": "Use an image you own or have permission to share. If your Google headbop result is a link, open the image separately and make sure you actually saved a picture. A shortcut to a webpage cannot supply pixels to the photo picker."
+        }
       ]
     },
     {
       "id": "code",
-      "title": "When you receive code instead of a video",
-      "body": "A chat model may answer a motion request with SVG, CSS, HTML or a canvas snippet. That code draws a head that moves — but it is not a video, and it will not post to a feed. Read it as a description of the motion, not as the deliverable.",
+      "title": "Translate a timing suggestion into a tempo",
+      "body": "Sometimes the answer to a Google headbop request describes a moving shape in HTML, SVG or CSS. If you want to send a video, the useful part of the answer may be a number. You can set up the same pace with a picture and the editor controls.",
       "items": [
-        { "title": "It is not an export", "body": "SVG and CSS are for a web page. This editor exports video — see the formats section below — so a snippet you cannot upload is a sketch, not the finished clip." },
-        { "title": "What the snippet is good for", "body": "It is a precise way to describe timing: how far the head travels, how long each nod lasts, how it eases back. Take those numbers and set them as the tempo and intensity in the editor." },
-        { "title": "What to do with it", "body": "Do not try to render it to a video yourself. Open the editor, load your own photo or drawing, and dial the same motion in with the controls — that gives you a real file with sound." },
-        { "title": "If it will not open at all", "body": "A snippet with no subject image only moves an empty shape. The animation needs a picture underneath it. Supply your own image first, then apply the motion." }
+        {
+          "title": "Find one complete cycle",
+          "body": "Look for the time it takes to return to the starting pose. A move down in a quarter second and back in another quarter second takes half a second altogether. Count the return trip. Timing only the first half would give twice the speed you intended."
+        },
+        {
+          "title": "Convert seconds into beats",
+          "body": "Divide sixty by the number of seconds in the full cycle. Half a second gives 120 BPM. Three quarters of a second gives 80 BPM. If the Google headbop example says 600 milliseconds, divide by 1,000 first. That gives 0.6 seconds and a setting of 100 BPM."
+        },
+        {
+          "title": "Separate speed from distance",
+          "body": "A note about how many pixels the shape moves depends on the dimensions of that particular picture. Start with a small Intensity in the editor and watch a distinctive line on your own character. Increase the motion gradually until the movement is clear at phone size."
+        },
+        {
+          "title": "Choose the output you need",
+          "body": "Set aside the code and use your own local picture if your goal is a clip. Headbop Maker does not accept a script as an image or turn a code snippet into an editable drawing. The Google headbop timing can still guide your choice of settings."
+        }
       ]
     },
     {
       "id": "editor",
-      "title": "Make it in the browser instead",
-      "body": "Headbop Maker does the whole thing locally: you give it one photo, pet picture or drawing, frame the head, pick a tempo, and export a vertical clip with sound. No account, no upload: the free basic export is 480p with a small watermark, and the one-time $1.99 HD export is watermark-free 1080p.",
+      "title": "Make the pear nod at 100 BPM",
+      "body": "Here is a Google headbop example you can rehearse with any front-facing sketch. Use the [browser editor](/) and choose a local photo, or select Use sample drawing while you prepare your own. A three-second preview at 100 BPM gives you five full cycles.",
       "items": [
-        { "title": "1. Open the editor", "body": "Use the button above. It runs in this tab — nothing to install, and your image is processed on your own device." },
-        { "title": "2. Drop in your picture", "body": "One photo, a pet picture, or the character you generated from the prompt above. A sample drawing is there if you want to see the motion first." },
-        { "title": "3. Frame the head", "body": "Drag the amber box over the head and set the pivot. The four corner handles size it; the head must sit inside the box." },
-        { "title": "4. Set the beat and export", "body": "Pick a tempo and intensity, preview the nod, then export the vertical file. The result is what you download." }
+        {
+          "title": "Place the box",
+          "body": "Choose Single head. For the pear, include both glasses, both eyebrows and the leaf. Keep the flowerpot outside the bottom of the selection. When you drag a corner, the box changes size and the point near its lower edge moves with it."
+        },
+        {
+          "title": "Test the movement",
+          "body": "Set Tempo to 100 and Intensity to 40%. Choose Play preview. Follow the leaf to the bottom of a dip. If the tip stays behind, make the box a little taller. If the pot rocks, lift the lower edge and play again."
+        },
+        {
+          "title": "Try an exaggerated reply",
+          "body": "For a playful Google headbop version, switch Layout to Four heads. The same face now appears four times from small to large. The pot may disappear because the frame only contains the pear. Choose Single head again if the joke needs the pot."
+        },
+        {
+          "title": "Compare on a phone",
+          "body": "Hold the preview at arm's length. You should be able to see the eyebrows move without squinting. If the eyes are too small, make a closer crop of your picture. Try the [template gallery](/headbop-templates/) with the same tempo for a second example."
+        }
+      ]
+    },
+    {
+      "id": "two-answers",
+      "title": "Two ways to answer with the same picture",
+      "body": "Try asking for a Google headbop that says yes to an invitation. A single word leaves a lot open. A sleepy agreement to tea and an invitation to go dancing need different gestures. Keep the pear picture and compare these two versions before changing the drawing.",
+      "items": [
+        {
+          "title": "A quiet yes to tea",
+          "body": "Try a short direction in your Google headbop prompt. Give the pear a closed smile, keep the leaf still in the drawing and show a pair of round eyes looking straight ahead. In the editor, choose a single face at 80 BPM and try 30% intensity. Four gentle movements fit into three seconds. Watch whether the glasses stay easy to read."
+        },
+        {
+          "title": "An enthusiastic yes to dancing",
+          "body": "Use the same image at 140 BPM and 60% intensity. Seven beats fit in that same time. If the leaf flashes across the edge of the video, try less movement. If the glasses hold together, preview four copies for a bigger reaction. Watch this Google headbop version without sound first. Does the expression still feel eager?"
+        },
+        {
+          "title": "Find the change that mattered",
+          "body": "If one take feels better, keep its speed and switch only the intensity. You may find that a fast, tiny nod says more than a big jump. Save a note with the combination you liked. The next time you write a Google headbop request, describe the face you need and leave the pace for the editor."
+        }
       ]
     },
     {
       "id": "formats",
-      "title": "What this editor actually exports",
-      "body": "Stating this precisely matters more than sounding capable. Here is the real list, and the equally real list of what is not offered.",
+      "title": "Choose a video you can play where it matters",
+      "body": "People looking for a Google headbop download may have a chat attachment, a vertical post or a video project in mind. Choose the destination before recording. This editor makes tall video with sound. You will need a different tool if your destination requires a GIF or an editable vector file.",
       "items": [
-        { "title": "MP4 or WebM, vertical 9:16, with sound", "body": "Those are the export formats. The clip carries the beat audio you chose, and it fits short-form feeds at their native tall size." },
-        { "title": "Free tier", "body": "Local, anonymous preview with no account. Basic export is 480p, five seconds, with a small brand watermark, once a day." },
-        { "title": "Paid one-time HD export", "body": "1080p, up to 30 seconds, no watermark, your own music, every template, re-downloadable. One payment, no subscription." },
-        { "title": "Not offered: vector or SVG export", "body": "This editor does not produce SVG or any other vector file, and it does not produce an animated GIF. It makes video." },
-        { "title": "Not affiliated with Google", "body": "This is an independent site. It is not made by, endorsed by, or connected to Google, and it does not use Google AI Mode." }
+        {
+          "title": "For a private reply",
+          "body": "Look at Format under More options. Choose MP4 or WebM where your browser supports it. Save the result and open it in a separate player. Send a test to yourself if you are unsure whether the receiving app shows an inline video or a file attachment."
+        },
+        {
+          "title": "For a tall social post",
+          "body": "Try the [vertical preview guide](/headbop-for-tiktok/) with the caption you intend to add. Make sure it leaves the face visible through the bottom of the dip. Keep your original download as well as the draft in the posting app."
+        },
+        {
+          "title": "For a short first version",
+          "body": "Previewing is free. The basic offer lists one 480p watermarked export each day, up to five seconds. A Google headbop clip at 120 BPM can fit eight nods in four seconds. Check the actual file information once you save the video."
+        },
+        {
+          "title": "For a longer clean cut",
+          "body": "The separate one-time $1.99 offer covers HD for the current work, listed at 1080p for up to 30 seconds without a watermark. Check the video and the offer before paying. Keep any order reference if you need help with a missing download."
+        }
       ]
     },
     {
       "id": "honesty",
-      "title": "How this page stays honest",
-      "body": "Everything above describes what this editor does today: the export formats, the free and paid tiers, and the local-only handling of your image. No vector export is claimed because none exists, and no Google relationship is claimed because there is none. This page is reviewed when the editor changes; the last-updated date below tells you how current it is."
+      "title": "Keep the part you can use again",
+      "body": "Save your original drawing, settings and finished clip together. A note such as “pear, one head, 100 BPM, 40%, three seconds” will let you remake the Google headbop idea with another expression. You can change the smile and keep the movement. The downloadable video alone cannot restore your guide.",
+      "items": [
+        {
+          "title": "Repeat the test",
+          "body": "Try another picture with the same settings and watch for the same two features. Does the leaf move cleanly? Does the pot stay still? Those checks make a more reliable comparison than trying to remember how energetic the last version felt."
+        }
+      ]
+    },
+    {
+      "id": "fix-the-result",
+      "title": "Why the result can look different from your sketch",
+      "body": "A Google headbop that feels odd usually has one visible clue. Pause at the point where you first notice it and look at the nearest line that should stay still. That will help you decide what to change.",
+      "items": [
+        {
+          "title": "The corner of the picture nods",
+          "body": "Look at the empty space beside the face. A strip of the original background has probably slipped inside the guide. Narrow the box or choose a picture against a plain surface. A little less intensity helps when a line sits very close to the cheek."
+        },
+        {
+          "title": "The start and end disagree",
+          "body": "At 90 BPM a three-second clip stops after four and a half cycles. Try four seconds for six cycles. Listen to the sound at the join too. A Google headbop can loop smoothly in the picture and still cut a word in half. Move the audio start to a better point if necessary."
+        },
+        {
+          "title": "The beat feels late",
+          "body": "Check the first and last nod separately. A consistent delay suggests a starting position problem. A growing gap suggests a speed mismatch. Use the [tap tempo calculator](/headbop-maker-with-music/) on a steady passage and choose a recording you have permission to use."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Is this made by Google?",
-      "answer": "No. Headbop Maker is an independent site with no affiliation to Google, and it does not use Google AI Mode. \"Google headbop\" is the phrase people search with, not a product name."
+      "answer": "No. Headbop Maker is an independent browser editor. Here, Google headbop describes a search or a prompt. You can start with a local picture without using a Google service."
     },
     {
       "question": "Can I export a vector or SVG file?",
-      "answer": "No. The editor exports video only — MP4 or WebM, vertical 9:16, with sound. There is no SVG, vector or animated-GIF export."
+      "answer": "No. The available video formats are MP4 and WebM, depending on the browser. Keep the original artwork if you want to edit the shape or lines later."
     },
     {
       "question": "Do I need an account or a paid plan?",
-      "answer": "No. The editor runs locally and anonymously, and preview and the basic export are free. A one-time HD export purchase exists for 1080p files without the watermark; there is no subscription."
+      "answer": "You can preview a Google headbop idea without signing in. Check the basic and one-time HD offers for the work you plan to save."
     },
     {
       "question": "Does my photo leave my device?",
-      "answer": "No. The image is processed in your browser. Only an order record and a verified email exist on the server if you buy the HD export, and the file itself never uploads."
+      "answer": "Image processing happens in this editor on your device. A different service you used to obtain the original picture has its own handling of that file."
     },
     {
       "question": "How is this different from the tutorial?",
-      "answer": "The tutorial is a full walkthrough of making a headbop from one photo, including the four-head layout and beat alignment. This page starts from the search phrase and the result you were handed — a prompt, a static image, or a block of code — and points you at the editor."
+      "answer": "This guide helps you go from a Google headbop search result to something you can play. The full tutorial starts with a photo and covers framing, layout and timing in more detail."
     }
   ]
 }

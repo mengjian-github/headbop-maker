@@ -2,10 +2,10 @@
   "title": "Headbop Templates: 10 Animated Presets to Start From",
   "description": "Start a headbop video from a ready preset: single head or four heads, tempo and intensity already tuned, built-in beat included. Preview one and open it in the editor.",
   "h1": "Headbop templates: start from a tuned preset",
-  "heroText": "Every template below is a finished starting point: the head layout, the tempo, the intensity and the built-in beat are set, so you only add your own photo and adjust what you want. Preview one, then bring it into the editor with your local photo already in place.",
+  "heroText": "Choose from ten headbop templates. Play a drawing to compare the motion, open its preset, then replace the drawing with a local photo. Start with Owl for a slow nod or Fox for a quick reply.",
   "ctas": [
     {
-      "label": "Use a template now",
+      "label": "Open the editor",
       "href": "/",
       "primary": true
     },
@@ -18,271 +18,273 @@
   "sections": [
     {
       "id": "preset-table",
-      "title": "The 10 templates",
-      "body": "Each row is one preset. Tempo is in BPM, the speed of the nod; intensity is how far the head moves on each beat.",
-      "table": {
-        "caption": "Headbop templates: layout, tempo, intensity and beat",
-        "columns": [
-          "Template",
-          "Heads",
-          "Tempo",
-          "Intensity",
-          "Beat"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Gentle nod",
-              "1",
-              "84 BPM",
-              "Low",
-              "Built-in soft beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-gentle-nod",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Pop loop",
-              "1",
-              "120 BPM",
-              "Medium",
-              "Built-in pop beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-pop-loop",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Meme bang",
-              "1",
-              "140 BPM",
-              "High",
-              "Built-in hard beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-meme-bang",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Slow sway",
-              "1",
-              "70 BPM",
-              "Low",
-              "Built-in lofi beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-slow-sway",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Club bounce",
-              "1",
-              "128 BPM",
-              "High",
-              "Built-in club beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-club-bounce",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Band of four",
-              "4",
-              "100 BPM",
-              "Medium",
-              "Built-in pop beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-band-of-four",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Family groove",
-              "4",
-              "90 BPM",
-              "Medium",
-              "Built-in soft beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-family-groove",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Crowd jump",
-              "4",
-              "132 BPM",
-              "High",
-              "Built-in club beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-crowd-jump",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Pets in sync",
-              "4",
-              "110 BPM",
-              "Medium",
-              "Built-in pop beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-pets-in-sync",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Lofi crew",
-              "4",
-              "76 BPM",
-              "Low",
-              "Built-in lofi beat"
-            ],
-            "status": "working",
-            "recordKey": "tpl-lofi-crew",
-            "observedAt": "2026-12-17"
-          }
-        ],
-        "lastCheckedAt": "2026-12-17"
-      }
+      "title": "What changes between the ten choices?",
+      "body": "The gallery pairs five drawings with two layouts each. Within each pair, the tempo and intensity stay the same. This makes the headbop templates useful for a side-by-side decision. You can change how the picture is arranged without changing how fast it moves.",
+      "items": [
+        {
+          "title": "One face in its own scene",
+          "body": "Single head leaves the surroundings in place. Choose it if the reply makes sense because of something in the room. A solemn friend holding an enormous cake can be funny precisely because the cake stays perfectly still."
+        },
+        {
+          "title": "One face repeated",
+          "body": "Four heads shows the same area at four sizes against a pale background. The copies move to the same pulse. The smallest one is near the top and the largest is near the bottom. These headbop templates work well when an expression is recognizable without its surroundings."
+        },
+        {
+          "title": "A pace you can hear later",
+          "body": "The gallery previews the motion on a canvas. Open the template in the editor to listen to the built-in beat. It is a useful way to decide whether a pace that looks right silently also sounds right for the reply."
+        }
+      ]
     },
     {
       "id": "use-a-preset",
-      "title": "How to use a template",
-      "body": "Three moves from template to your own clip.",
+      "title": "Replace the sample with your own picture",
+      "body": "Try this with Robot first. At 100 BPM, a three-second preview contains five nods. That is long enough to inspect the smallest and largest motion without keeping a running count. You can use the same method on all ten headbop templates.",
       "steps": [
         {
-          "title": "1. Preview",
-          "body": "Each template previews with a sample image, so you can hear the beat and see the nod before committing. Watch for tempo and intensity first; that pairing is the template's character."
+          "title": "Watch one character at a time",
+          "body": "Choose Play preview on Robot with one head. Notice the body staying still. Play the four-head version and look at the smallest copy. If you would lose the important detail of your own photo at that size, start with the first version."
         },
         {
-          "title": "2. Bring it into the editor",
-          "body": "Open it in the editor and swap in your local photo. The tempo, intensity and beat carry over, and the head regions are ready to re-frame on your picture."
+          "title": "Open the matching preset",
+          "body": "Choose Use template on that card. The editor loads its drawing and settings. Select Change photo to use a local image. You should still see the layout you chose, Tempo at 100 and Intensity at 50%. A photo changes how the frame needs to fit."
         },
         {
-          "title": "3. Adjust from there",
-          "body": "Change only what you need. Because the timing is already tuned, most clips need nothing more than new head regions and a preview check."
+          "title": "Fit the guide to your subject",
+          "body": "Place the box around the face, including the whole jaw. Leave the shoulders out of it. Choose Play preview again and follow the outline. The headbop templates set the rhythm for you, while your new frame decides which parts of the photograph follow it."
         }
       ]
     },
     {
       "id": "which-one",
-      "title": "Which template for which photo",
-      "body": "Match the preset to what is in the frame.",
+      "title": "Pick a rhythm for the reply",
+      "body": "One way to narrow down ten headbop templates is to say the reply out loud. A hesitant “maybe” and a rapid “yes, yes, yes” need different amounts of time. Match that first, then decide whether the character should be alone or repeated.",
       "items": [
         {
-          "title": "One clear face",
-          "body": "Start with Gentle nod or Pop loop. A single head region on a portrait reads best at a moderate tempo and a small nod."
+          "title": "For a thoughtful answer",
+          "body": "Choose Owl at 80 BPM and 35% intensity. A dip arrives every three quarters of a second. Watch a pair of eyes or an eyebrow during the pause. A tiny change in expression can carry a clip at this speed."
         },
         {
-          "title": "A group photo",
-          "body": "Band of four and its siblings place four head regions and offset the nod points, so the group moves like one scene."
+          "title": "For an everyday reaction",
+          "body": "Try Panda at 90 BPM or Robot at 100. The two headbop templates differ by ten beats a minute and five points of intensity. Put the same photograph into each. Look at the mouth while you listen for the beat that feels closest to a natural yes."
         },
         {
-          "title": "A drawing or meme face",
-          "body": "Meme bang and Club bounce push intensity high. Drawn characters take strong motion without looking wrong, which photos do not."
-        },
-        {
-          "title": "A pet photo",
-          "body": "Pets in sync tunes for animal heads, which sit differently in the frame than human ones."
+          "title": "For an emphatic answer",
+          "body": "Headphone cat runs at 120 BPM and 65%. Two nods a second leave room for a clear pattern. Fox runs at 140 and 70%. Check a tall hat, raised ears or a loose lock of hair at the bottom of the strongest dip before keeping the faster setting."
         }
       ]
     },
     {
       "id": "preset-chooser",
-      "title": "How to choose among the 10 presets: start with this comparison table",
-      "body": "All 10 headbop presets on the site are in the table below: tempo sets how fast the nod goes, intensity sets how far it travels, and heads sets how many head regions fit in one image. Pick against the \"Best for\" column first, then hit \"Open\" to carry that parameter set straight into the editor.",
+      "title": "Open a preset by its settings",
+      "body": "Here are the headbop templates in gallery order. Each row gives you two working starting points for the same timing. The drawing names identify the examples. You can put a dog into Robot, a person into Owl or your own sketch into Headphone cat.",
+      "items": [
+        {
+          "title": "Compare without losing your setup",
+          "body": "Write down the current frame, layout, tempo and intensity before you follow another preset link. A preset opens the editor with its example. If you want two headbop templates ready to compare, open the links in separate tabs and play one at a time."
+        }
+      ],
       "table": {
-        "caption": "All 10 headbop animation templates: tempo, intensity, heads and the shots they fit best",
-        "columns": ["Preset", "Heads", "Tempo", "Intensity", "Best for", "Open"],
-        "rows": [
-          { "cells": ["Headphone cat", "1", "120 BPM", "65%", "A solo reaction to fast pop music", "[Open](/?template=cat-1)"] },
-          { "cells": ["Headphone cat", "4", "120 BPM", "65%", "Group quick-cuts and four-part choir shots", "[Open](/?template=cat-4)"] },
-          { "cells": ["Robot", "1", "100 BPM", "50%", "Electronic music and a mechanical mid-speed nod", "[Open](/?template=robot-1)"] },
-          { "cells": ["Robot", "4", "100 BPM", "50%", "A tidy mid-speed group shot in unison", "[Open](/?template=robot-4)"] },
-          { "cells": ["Owl", "1", "80 BPM", "35%", "Lofi slow sway and a small closed-eyes bob", "[Open](/?template=owl-1)"] },
-          { "cells": ["Owl", "4", "80 BPM", "35%", "A quiet four-person frame or a pet group photo", "[Open](/?template=owl-4)"] },
-          { "cells": ["Fox", "1", "140 BPM", "70%", "Meme drops and heavy-drumbeat head whips", "[Open](/?template=fox-1)"] },
-          { "cells": ["Fox", "4", "140 BPM", "70%", "Concert and party frames with everyone jumping", "[Open](/?template=fox-4)"] },
-          { "cells": ["Panda", "1", "90 BPM", "45%", "A general starting point for ordinary photos of people", "[Open](/?template=panda-1)"] },
-          { "cells": ["Panda", "4", "90 BPM", "45%", "A general starting point for family and friend group photos", "[Open](/?template=panda-4)"] }
+        "caption": "Five speeds, each with a single and a repeated layout",
+        "columns": [
+          "Preset and intensity",
+          "Layout"
         ],
-        "lastCheckedAt": "2026-12-22"
+        "rows": [
+          {
+            "cells": [
+              "Headphone cat · 120 BPM · 65%",
+              "[Single](/?template=cat-1) or [Four](/?template=cat-4)"
+            ]
+          },
+          {
+            "cells": [
+              "Robot · 100 BPM · 50%",
+              "[Single](/?template=robot-1) or [Four](/?template=robot-4)"
+            ]
+          },
+          {
+            "cells": [
+              "Owl · 80 BPM · 35%",
+              "[Single](/?template=owl-1) or [Four](/?template=owl-4)"
+            ]
+          },
+          {
+            "cells": [
+              "Fox · 140 BPM · 70%",
+              "[Single](/?template=fox-1) or [Four](/?template=fox-4)"
+            ]
+          },
+          {
+            "cells": [
+              "Panda · 90 BPM · 45%",
+              "[Single](/?template=panda-1) or [Four](/?template=panda-4)"
+            ]
+          }
+        ]
       }
     },
     {
       "id": "same-image-three",
-      "title": "One photo, three presets: motion range and the shots each fits",
-      "body": "The same solo photo under a slow, mid and fast headbop preset differs only in motion range and mood; the head regions never need re-framing.",
-      "table": {
-        "caption": "One photo, three presets: motion range and the shots each fits",
-        "columns": ["Preset", "Tempo × Intensity", "Motion range", "Best for"],
-        "rows": [
-          { "cells": ["Owl · single head", "80 BPM × 35%", "A small light sway, like drifting with the beat", "Lofi, wind-down posts and quiet moods"] },
-          { "cells": ["Panda · single head", "90 BPM × 45%", "A clear but unexaggerated mid-speed nod", "Everyday selfies, chat clips and general reactions"] },
-          { "cells": ["Fox · single head", "140 BPM × 70%", "A big head whip that puts the crown and chin into the motion", "Meme drops, drum-beat fall-offs and chorus climaxes"] }
-        ],
-        "lastCheckedAt": "2026-12-22"
-      }
+      "title": "A tiny experiment with a paper crown",
+      "body": "Take a portrait of a friend wearing a paper crown. Leave a clear strip of wall over the tallest point. Try these three headbop templates in order so you can see what the settings change. Frame the crown and face together each time.",
+      "items": [
+        {
+          "title": "Owl with a single head",
+          "body": "Start at 80 BPM for three seconds. Count four nods. The tips of the crown should move together with the eyes while the shoulders stay put. A crown tip that stays on the wall for part of the movement signals a problem with the box. Include more space above it."
+        },
+        {
+          "title": "Headphone cat with a single head",
+          "body": "Keep the same photograph. At 120 BPM the three seconds contain six nods. Look at the crown again. If its points now seem to double, drop Intensity from 65% toward 45%. Watch the next pass before touching Tempo. You have learned something about the image you can apply to the other headbop templates."
+        },
+        {
+          "title": "Fox with four heads",
+          "body": "At 140 BPM you get seven cycles in three seconds. Look at the tiny crown on the top copy. If it disappears, make a closer portrait crop or keep the single layout. The clearest choice is the one where someone can identify the birthday person and the crown before the clip ends."
+        }
+      ]
     },
     {
       "id": "photo-type-first",
-      "title": "Which preset to try first: pets, people photos and memes",
-      "body": "The kind of photo decides the first pick; starting on the right preset saves two rounds of retuning.",
+      "title": "Work with the photo you have",
+      "body": "Try matching the headbop templates to the outline of the subject. Crisp drawings and dark fur need different checks, even at the same speed. Pay attention to the texture just outside the face.",
       "items": [
-        { "title": "Pet photos: try Owl · four heads first (80 BPM / 35%)", "body": "Animal heads sit higher and rounder in the frame, so a small, low-intensity nod is the most natural; for several pets, four head regions stagger the nod points. Start with [Owl · four heads](/?template=owl-4)." },
-        { "title": "Photos of people: try Panda · single head first (90 BPM / 45%)", "body": "Real faces do not survive a big head whip; mid-tempo, mid intensity looks most like a person actually nodding. Start a solo photo from [Panda · single head](/?template=panda-1), and move to Panda · four heads for a group." },
-        { "title": "Memes: try Fox · single head first (140 BPM / 70%)", "body": "Drawn art carries big motion, and only an exaggerated range sells the joke. Start from [Fox · single head](/?template=fox-1); if the frame holds several faces, switch to Fox · four heads." }
+        {
+          "title": "A cat with long whiskers",
+          "body": "Start with Owl and a single head. Follow the roots of the whiskers and the bridge of the nose. Most of the expression lives there. Widening the box to capture every fine hair can bring a large patch of sofa into the movement. The [pet guide](/pet-headbop-maker/) has a second example with long ears."
+        },
+        {
+          "title": "A portrait against a busy wall",
+          "body": "Begin with Panda. Look for stripes that move beside the cheek. Shift the frame away from the stripe or choose a photo against a softer background. The repeated headbop templates can remove much of the distracting room, but any background inside the selected area travels with the face."
+        },
+        {
+          "title": "A character you drew",
+          "body": "A bold outline can handle Fox at full speed. Start with the [drawing guide](/headbop-drawing-animation/) if the ink at the neck splits. Try a copy with a little extra paper above the hair. Keep a clean original so that you can return to a different crop."
+        }
+      ]
+    },
+    {
+      "id": "presets-by-length",
+      "title": "Choose a preset for an exact gap in a video",
+      "body": "Imagine you have two seconds between a spoken question and the next shot in your edit. The headbop templates give you a quick way to fill that space with a whole number of movements. Multiply the available seconds by the tempo, then divide by sixty. Check the first and last pose in a preview.",
+      "items": [
+        {
+          "title": "Two seconds for a quick answer",
+          "body": "Panda at 90 BPM fits three cycles in two seconds. Headphone cat at 120 fits four. If both fit the music, choose which expression reads first. Try the single headbop templates when the person is holding a prop that matters to the answer."
+        },
+        {
+          "title": "Three seconds for a reaction shot",
+          "body": "Robot fits five cycles. Fox fits seven. Try the faster pace first and watch whether the eyebrows remain clear. With Robot you have longer to take in the expression between dips."
+        },
+        {
+          "title": "Four seconds under a question",
+          "body": "Panda fits six cycles in four seconds. Read the question once and notice which word lines up with the first dip that follows it. If you want a face to answer a particular word, choose where the shot starts in your video edit. The headbop templates give you steady pulses. Your edit controls the point at which the viewer sees them."
+        }
       ]
     },
     {
       "id": "tune-or-switch",
-      "title": "Tune the intensity, or switch presets: two repeatable fixes",
-      "body": "Inside the editor you meet only two problems: the tempo is right but the motion is wrong, or the whole feel is wrong. Here is a repeatable fix for each.",
+      "title": "Keep the rhythm or switch to another preset?",
+      "body": "The headbop templates give you combinations that you can take apart. Look at distance, pace and layout separately. You can often keep two and change only the third.",
       "steps": [
-        { "title": "Case 1: tempo right, motion too big → change the intensity only", "body": "Running Fox · single head on a photo of a person, the 140 BPM tempo is right but 70% intensity makes the face twitch. Drop the intensity from 70% to 40%, touch nothing else, and the motion settles into a normal nod." },
-        { "title": "Case 2: intensity cannot save it → switch presets", "body": "If you want a lofi sway but started from a 120 BPM preset, no amount of pulling the intensity down to 30% makes the nod sparse enough. Stop tuning and switch to Owl · single head (80 BPM / 35%); that lands it in one move." }
+        {
+          "title": "When the beat feels right",
+          "body": "Suppose a graphic looks great at the speed of Fox but a real face seems to twitch. Keep Tempo at 140. Lower Intensity from 70% to 40% and preview. The movement keeps the same timing and covers less distance. Check both the eyes and the join near the collar."
+        },
+        {
+          "title": "When the movement is too frequent",
+          "body": "A tiny bounce can still happen twice a second. Change from 120 to 80 BPM while keeping the intensity low. If the slower pattern gives you a better pause for a caption, look at both Owl headbop templates to decide which arrangement suits the new pace."
+        },
+        {
+          "title": "When a different layout would help",
+          "body": "Keep the two numbers fixed and switch Layout. The single version works well with a prop. Four copies can turn a straight answer into a unanimous vote. For a few more ways to use that effect, try the [meme examples](/headbop-meme-maker/)."
+        }
       ]
     },
     {
       "id": "preview-fix",
-      "title": "Preview after choosing: fixing jitter, cropping and off-beat timing",
-      "body": "Once you have picked a preset and opened the editor, the three most common preview problems each have a fix; make them, then export.",
+      "title": "Fix a preview before you save",
+      "body": "You can compare several headbop templates without exporting a file for each. Choose one preview that looks promising, then inspect it on the screen where you expect to send it.",
       "items": [
-        { "title": "The frame jitters", "body": "Usually the head region was drawn too large and dragged the shoulders and background into the motion. Shrink it so it covers only the head and a sliver of neck, then preview again." },
-        { "title": "The crop is wrong", "body": "Exports are fixed at 9:16 portrait. If the sides are being cut off, move the head regions toward the upper-middle of the frame or choose a taller, narrower framing so every head stays inside the 9:16 safe area." },
-        { "title": "The nod is off the beat", "body": "When the nod misses the music's downbeats, measure the song's real BPM with the tap-tempo tool on this page, then set the preset's tempo to that number. The same applies to your own uploaded music: measure first, then match the beat." }
+        {
+          "title": "The face looks correct until I swap the picture",
+          "body": "Changing the photo resets the guide to a starting position. Headbop templates retain the pace and layout. Reposition the guide for the new face. In a tall frame, a wide picture can lose both sides, so check the crop before chasing a problem with the motion."
+        },
+        {
+          "title": "The last nod jumps back to the start",
+          "body": "At 90 BPM, a three-second clip contains four and a half cycles. Change Length to four seconds to get six whole cycles. For the faster headbop templates, try three seconds at 120 or 140 BPM. Both produce a whole number of cycles. Listen to the audio across the join too."
+        },
+        {
+          "title": "My own audio sounds different",
+          "body": "Adding a local track introduces an original tempo as well as the tempo you chose. Match both to the intended pulse to keep the original playback speed. Set First beat to a clear accent in the file. If the head stays ahead by the same amount, check this position before changing the speed again."
+        }
       ],
       "links": [
-        { "label": "Open the editor with your chosen preset", "href": "/", "primary": true },
-        { "label": "Measure your song's BPM", "href": "/headbop-maker-with-music/", "primary": false }
+        {
+          "label": "Open the editor",
+          "href": "/",
+          "primary": true
+        },
+        {
+          "label": "Measure a different tempo",
+          "href": "/headbop-maker-with-music/",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "preset-note",
+      "title": "Keep the version that worked",
+      "body": "Save a small note beside your original picture. Include the preset name, head count, tempo, intensity, length and a description of the crop. If a friend wants to use the same movement, send the matching link from the table with the changed numbers. The link opens one of the built-in headbop templates. It contains neither your photo nor your personal adjustments.",
+      "items": [
+        {
+          "title": "A reusable example",
+          "body": "Write “Robot, four heads, 100 BPM, 40%, three seconds, crown included.” Another person can open Robot with four heads, choose their own photo and reduce the intensity by ten points. Their picture needs its own frame. Preview both clips at phone size and check the smallest face before putting them together."
+        },
+        {
+          "title": "Before you leave",
+          "body": "Save the finished video locally and check it in a separate player. Keep the original photo too. The finished file carries the movement and sound together. It cannot restore your adjustable guide. To repeat the effect another day, start again from the headbop templates and your note."
+        }
+      ]
+    },
+    {
+      "id": "practical-questions",
+      "title": "Questions before you finish",
+      "body": "",
+      "items": [
+        {
+          "title": "Can I change a template after opening it?",
+          "body": "Yes. All ten headbop templates let you choose another photo, adjust the guide, switch layouts or set a different tempo in the editor. Preview after each change so you can tell which adjustment helped."
+        },
+        {
+          "title": "Are the beats in the templates original?",
+          "body": "The gallery previews the motion. In the editor the built-in beat is synthesized locally at the selected pace. When you add an audio file of your own, make sure you can use it for the intended purpose."
+        },
+        {
+          "title": "Do templates cost anything?",
+          "body": "You can compare the headbop templates and preview the motion for free. The basic offer lists one short watermarked clip a day. Check the one-time $1.99 HD offer for the current work if you need a longer clip without a watermark."
+        },
+        {
+          "title": "Can I save my own tuned version as a template?",
+          "body": "Keep a copy of your settings and the original photo. There is no personal preset library here. A link to a sample reopens that sample with its original settings."
+        }
       ]
     }
   ],
   "faq": [
     {
       "question": "Can I change a template after opening it?",
-      "answer": "Yes. Everything in it is editable: swap the beat for local audio, move the tempo, ease the intensity, re-frame the head regions. The template is only a starting point."
+      "answer": "Yes. All ten headbop templates let you choose another photo, adjust the guide, switch layouts or set a different tempo in the editor. Preview after each change so you can tell which adjustment helped."
     },
     {
       "question": "Are the beats in the templates original?",
-      "answer": "Yes. The built-in beat in each preset is synthesized by the site, so the exported clip carries no third-party music."
+      "answer": "The gallery previews the motion. In the editor the built-in beat is synthesized locally at the selected pace. When you add an audio file of your own, make sure you can use it for the intended purpose."
     },
     {
       "question": "Do templates cost anything?",
-      "answer": "No. Every template is free, like the rest of the tool: no sign-up. The basic export is one 480p clip a day, up to 5 seconds, with a small Headbop Maker watermark; the HD export — 1080p, up to 30 seconds, no watermark — is a one-time $1.99 for that video."
+      "answer": "You can compare the headbop templates and preview the motion for free. The basic offer lists one short watermarked clip a day. Check the one-time $1.99 HD offer for the current work if you need a longer clip without a watermark."
     },
     {
       "question": "Can I save my own tuned version as a template?",
-      "answer": "The current editor keeps your settings for the session but does not yet save custom templates between visits. Tune, export, and keep the settings written down if you want the same look again."
+      "answer": "Keep a copy of your settings and the original photo. There is no personal preset library here. A link to a sample reopens that sample with its original settings."
     }
   ],
   "schema": {
