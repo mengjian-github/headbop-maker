@@ -15,15 +15,16 @@ async function findSessionRow(request,env,url){
  const sid=(request.headers.get('cookie')||'').split(/; */).find(s=>s.startsWith('shipsite_session='))?.slice(17)||'';
  if(!sid||!env.DB)return null;
  try{
-  const legacy=await env.DB.prepare('SELECT id,profile FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
+  const legacy=await env.DB.prepare('SELECT id,profile,user_sub FROM shipsite_sessions WHERE id=? AND expires>? AND host=?').bind(sid,Date.now(),url.host).first();
   if(legacy){
    const profile=JSON.parse(legacy.profile);
    const email=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
-   return email?{id:legacy.id,kind:'legacy',profile:{email,name:typeof profile.name==='string'?profile.name:'',picture:typeof profile.picture==='string'?profile.picture:''}}:null;
+   const sub=typeof profile?.sub==='string'?profile.sub:(typeof legacy.user_sub==='string'?legacy.user_sub:'');
+   return email?{id:legacy.id,kind:'legacy',profile:{email,sub,name:typeof profile.name==='string'?profile.name:'',picture:typeof profile.picture==='string'?profile.picture:''}}:null;
   }
-  const row=await env.DB.prepare('SELECT id,user_email FROM shipsite_sessions WHERE token_hash=? AND expires_at>?').bind(await sha256Hex(sid),new Date().toISOString()).first();
+  const row=await env.DB.prepare('SELECT id,user_email,user_sub FROM shipsite_sessions WHERE token_hash=? AND expires_at>?').bind(await sha256Hex(sid),new Date().toISOString()).first();
   if(!row||typeof row.user_email!=='string'||!row.user_email)return null;
-  return {id:row.id,kind:'auth',profile:{email:row.user_email,name:'',picture:''}};
+  return {id:row.id,kind:'auth',profile:{email:row.user_email,sub:typeof row.user_sub==='string'?row.user_sub:'',name:'',picture:''}};
  }catch{return null}
 }
 
@@ -54,7 +55,7 @@ export async function auth(request,env){
  if(route==='me'){
   const found=await findSessionRow(request,env,url);
   const user=found?.profile||null;
-  const paid=user&&env.DB?await db.prepare("SELECT COUNT(*) AS n FROM hb_grants WHERE user_email=? AND mode=? AND status='active'").bind(String(user.email||'').trim().toLowerCase(),env.SHIPSITE_ENVIRONMENT==='production'?'live':'test').first():null;
+  const paid=user&&env.DB?await db.prepare("SELECT COUNT(*) AS n FROM hb_grants WHERE (user_sub=? OR user_email=?) AND mode=? AND status='active'").bind(String(user.sub||''),String(user.email||'').trim().toLowerCase(),env.SHIPSITE_ENVIRONMENT==='production'?'live':'test').first():null;
   return user?json({signedIn:true,user,plan:Number(paid?.n??0)>0?'hd-export':'free',subscription:false}):json({signedIn:false},401);
  }
  if(route==='google/start'){
@@ -93,7 +94,7 @@ export async function auth(request,env){
    const {sub:profileSubject,email,email_verified,name,picture}=await info.json();
    if(profileSubject!==sub||typeof email!=='string'||!email||email_verified!==true)return fail();
    const id=crypto.randomUUID();
-   await db.batch([db.prepare('DELETE FROM shipsite_sessions WHERE expires<=? OR id=?').bind(Date.now(),sid),db.prepare('INSERT INTO shipsite_sessions(id,profile,expires,host) VALUES(?,?,?,?)').bind(id,JSON.stringify({email,name,picture}),Date.now()+lifetime*1000,url.host)]);
+   await db.batch([db.prepare('DELETE FROM shipsite_sessions WHERE expires<=? OR id=?').bind(Date.now(),sid),db.prepare('INSERT INTO shipsite_sessions(id,profile,expires,host,user_sub,user_email) VALUES(?,?,?,?,?,?)').bind(id,JSON.stringify({email,name,picture,sub}),Date.now()+lifetime*1000,url.host,sub,email)]);
    session(id);return redirect(target.href);
   }catch{return fail()}
  }
