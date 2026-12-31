@@ -1,15 +1,19 @@
 import fixDuration from 'fix-webm-duration';
-import {makeBeatBuffer, makeHeadLayer, recorderType, renderHeadbopFrame, type HeadbopPhoto} from './headbop-engine';
+import {makeBeatBuffer, makeHeadLayer, recorderType, renderHeadbopFrame, PREVIEW_SIZE, type HeadbopPhoto, type OutputSize} from './headbop-engine';
+import {planSeconds, type ExportPlan} from './headbop-plans';
+
+/** The small brand mark a free basic export carries. */
+export const WATERMARK_TEXT = 'Headbop Maker';
 
 export const defaults = { heads:1, x:50,y:38,w:59,h:42,source:'beat',original:120,tempo:120,power:65,offset:0,start:0,format:'webm',length:3 };
 export type Options = typeof defaults;
-export type Take = {url:string; format:string; duration:number; width:number; height:number};
-export function prepare(photo: HeadbopPhoto, opts:Options){
+export type Take = {url:string; format:string; duration:number; width:number; height:number; watermark:boolean};
+export function prepare(photo: HeadbopPhoto, opts:Options, size:OutputSize=PREVIEW_SIZE, watermark?:string){
   const frame={x:opts.x-opts.w/2,y:opts.y-opts.h/2,width:opts.w,height:opts.h};
-  const layer=makeHeadLayer(photo,frame);
-  return (canvas:HTMLCanvasElement,time:number,power=opts.power)=>renderHeadbopFrame(canvas,photo,frame,time,opts.tempo,power,layer,opts.heads);
+  const layer=makeHeadLayer(photo,frame,size);
+  return (canvas:HTMLCanvasElement,time:number,power=opts.power)=>renderHeadbopFrame(canvas,photo,frame,time,opts.tempo,power,layer,opts.heads,size,watermark);
 }
-async function check(blob:Blob,format:string,seconds:number):Promise<Take>{
+async function check(blob:Blob,format:string,seconds:number,watermark:boolean):Promise<Take>{
   const url=URL.createObjectURL(blob);
   const video=document.createElement('video');
   video.muted=true;
@@ -23,7 +27,7 @@ async function check(blob:Blob,format:string,seconds:number):Promise<Take>{
       video.load();
     });
     if(!video.videoWidth||!video.videoHeight||video.duration<=0)throw Error('recorderError');
-    return {url,format,duration:Number.isFinite(video.duration)?video.duration:seconds,width:video.videoWidth,height:video.videoHeight};
+    return {url,format,duration:Number.isFinite(video.duration)?video.duration:seconds,width:video.videoWidth,height:video.videoHeight,watermark};
   }catch(e){URL.revokeObjectURL(url);throw e}finally{video.removeAttribute('src');video.load()}
 }
 // Some Chromium encoders deliver audio before their first batch of video.
@@ -56,7 +60,11 @@ async function prime(stream: MediaStream, options: MediaRecorderOptions, signal:
   });
 }
 class EmptyRecording extends Error {}
-export async function perform(canvas:HTMLCanvasElement,ctx:AudioContext,photo:HeadbopPhoto,song:AudioBuffer|null,opts:Options,record:boolean,elapsed:number,signal:AbortSignal,onProgress:(value:number)=>void){
+export async function perform(canvas:HTMLCanvasElement,ctx:AudioContext,photo:HeadbopPhoto,song:AudioBuffer|null,opts:Options,record:boolean,elapsed:number,signal:AbortSignal,onProgress:(value:number)=>void,plan?:ExportPlan){
+  // An export is rendered at its plan's size, for at most the plan's seconds, with the plan's mark; a preview is unchanged.
+  const size:OutputSize=plan?{width:plan.width,height:plan.height}:PREVIEW_SIZE;
+  const watermark=plan?.watermark?WATERMARK_TEXT:undefined;
+  const length=plan?planSeconds(plan,opts.length):opts.length;
   // Some browsers emit only a container header on the first cold recording.
   // A failed attempt has no usable result. Retry locally once, with fresh tracks.
   try {
@@ -74,7 +82,7 @@ export async function perform(canvas:HTMLCanvasElement,ctx:AudioContext,photo:He
     const rate=local?opts.tempo/opts.original:1;
     const start=local?opts.start:0;
     const offset=local?opts.offset:0;
-    const draw=prepare(photo,opts);
+    const draw=prepare(photo,opts,size,watermark);
     const sound=ctx.createBufferSource();
     sound.buffer=local?song:makeBeatBuffer(ctx,opts.tempo,60/opts.tempo*4);
     sound.loop=true;
@@ -113,9 +121,9 @@ export async function perform(canvas:HTMLCanvasElement,ctx:AudioContext,photo:He
         sound.start(base,(start+elapsed*rate)%sound.buffer!.duration);
         const tick=()=>{
           const seconds=ctx.currentTime-base+elapsed;
-          if(seconds>=opts.length){
+          if(seconds>=length){
             sound.stop();
-            if(recorder){onProgress(opts.length);recorder.stop()}else resolve();
+            if(recorder){onProgress(length);recorder.stop()}else resolve();
             return;
           }
           onProgress(seconds);
@@ -127,9 +135,9 @@ export async function perform(canvas:HTMLCanvasElement,ctx:AudioContext,photo:He
       if(!record)return;
       const raw=new Blob(chunks,{type:`video/${format}`});
       if(!raw.size) throw new EmptyRecording('recorderError');
-      const file=format==='webm'?await fixDuration(raw,opts.length*1000,{logger:false}):raw;
+      const file=format==='webm'?await fixDuration(raw,length*1000,{logger:false}):raw;
       try {
-        return await check(file,format,opts.length);
+        return await check(file,format,length,!!plan?.watermark);
       } catch (error) {
         if (raw.size < 1024) throw new EmptyRecording('recorderError');
         throw error;
