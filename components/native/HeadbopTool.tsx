@@ -1,4 +1,6 @@
 'use client';
+import {OfferCard,type PaywallOffer} from '@/components/Paywall';
+import {FREE_PLAN,HD_PLAN,freeExportAvailable,plansFromStatus,recordFreeExport,type ExportPlan} from '@/lib/headbop-plans';
 import {Fragment,useEffect,useRef,useState} from 'react';
 import {bops,type Bop} from '@/lib/bops';
 import {ToolFrame} from '@/components/Layout';
@@ -11,6 +13,9 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const [photo,setPhoto]=useState<HeadbopPhoto|null>(null),[song,setSong]=useState<{name:string;data:AudioBuffer}|null>(null);
  const [options,setOptions]=useState(defaults),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[drag,setDrag]=useState(false);
  const [take,setTake]=useState<Take>(),[error,setError]=useState(''),[elapsed,setElapsed]=useState(0);
+ const [freePlan,setFreePlan]=useState<ExportPlan>(FREE_PLAN),[hdPlan,setHdPlan]=useState<ExportPlan>(HD_PLAN);
+ const [hdEntitled,setHdEntitled]=useState(false),[hdTake,setHdTake]=useState<Take>(),[limitHit,setLimitHit]=useState(false),[payNote,setPayNote]=useState('');
+ const [runSeconds,setRunSeconds]=useState(options.length),[runMode,setRunMode]=useState<'preview'|'free'|'hd'>('preview');
  const canvas=useRef<HTMLCanvasElement>(null),picker=useRef<HTMLInputElement>(null),audioPicker=useRef<HTMLInputElement>(null),ctx=useRef<AudioContext|null>(null),run=useRef<AbortController|null>(null),form=useRef<HTMLFieldSetElement>(null);
  const moving=useRef<{x:number;y:number;opts:Options;corner:string}|null>(null),stage=useRef<HTMLDivElement>(null),tap=useRef<{x:number;y:number}|null>(null);
  // A tap (pointer down and up on the same spot) moves the guide's centre there, so touch visitors who tap instead of drag get an answer.
@@ -21,7 +26,10 @@ export default function HeadbopTool({t,title}:{t:Words;title:string}){
  const [isSample,setIsSample]=useState(false);
  const trackedResult=useRef(false);
  const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2));
+// The work id names the video a purchase belongs to; it is kept in this browser so a returning buyer still finds the HD export they paid for.
+const newWorkId=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'work-'+Math.random().toString(36).slice(2);
+const workId=useRef('');
+if(!workId.current){let saved='';try{saved=localStorage.getItem('hb_work_id')||''}catch{}workId.current=UUID.test(saved)?saved:newWorkId();try{localStorage.setItem('hb_work_id',workId.current)}catch{}}
  useEffect(()=>{
    if(!take||trackedResult.current||isSample)return;
    trackedResult.current=true;
@@ -39,6 +47,11 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
  const locked=busy||loading;
  useEffect(()=>{if(!recorderType('webm'))setOptions(v=>({...v,format:'mp4'}));return ()=>{run.current?.abort();void ctx.current?.close()}},[]);
  useEffect(()=>()=>{if(take)URL.revokeObjectURL(take.url)},[take]);
+ useEffect(()=>{if(hdTake)URL.revokeObjectURL(hdTake.url)},[hdTake]);
+ // The plan's limits come from the contract the checkout charges with, so the page and the purchase agree.
+ useEffect(()=>{fetch('/api/pay/status',{credentials:'same-origin',headers:{accept:'application/json'}}).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;const p=plansFromStatus(s);setFreePlan(p.free);setHdPlan(p.hd)}).catch(()=>{})},[]);
+ // A buyer who comes back to this browser, or returns from payment, keeps the HD export already paid for.
+ useEffect(()=>{fetch('/api/pay/entitlement',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({work_id:workId.current})}).then(r=>r.ok?r.json():null).then(s=>{if(s&&s.entitled)setHdEntitled(true)}).catch(()=>{})},[]);
  useEffect(()=>{
   if(canvas.current&&photo&&!playing&&!busy&&!take){
     const rate=local?options.tempo/options.original:1;
@@ -46,7 +59,7 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
   }
  },[photo,options,playing,busy,take,local,elapsed]);
  function stop(){run.current?.abort();run.current=null;setBusy(false);setPlaying(false)}
- function change(patch:Partial<Options>){if(template)setModified(true);stop();setError('');setTake(undefined);setElapsed(0);setOptions(v=>{
+ function change(patch:Partial<Options>){if(template)setModified(true);stop();setError('');setTake(undefined);setHdTake(undefined);setLimitHit(false);setPayNote('');setElapsed(0);setOptions(v=>{
    const next={...v,...patch};
    next.x=clamp(next.x,next.w/2,100-next.w/2);
    next.y=clamp(next.y,next.h/2,100-next.h/2);
@@ -76,6 +89,24 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
     const rest=q.toString();
     history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:''));
     setError('paymentFailed');return;
+  }
+  const paid=q.get('hb_paid');
+  if(paid){
+    resumed.current=true;q.delete('hb_paid');
+    const rest=q.toString();
+    history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:''));
+    fetch('/api/pay/recover',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({order_id:paid})})
+      .then(r=>r.ok?r.json():null)
+      .then(s=>{if(s&&s.ok&&typeof s.work_id==='string'&&UUID.test(s.work_id)){workId.current=s.work_id;try{localStorage.setItem('hb_work_id',s.work_id)}catch{};setHdEntitled(true);setPayNote(t.payReceived)}else setPayNote(t.payChecking)})
+      .catch(()=>setPayNote(t.payChecking));
+    return;
+  }
+  const payState=q.get('hb_pay');
+  if(payState==='pending'||payState==='cancelled'){
+    resumed.current=true;q.delete('hb_pay');
+    const rest=q.toString();
+    history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:''));
+    setPayNote(payState==='pending'?t.payPending:t.payCancelled);return;
   }
   if(q.get('hb_buy')!=='1')return;
    const plan=q.get('plan')||'';
@@ -119,25 +150,31 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
    }
   }finally{setLoading(false)}
  }
- async function start(record:boolean){
-  if(locked||take)return;
+ async function start(record:boolean,mode:'free'|'hd'='free'){
+  if(locked)return;
+  if(record&&((mode==='free'&&take)||(mode==='hd'&&hdTake)))return;
   if(playing&&!record){stop();return}
   if(!photo){picker.current?.click();return}
   if(!ready){audioPicker.current?.click();return}
   const invalid=form.current?.querySelector<HTMLInputElement>(':invalid');
   if(invalid){invalid.closest('details')?.setAttribute('open','');invalid.reportValidity();setError('limits');return}
   if(local&&song&&Math.max(options.start,options.offset)>=song.data.duration){setError('bounds');return}
-  stop();setError('');setTake(undefined);
+  const plan=record?(mode==='hd'?hdPlan:freePlan):null;
+  if(plan&&mode==='hd'&&!hdEntitled){setPayNote(t.hdLocked);return}
+  if(plan&&mode==='free'&&!freeExportAvailable(freePlan)){setLimitHit(true);setError('');return}
+  stop();setError('');if(record&&mode==='free')setTake(undefined);
   const session=new AbortController();run.current=session;
+  setRunSeconds(plan?Math.min(options.length,plan.maxSeconds):options.length);setRunMode(record?mode:'preview');
   const begin=record||elapsed>=options.length?0:elapsed;
   setElapsed(begin);setPlaying(!record);setBusy(record);
   try{
     const audio=context();void audio.resume();
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
     if(session.signal.aborted||!canvas.current)return;
-    const finished=await perform(canvas.current,audio,photo,song?.data??null,options,record,begin,session.signal,setElapsed);
+    const finished=await perform(canvas.current,audio,photo,song?.data??null,options,record,begin,session.signal,setElapsed,plan??undefined);
     if(session.signal.aborted){if(finished)URL.revokeObjectURL(finished.url);return}
-    setTake(finished);setElapsed(0);
+    if(record){if(mode==='hd')setHdTake(finished);else{setTake(finished);recordFreeExport();setLimitHit(false)}}else if(!take)setTake(finished);
+    setElapsed(0);
   }catch(e){if(!session.signal.aborted)setError(e instanceof Error&&t[e.message]?e.message:record?'recorderError':'audioError')}
   finally{if(run.current===session)stop()}
  }
@@ -146,12 +183,13 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
  function fileChange(e:React.ChangeEvent<HTMLInputElement>){void load(Array.from(e.target.files??[]));e.target.value=''}
  const {x,y,w,h,length}=options;
  const status=busy?'working':take?'result':error?'error':'idle';
+ const pct=runSeconds>0?Math.min(100,Math.floor(elapsed/runSeconds*100)):0;
  return <div data-capability="headbop" data-operation="headbop" data-tool="headbop" data-state={status} data-error={error||undefined}>
  <ToolFrame id="headbop-editor" label={title} className="studio">
  <div className={'workspace '+(photo?'loaded':'empty')} onDragOver={e=>{e.preventDefault();if(!locked)setDrag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDrag(false)}} onDrop={e=>{e.preventDefault();setDrag(false);void load(Array.from(e.dataTransfer.files))}} data-drag={drag}>
  {photo&&<div className="picture">
  <div className="stage" ref={stage} onPointerDown={e=>{tap.current=(e.target as HTMLElement).closest('.guide')?null:{x:e.clientX,y:e.clientY}}} onPointerCancel={()=>{tap.current=null}} onPointerUp={e=>{const p=tap.current;tap.current=null;if(tapped(e,p))place(e.clientX,e.clientY)}}>
- {take?<video aria-label={t.resultLabel} controls playsInline preload="auto" src={take.url}/>:<canvas ref={canvas} aria-label={t.previewLabel} width="720" height="1280"/>}
+ {take&&!playing&&!busy?<video aria-label={t.resultLabel} controls playsInline preload="auto" src={take.url}/>:<canvas ref={canvas} aria-label={t.previewLabel} width="720" height="1280"/>}
  {!take&&!playing&&!busy&&<div className="guide" aria-hidden="true" style={{left:`${x-w/2}%`,top:`${y-h/2}%`,width:`${w}%`,height:`${h}%`}}
  onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);moving.current={x:e.clientX,y:e.clientY,opts:options,corner:(e.target as HTMLElement).dataset.corner||''}}}
  onPointerCancel={()=>{moving.current=null}}
@@ -183,25 +221,44 @@ const workId=useRef(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.random
  {slider('x',0,'frameX')}{slider('y',0,'frameY')}{slider('w',8,'frameWidth')}{slider('h',8,'frameHeight')}
  <label>{t.source}<select data-tool-input="source" value={options.source} onChange={e=>change({source:e.target.value})}><option value="beat">{t.builtInBeat}</option><option value="local">{t.local}</option></select></label>
  {local&&<>{number('original',30,300,'original')}{number('start',0,song?.data.duration||3600,'start',0.01)}{number('offset',0,song?.data.duration||3600,'offset',0.01)}<small>{t.timing}</small></>}
- {number('length',1,60,'length')}
+ {number('length',1,30,'length')}<small>{t.lengthHint}</small>
  <label>{t.format}<select data-tool-input="format" value={options.format} onChange={e=>change({format:e.target.value})}><option value="webm">{t.webm}</option><option value="mp4">{t.mp4}</option><option value="auto">{t.auto}</option></select></label>
  </div></details></fieldset>}
- {busy&&<div role="status">{elapsed>=length?t.checking:t.rendering}<progress max={length} value={elapsed} aria-label={t.makingVideo}/><small>{t.keepVisible}</small></div>}
+ {busy&&<div role="status">{elapsed>=runSeconds?t.checking:t.rendering}<progress max={runSeconds} value={elapsed} aria-label={t.makingVideo}/><small>{t.keepVisible}</small></div>}
  {loading&&<p role="status">{t.loading}</p>}
  {error&&<p role="alert">{t[error]}</p>}
- {take&&<div data-tool-output="video" role="status" data-demo-run="export" data-shipsite-sample={isSample?'true':undefined}><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a><small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small></div>}
+ {take&&<div className="hb-takes">
+  <div data-tool-output="video" role="status" data-demo-run="export" data-shipsite-sample={isSample?'true':undefined}><strong>{t.resultTitle}</strong><p>{take.width} × {take.height}, {take.duration.toFixed(1)} s{take.watermark?` · ${t.watermarked}`:''}</p><a className="action" data-download href={take.url} download={`headbop.${take.format}`}>{t.downloadVideo} ({take.format.toUpperCase()})</a></div>
+  {hdTake&&<div data-tool-output="video-hd" role="status"><strong>{t.hdResultTitle}</strong><p>{hdTake.width} × {hdTake.height}, {hdTake.duration.toFixed(1)} s</p><a className="action" data-download href={hdTake.url} download={`headbop-hd.${hdTake.format}`}>{t.downloadHd} ({hdTake.format.toUpperCase()})</a></div>}
+  <small className="hb-export-note">Happy with the result? <a href="/contact/">Tell us what happened</a> — a link to the clip helps. No rebate is offered for feedback.</small>
+ </div>}
+ {take&&!hdEntitled&&<OfferCard moment="result" offer={hdOffer(workId.current,t.buyHd,t.buyTerms)} title={resultOfferTitle(length,take.duration,t.offerLong,t.offerWatermark)} bullets={[t.bullet1080,t.bulletMusic,t.bulletRedownload]} sampleLine={t.sampleLine} workaround={t.resultWorkaround}/>}
+ {payNote&&<p role="status" className="hb-export-note">{payNote}</p>}
+ {hdEntitled&&!hdTake&&<p role="status" className="hb-export-note">{t.hdUnlocked}</p>}
  <div className="actions">
- {photo&&!busy&&!take&&<button className="secondary" data-tool-action="preview" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
- {photo&&!take&&<button className="action" data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy?`${t.makingVideo} ${Math.floor(elapsed/length*100)}%`:!ready?t.chooseSong:t.makeVideo}</button>}
+ {photo&&!busy&&<button className="secondary" data-tool-action="preview" disabled={loading} aria-pressed={playing} onClick={()=>start(false)}>{playing?t.pausePreview:t.playPreview}</button>}
+ {photo&&hdEntitled&&!hdTake&&<button className="action" data-tool-action="run-hd" disabled={locked} onClick={()=>start(true,'hd')}>{busy&&runMode==='hd'?`${t.makingHd} ${pct}%`:t.makeHd}</button>}
+ {photo&&!take&&<button className={hdEntitled?'secondary':'action'} data-tool-action="run" disabled={locked} onClick={()=>start(true)}>{busy&&runMode==='free'?`${t.makingVideo} ${pct}%`:!ready?t.chooseSong:t.makeVideo}</button>}
  {busy?<button className="link" data-tool-action="cancel" onClick={stop}>{t.cancel}</button>:photo&&<button className="link" disabled={loading} onClick={()=>{change({...defaults,format:options.format});setPhoto(null);setSong(null);setModified(false);setTemplate(undefined);setIsSample(false)}}>{t.startOver}</button>}
  </div>
- {!take&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
+ {limitHit&&!hdEntitled&&!take&&<OfferCard moment="export" offer={hdOffer(workId.current,t.buyHd,t.buyTerms)} title={t.limitTitle} bullets={[t.bullet1080,t.bulletNoWatermark,t.bulletLength]} sampleLine={t.sampleLine} workaround={t.limitWorkaround}/>}
+ {!take&&!limitHit&&!hdEntitled&&<div className="hb-offer" data-shipsite-paywall data-shipsite-moment="export" data-shipsite-offer="hd-export-intro">
  <ul className="hb-checkout-summary">
   <li><strong>What&rsquo;s included:</strong> One-time $1.99 for this video — 1080p, up to 30&nbsp;s, no watermark, your own music, every template, re-downloadable. No subscription.</li>
   <li><strong>Free vs HD:</strong> Free basic export = 480p, up to 5&nbsp;s, once a day, small Headbop Maker watermark. HD = 1080p, up to 30&nbsp;s, no watermark.</li>
   <li><strong>Refunds:</strong> No refund once the HD file is downloaded. If a payment fails, you are charged twice, or the export never produces a usable file, <a href="/contact/">contact us</a> within 30 days and we will fix it or refund you. <a href="/terms/#refunds">Refunds: see the terms</a>.</li>
  </ul>
- <a className="action" href={`/api/pay/checkout?plan=hd-export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd-export" rel="nofollow" onClick={(e)=>{if(!photo){e.preventDefault();picker.current?.click();return}track('cta_click',{label:'buy',source:'paywall',plan:'hd-export'})}}>Get the HD export — $1.99</a>
+ <a className="action" href={`/api/pay/checkout?plan=hd-export&work_id=${workId.current}`} data-shipsite-checkout data-product="hd-export" rel="nofollow" onClick={()=>{track('cta_click',{label:'buy',source:'paywall',plan:'hd-export'})}}>Get the HD export — $1.99</a>
  </div>}
  </div></div></ToolFrame></div>
+}
+
+/** The entry offer, as the pricing contract states it: one checkout link for this video, one-time, no subscription. */
+function hdOffer(workId: string, button: string, terms: string): PaywallOffer {
+  return { id: 'hd-export-intro', tierId: 'hd-export', button, terms, href: `/api/pay/checkout?plan=hd-export&work_id=${workId}&offer=hd-export-intro` };
+}
+
+/** What the result card names: the length the free export could not keep, else the watermark and 480p. */
+function resultOfferTitle(seconds: number, exported: number, long: string, short: string): string {
+  return exported < seconds - 0.05 ? long.replace('{seconds}', String(Math.round(seconds))) : short;
 }

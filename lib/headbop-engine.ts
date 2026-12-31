@@ -1,8 +1,12 @@
 export type HeadFrame = { x: number; y: number; width: number; height: number };
 export type HeadbopPhoto = { source: CanvasImageSource; width: number; height: number; name: string };
 
-export const OUTPUT_WIDTH = 720;
-export const OUTPUT_HEIGHT = 1280;
+/** Pixel size of an output. The live preview keeps its own size; an export
+ *  renders at the size the visitor's plan gives (free 480x854, HD 1080x1920). */
+export type OutputSize = { width: number; height: number };
+export const PREVIEW_SIZE: OutputSize = { width: 720, height: 1280 };
+export const OUTPUT_WIDTH = PREVIEW_SIZE.width;
+export const OUTPUT_HEIGHT = PREVIEW_SIZE.height;
 export const clamp = (value: number, min = 0, max = 100) => Math.min(max, Math.max(min, value));
 
 export function makeBeatBuffer(context: BaseAudioContext, bpm: number, seconds: number): AudioBuffer {
@@ -43,18 +47,19 @@ function frameRect(photo: HeadbopPhoto, frame: HeadFrame, width: number, height:
     width: width * frame.width / 100, height: height * frame.height / 100 };
 }
 
-export function makeHeadLayer(photo: HeadbopPhoto, frame: HeadFrame) {
+export function makeHeadLayer(photo: HeadbopPhoto, frame: HeadFrame, size: OutputSize = PREVIEW_SIZE) {
+  const { width, height } = size;
   const layer = document.createElement("canvas");
-  layer.width = OUTPUT_WIDTH;
-  layer.height = OUTPUT_HEIGHT;
+  layer.width = width;
+  layer.height = height;
   const context = layer.getContext("2d");
   if (!context) throw new Error("canvas_unavailable");
-  const cover = coverGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+  const cover = coverGeometry(photo, width, height);
   context.drawImage(photo.source, cover.x, cover.y, photo.width * cover.scale, photo.height * cover.scale);
-  const rect = frameRect(photo, frame, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+  const rect = frameRect(photo, frame, width, height);
   const mask = document.createElement("canvas");
-  mask.width = OUTPUT_WIDTH;
-  mask.height = OUTPUT_HEIGHT;
+  mask.width = width;
+  mask.height = height;
   const mc = mask.getContext("2d");
   if (!mc) throw new Error("canvas_unavailable");
   const feather = Math.max(5, Math.min(rect.width, rect.height) * 0.055);
@@ -67,7 +72,27 @@ export function makeHeadLayer(photo: HeadbopPhoto, frame: HeadFrame) {
   context.drawImage(mask, 0, 0);
   context.filter = "none";
   context.globalCompositeOperation = "source-over";
-  return { layer, neck: { x: rect.x + rect.width / 2, y: rect.y + rect.height * 0.9 }, rect };
+  return { layer, neck: { x: rect.x + rect.width / 2, y: rect.y + rect.height * 0.9 }, rect, width, height };
+}
+
+/** The small brand mark a free export carries in its bottom-left corner. */
+export function drawWatermark(context: CanvasRenderingContext2D, width: number, height: number, text: string) {
+  const fontSize = Math.max(11, Math.round(width * 0.032));
+  context.save();
+  context.font = `700 ${fontSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  context.textBaseline = "middle";
+  const padX = Math.round(fontSize * 0.6);
+  const boxHeight = Math.round(fontSize * 1.7);
+  const boxWidth = context.measureText(text).width + padX * 2;
+  const x = Math.round(width * 0.035);
+  const y = height - Math.round(height * 0.028) - boxHeight;
+  context.fillStyle = "rgba(24, 28, 36, 0.58)";
+  context.beginPath();
+  context.roundRect(x, y, boxWidth, boxHeight, boxHeight / 2);
+  context.fill();
+  context.fillStyle = "rgba(255, 255, 255, 0.94)";
+  context.fillText(text, x + padX, y + boxHeight / 2 + 1);
+  context.restore();
 }
 
 export function renderHeadbopFrame(
@@ -79,35 +104,40 @@ export function renderHeadbopFrame(
   intensity: number,
   prepared?: ReturnType<typeof makeHeadLayer>,
   heads = 1,
+  size: OutputSize = PREVIEW_SIZE,
+  watermark?: string,
 ) {
   const context = canvas.getContext("2d");
   if (!context) return;
-  if (canvas.width !== OUTPUT_WIDTH || canvas.height !== OUTPUT_HEIGHT) {
-    canvas.width = OUTPUT_WIDTH;
-    canvas.height = OUTPUT_HEIGHT;
+  const { width, height } = size;
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
   }
-  const cover = coverGeometry(photo, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+  const cover = coverGeometry(photo, width, height);
   context.globalCompositeOperation = "source-over";
-  context.clearRect(0, 0, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+  context.filter = "none";
+  context.clearRect(0, 0, width, height);
   context.drawImage(photo.source, cover.x, cover.y, photo.width * cover.scale, photo.height * cover.scale);
-  const moving = prepared ?? makeHeadLayer(photo, frame);
+  const moving = prepared && prepared.width === width && prepared.height === height ? prepared : makeHeadLayer(photo, frame, size);
   const motion = motionAt(seconds, bpm, intensity);
   context.save();
   if (heads === 4) {
     context.fillStyle = '#fce6bb';
-    context.fillRect(0,0,OUTPUT_WIDTH,OUTPUT_HEIGHT);
+    context.fillRect(0, 0, width, height);
     const {rect, neck, layer} = moving;
-    const fit = Math.min(OUTPUT_WIDTH * .69 / rect.width, OUTPUT_HEIGHT * .28 / rect.height);
+    const fit = Math.min(width * .69 / rect.width, height * .28 / rect.height);
     for (const [i, factor] of [.48,.65,.82,1].entries()) {
       const scale = fit * factor;
       context.save();
-      context.translate(OUTPUT_WIDTH * (i%2 ? .57 : .42), OUTPUT_HEIGHT * [.10,.28,.51,.79][i] + scale * rect.height * .4 + motion.dip * factor);
+      context.translate(width * (i%2 ? .57 : .42), height * [.10,.28,.51,.79][i] + scale * rect.height * .4 + motion.dip * factor);
       context.scale(scale, scale);
       context.rotate(motion.angle);
       context.drawImage(layer,-neck.x,-neck.y);
       context.restore();
     }
     context.restore();
+    if (watermark) drawWatermark(context, width, height, watermark);
     return;
   }
   context.translate(moving.neck.x, moving.neck.y + motion.dip);
@@ -115,6 +145,7 @@ export function renderHeadbopFrame(
   context.translate(-moving.neck.x, -moving.neck.y);
   context.drawImage(moving.layer, 0, 0);
   context.restore();
+  if (watermark) drawWatermark(context, width, height, watermark);
 }
 
 export function formatTime(seconds: number) {
