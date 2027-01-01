@@ -227,6 +227,11 @@
           "label": "Measure a different tempo",
           "href": "/headbop-maker-with-music/",
           "primary": false
+        },
+        {
+          "label": "headbop drawing animation",
+          "href": "/headbop-drawing-animation/",
+          "primary": false
         }
       ]
     },
