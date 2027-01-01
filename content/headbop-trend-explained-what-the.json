@@ -1,0 +1,269 @@
+{
+  "title": "Headbop Trend Explained: What the Headbop Meme Is and How to Make One",
+  "description": "What the headbop meme is, how the four-head phonk edit spread across TikTok, Reels and Shorts, and how to make your own from one photo, a pet or a drawing in your browser. Free preview, one-time HD export.",
+  "h1": "The headbop trend explained",
+  "heroText": "A headbop is a cut-out head nodding on a beat — usually a row of four heads, small to big, on a dark background. One photo and a beat is enough to join in. Choose a photo below to preview the nod, then export a vertical 9:16 video.",
+  "ctas": [
+    {
+      "label": "Make your own headbop",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the four-head tutorial",
+      "href": "/how-to-make-a-headbop-animation/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-headbop",
+      "title": "What the headbop meme is",
+      "body": "A headbop clip takes a still face, cuts it out of its original background and drops it onto a dark stage. The head tips down and back up on the beat while the neck stays anchored, so it reads as a nod rather than a sliding sticker. The most shared version repeats the same head four times in a row, stepping up from small to big across a vertical frame — the four-head edit that shows up under phonk tracks.",
+      "items": [
+        {
+          "title": "Cut-out heads on a dark background",
+          "body": "The plain dark backdrop is what makes the outline of the head pop on a phone feed. Everything outside the subject stays still, so the motion is read in one glance."
+        },
+        {
+          "title": "Nods locked to the beat",
+          "body": "The chin drops on each beat and returns before the next one. Because the movement repeats exactly on the tempo, a short loop can run for the whole track without looking out of time."
+        },
+        {
+          "title": "One row, small to big",
+          "body": "The four-head layout repeats your crop at increasing sizes from left to right, which fills a 9:16 frame and makes the biggest head the focal point near the bottom."
+        },
+        {
+          "title": "No shooting, no editing suite",
+          "body": "Friends, pets, cats and drawings all work because the source is a single still image. That low effort is the reason the format travels from one friend group to the next."
+        }
+      ],
+      "links": [
+        {
+          "label": "Try it on the home editor",
+          "href": "/"
+        },
+        {
+          "label": "Pet headbop maker",
+          "href": "/pet-headbop-maker/"
+        },
+        {
+          "label": "Headbop drawing animation",
+          "href": "/headbop-drawing-animation/"
+        }
+      ]
+    },
+    {
+      "id": "why-it-spreads",
+      "title": "Why the trend spreads across TikTok, Reels and Shorts",
+      "body": "The headbop spread as a template rather than a dance: anyone could copy the look with a photo they already had and a beat they already liked. A clip made in one app is easy to repost to another, so the same four-head edit moved between TikTok, Instagram Reels and YouTube Shorts within days.",
+      "items": [
+        {
+          "title": "One photo is enough",
+          "body": "You do not need a video, a studio or a person willing to dance. A clear face from your camera roll, a friend's portrait, a cat photo or a sketch is all the input the effect needs."
+        },
+        {
+          "title": "A recognisable soundtrack",
+          "body": "Phonk edits pair the nod with a steady, heavy beat. Once the tempo is locked, the same source image can be re-cut to a different track in seconds."
+        },
+        {
+          "title": "Pets and drawings are welcome",
+          "body": "Cat and dog photos get their own wave because a pet face has bold outlines that survive the cut-out. Drawings and cartoon characters work the same way as long as the head has a visible edge."
+        },
+        {
+          "title": "A reply that is faster than typing",
+          "body": "Because it takes one image, a headbop works as a reaction in a group chat or a comment: a friend's photo answers a message in a few seconds of motion."
+        }
+      ]
+    },
+    {
+      "id": "row-or-single",
+      "title": "Four-head row or a single nodding head",
+      "body": "Both layouts use the same head frame and tempo; the difference is how much of the frame the motion fills and how hard the loop works on replay. Pick the one that matches where the clip will be watched.",
+      "table": {
+        "caption": "Which headbop layout to pick",
+        "columns": [
+          "Layout",
+          "What it looks like",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Four-head row",
+              "The same crop repeated small to big across the frame",
+              "A full-screen TikTok, Reel or Short that needs to fill the 9:16 frame"
+            ]
+          },
+          {
+            "cells": [
+              "Single head",
+              "One large nodding head, centered",
+              "A reaction in a chat, a profile clip, or a source photo with a busy background"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Choose the row for a striking edit",
+          "body": "The four heads give the eye a shape to follow and make the biggest face read as a finale at the bottom of the frame. It suits a photo with a clean background and one strong face."
+        },
+        {
+          "title": "Choose a single head for control",
+          "body": "One head is easier to keep steady if the source has a tricky outline or a wall behind it. It also lets the face sit larger, which helps a drawing or a pet with fine detail."
+        }
+      ],
+      "links": [
+        {
+          "label": "Open the four-head template",
+          "href": "/headbop-templates/"
+        }
+      ]
+    },
+    {
+      "id": "beat-and-tempo",
+      "title": "Choosing the beat: 90, 120 and 140 BPM",
+      "body": "Tempo sets the feel more than any other setting. Dips per second are the beats per minute divided by sixty, so the same head can read as a slow bob or a frantic bounce depending on the number.",
+      "table": {
+        "caption": "Common headbop tempos and how they feel",
+        "columns": [
+          "Tempo",
+          "Dips per second",
+          "Feel"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "90 BPM",
+              "1.5",
+              "Slow, heavy nod for a phonk or trap edit"
+            ]
+          },
+          {
+            "cells": [
+              "120 BPM",
+              "2",
+              "Steady groove that reads clearly at phone size"
+            ]
+          },
+          {
+            "cells": [
+              "140 BPM",
+              "about 2.3",
+              "Fast, energetic bounce for a louder track"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Match the track first",
+          "body": "Set the tempo to the beat you are cutting to before you tune anything else. If the chin lands between beats the loop will feel wrong even at the right speed."
+        },
+        {
+          "title": "Drop below what feels right for heavy clips",
+          "body": "On a bright, busy photo a slower tempo gives the motion room to read. If the head looks jittery on a phone, lower the tempo before you lower the motion."
+        }
+      ],
+      "links": [
+        {
+          "label": "Measure your track's tempo",
+          "href": "/headbop-maker-with-music/"
+        }
+      ]
+    },
+    {
+      "id": "halfway-flip",
+      "title": "The halfway flip that keeps the loop watchable",
+      "body": "A short nodding loop can start to feel mechanical after a few repeats. Reversing the row halfway through the clip breaks that up: the heads bob one way, then the order flips so the biggest head leads, and the eye gets a second pattern out of the same frames.",
+      "items": [
+        {
+          "title": "Why the flip works",
+          "body": "The reversal keeps the motion on the beat while changing which end of the row catches the eye first. It reads as a deliberate edit rather than a glitch, so viewers stay through the second half."
+        },
+        {
+          "title": "When to leave it out",
+          "body": "For a very short reaction or a single-head clip, a straight nod is enough. The flip suits a full row that runs for several seconds."
+        }
+      ]
+    },
+    {
+      "id": "make-your-own",
+      "title": "Make one in the browser from your own photo or drawing",
+      "body": "The editor runs on your device: choose one photo or drawing, frame the head, preview the nod, then export a vertical 9:16 video. Nothing is uploaded. Use the sample drawing first if you want to see the movement before picking your own image.",
+      "steps": [
+        {
+          "title": "Choose a photo or drawing",
+          "body": "Pick a JPG, PNG or WebP with one clear face. A pet, a friend's portrait or a sketch all work. Use the sample drawing to try the controls before choosing your own."
+        },
+        {
+          "title": "Frame the head",
+          "body": "Drag the guide over the head. Include the whole face but keep the neck edge outside the box, so the head moves and the body stays still."
+        },
+        {
+          "title": "Set the beat and motion",
+          "body": "Enter the tempo to match your track, then start with a modest intensity and raise it until the nod reads at phone size. Switch between the four-head row and a single head to compare."
+        },
+        {
+          "title": "Preview the nod",
+          "body": "Play the preview and watch the outline through one full dip. Fix a wobbly edge or a bent wall before exporting. Add your own song or keep the built-in beat."
+        },
+        {
+          "title": "Export the vertical 9:16 video",
+          "body": "Export in the browser. The free basic export is 480p, up to 5 seconds, once a day, with a small watermark. The one-time $1.99 HD export is 1080p, up to 30 seconds, watermark-free, with your own music and every template."
+        }
+      ],
+      "links": [
+        {
+          "label": "Start with the editor",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "id": "common-trouble",
+      "title": "Common trouble and the fix",
+      "body": "Most first clips go wrong in one of three ways. Each fix takes a few seconds in the editor, and all of them are easier to spot in the preview than after export.",
+      "items": [
+        {
+          "title": "The wall bends with the face",
+          "body": "The head frame is reaching into the background. Drag the box tighter around the face and keep the lower edge at the neck, so the shoulder and wall stay outside the moving area."
+        },
+        {
+          "title": "The outline wobbles",
+          "body": "A busy or low-contrast edge, or a box larger than the head, makes the cut-out flicker. Use a photo with a plain background behind the head and lower the intensity a little."
+        },
+        {
+          "title": "The tempo feels too fast",
+          "body": "If the chin does not finish a dip before the next beat, the tempo is above the track or the motion is too large. Lower the BPM to match the song, then reduce intensity."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the headbop meme?",
+      "answer": "A headbop meme is a cut-out head nodding on the beat of a track, usually in a row of four heads that grow from small to big on a dark background. The four-head phonk edit is the most shared version."
+    },
+    {
+      "question": "Can I make a headbop from a pet photo or a drawing?",
+      "answer": "Yes. Any clear JPG, PNG or WebP works, including a cat, dog, friend's portrait or hand-drawn character. Frame the head so the face moves and the body stays still."
+    },
+    {
+      "question": "What is the difference between the four-head row and a single head?",
+      "answer": "The four-head row repeats the same crop from small to big across the frame to fill a 9:16 video. A single head is one larger nod, easier to control and good for reactions or tricky outlines."
+    },
+    {
+      "question": "Which tempo should I use?",
+      "answer": "Match your track. 90 BPM feels like a slow, heavy nod at 1.5 dips per second, 120 BPM is a steady groove at 2 dips per second, and around 140 BPM is a fast bounce. Lower the tempo if the motion looks jittery."
+    },
+    {
+      "question": "Does it upload my photo?",
+      "answer": "No. The editor runs in your browser and your photo stays on your device. Preview is free; the basic export is 480p, up to 5 seconds, once a day with a small watermark, and the one-time $1.99 HD export is 1080p, up to 30 seconds, with no watermark."
+    },
+    {
+      "question": "Can I use the exported clip on TikTok, Reels and Shorts?",
+      "answer": "Yes. The export is a vertical 9:16 video that fits TikTok, Instagram Reels and YouTube Shorts. Use a photo, track and song you own or have permission to share."
+    }
+  ]
+}

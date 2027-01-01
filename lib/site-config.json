@@ -266,6 +266,33 @@
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
     },
+{
+      "path": "/headbop-trend-explained-what-the/",
+      "contentKey": "headbop-trend-explained-what-the",
+      "title": "Headbop Trend Explained: What the Headbop Meme Is and How to Make One",
+      "description": "What the headbop meme is, how the four-head phonk edit spread across TikTok, Reels and Shorts, and how to make your own from one photo, a pet or a drawing in your browser. Free preview, one-time HD export.",
+      "index": true,
+      "canonical": "/headbop-trend-explained-what-the/",
+      "navLabel": "Headbop trend",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/headbop-trend-explained-what-the/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2b3a5089b26cbc0171a58ce97c04a81ca405b5f4f312725b469b72c18042b465",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
     {
       "path": "/contact/",
       "contentKey": "contact",
@@ -408,6 +435,10 @@
         {
           "label": "With music",
           "href": "/headbop-maker-with-music/"
+        },
+        {
+          "label": "Headbop trend",
+          "href": "/headbop-trend-explained-what-the/"
         },
         {
           "label": "Templates",
@@ -1730,7 +1761,11 @@
         {
           "label": "Drawing Animation",
           "href": "/headbop-drawing-animation/"
-        }
+        },
+      {
+        "label": "Headbop trend",
+        "href": "/headbop-trend-explained-what-the/"
+      }
       ]
     },
     {
